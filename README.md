@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 20Kg_DAQ_V1 Rev 1.4 — 3D Interactive Presentation & PCB Tracer
 
 An interactive, high-performance 3D WebGL digital twin and reverse-engineering suite for the **20Kg_DAQ_V1 Rev 1.4** 4-layer industrial Data Acquisition (DAQ) board, built for **REUDE Technologies**.
@@ -206,3 +207,6 @@ server {
 ## License
 
 Proprietary — Developed for **REUDE Technologies**. All rights reserved.
+=======
+# daq-board-viewer
+>>>>>>> 60451adfd431cedcf801ab72b16c5b3e83b09124

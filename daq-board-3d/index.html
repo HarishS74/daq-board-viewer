@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DAQ Board — 3D Interactive Presentation &amp; PCB Tracer | Reude Technologies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/styles/style.css">
+</head>
+<body class="theme-light">
+<div id="app">
+
+  <!-- 3D WebGL Canvas -->
+  <canvas id="scene" aria-label="Interactive 3D DAQ PCB Board"></canvas>
+
+  <!-- ── TOP BAR (Sleek Gray Studio Header) ──────────────────── -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="product-badge">
+        <span class="product-name">20Kg_DAQ_V1</span>
+        <span class="product-rev">Rev 1.4</span>
+      </div>
+      <div class="product-desc">Precision Industrial Data Acquisition Engine</div>
+    </div>
+
+    <div class="topbar-right">
+      <!-- Gray Tone Selector -->
+      <div class="gray-picker" title="Adjust Gray Tone">
+        <span class="gray-picker-label">Gray:</span>
+        <button class="btn-gray active" data-tone="medium" title="Medium Studio Gray">Studio</button>
+        <button class="btn-gray" data-tone="light" title="Light Gray">Light</button>
+        <button class="btn-gray" data-tone="deep" title="Deep Charcoal Gray">Deep</button>
+      </div>
+
+      <button id="btnResetView" class="btn-topbar" title="Reset Camera View">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+          <path d="M3 3v5h5"/>
+        </svg>
+        <span>Reset View</span>
+      </button>
+
+      <div class="logo-divider"></div>
+      <img src="/logo.png" alt="Reude Technologies" class="brand-logo">
+    </div>
+  </header>
+
+  <!-- ── STATUS HUD (Top-Left) ───────────────────────────────── -->
+  <div class="hud-status" id="hudStatus">
+    <div class="status-indicator">
+      <span class="status-dot assembled" id="statusDot"></span>
+      <span class="status-text" id="statusText">ASSEMBLED VIEW</span>
+    </div>
+    <div class="model-meta">253 HARDWARE COMPONENTS · 4-LAYER TG170 FR4 · 85×140 mm</div>
+  </div>
+
+  <!-- ── FLOATING COMPONENT DETAIL CARD (Appears on selection) ─ -->
+  <div class="component-card" id="compDetailCard" style="display: none;">
+    <div class="comp-card-header">
+      <div class="comp-card-badge" id="cardBadge">IC1</div>
+      <div class="comp-card-title-group">
+        <h4 id="cardTitle">STM32 Cortex-M4</h4>
+        <span class="comp-card-cat" id="cardCat">Master Processor</span>
+      </div>
+      <button class="comp-card-close" id="cardClose" type="button" title="Close detail">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <p class="comp-card-desc" id="cardDesc">Central Processing Unit orchestrating multi-channel ADC sampling and Ethernet telemetry streaming.</p>
+    <div class="comp-card-specs" id="cardSpecs">
+      <!-- dynamic spec pills -->
+    </div>
+  </div>
+
+  <!-- ── VIEW CONTROLLER PILL (Bottom-Center) ────────────────── -->
+  <nav class="view-controller" aria-label="Assembly View Controls">
+    <button id="bExplode" class="btn-controller" type="button" title="Explode assembly layers">
+      <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
+      </svg>
+      <span class="label">EXPLODED VIEW</span>
+    </button>
+    <div class="btn-divider"></div>
+    <button id="bAssemble" class="btn-controller active" type="button" title="Assemble to original position">
+      <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/>
+      </svg>
+      <span class="label">ASSEMBLED VIEW</span>
+    </button>
+    <div class="btn-divider"></div>
+    <button id="bTrace" class="btn-controller" type="button" title="Toggle PCB Reverse-Engineering Trace Mode">
+      <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+      </svg>
+      <span class="label">TRACE MODE</span>
+    </button>
+  </nav>
+
+  <!-- ── SCHEMATIC TOGGLE BUTTON (Bottom-Right) ──────────────── -->
+  <button class="btn-schematic-toggle" id="btnSchematic" type="button" title="Toggle Schematic & Component Directory">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="8" height="8" rx="1.5"/><rect x="14" y="2" width="8" height="8" rx="1.5"/>
+      <rect x="2" y="14" width="8" height="8" rx="1.5"/><path d="M14 18h8M18 14v8"/>
+    </svg>
+    <span>SCHEMATIC &amp; PARTS</span>
+    <span class="schematic-pill">CLICK TO LOCATE</span>
+  </button>
+
+  <!-- ── SCHEMATIC & COMPONENT INSPECTOR DRAWER (Right Side) ── -->
+  <aside class="schematic-drawer" id="schematicDrawer" aria-label="Schematic and Component Breakdown">
+    <div class="drawer-header">
+      <div>
+        <h3 class="drawer-title">PCB SCHEMATIC &amp; DIRECTORY</h3>
+        <p class="drawer-sub">Click any part below to locate and inspect it on the 3D board</p>
+      </div>
+      <button class="drawer-close" id="drawerClose" type="button" title="Close panel">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-content">
+      <!-- Interactive Schematic Image Section -->
+      <div class="schematic-viewer-wrap">
+        <div class="schematic-stage" id="schematicStage">
+          <img src="/schematic.jpg" alt="DAQ PCB Routing &amp; Schematic Diagram" class="schematic-img" id="schematicImg">
+          <!-- Interactive Clickable Hotspots mapped directly onto the schematic drawing -->
+          <button class="schema-hotspot" style="top: 36%; left: 38%; width: 28%; height: 20%;" data-ref="IC1" title="Click to locate IC1 (STM32 MCU)"></button>
+          <button class="schema-hotspot" style="top: 36%; left: 74%; width: 14%; height: 20%;" data-ref="IC2" title="Click to locate IC2 (W5500 Ethernet)"></button>
+          <button class="schema-hotspot" style="top: 66%; left: 74%; width: 14%; height: 20%;" data-ref="IC3" title="Click to locate IC3 (HX711 ADC)"></button>
+          <button class="schema-hotspot" style="top: 72%; left: 52%; width: 9%; height: 14%;" data-ref="IC4" title="Click to locate IC4 (LM76003 Regulator)"></button>
+          <button class="schema-hotspot" style="top: 61%; left: 32%; width: 26%; height: 12%;" data-ref="CON4" title="Click to locate CON4 (XT60 Power)"></button>
+          <button class="schema-hotspot" style="top: 7%; left: 74%; width: 14%; height: 14%;" data-ref="CON2" title="Click to locate CON2 (RJ45 Port)"></button>
+          <button class="schema-hotspot" style="top: 86%; left: 45%; width: 7%; height: 12%;" data-ref="CON1" title="Click to locate CON1 (USB-C)"></button>
+          <button class="schema-hotspot" style="top: 74%; left: 88%; width: 9%; height: 18%;" data-ref="CON5" title="Click to locate CON5 (Barrel Jack)"></button>
+          <button class="schema-hotspot" style="top: 7%; left: 24%; width: 44%; height: 14%;" data-ref="LCD1" title="Click to locate LCD1 (Display Header)"></button>
+        </div>
+        <div class="schematic-hint">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+          </svg>
+          <span>Click labels on diagram or list to glide camera directly to the part</span>
+        </div>
+      </div>
+
+      <!-- Component Directory List with Instant Click-to-Locate -->
+      <div class="part-directory" id="partDirectory">
+        <h4 class="directory-heading">CRITICAL SYSTEM COMPONENTS</h4>
+
+        <!-- IC1 -->
+        <div class="part-card" data-ref="IC1">
+          <div class="part-card-top">
+            <span class="part-chip orange">IC1</span>
+            <span class="part-name">STM32 Cortex-M4 MCU</span>
+            <span class="part-action-hint">Locate ➔</span>
+          </div>
+          <div class="part-detail">168MHz Master Processor · LQFP-100 Package · Synchronous Sampling Core</div>
+        </div>
+
+        <!-- IC2 -->
+        <div class="part-card" data-ref="IC2">
+          <div class="part-card-top">
+            <span class="part-chip orange">IC2</span>
+            <span class="part-name">W5500 Ethernet Controller</span>
+            <span class="part-action-hint">Locate ➔</span>
+          </div>
+          <div class="part-detail">Hardwired TCP/IP Stack · 10/100 Mbps PHY · High-Speed SPI Telemetry</div>
+        </div>
+
+        <!-- IC3 -->
+        <div class="part-card" data-ref="IC3">
+          <div class="part-card-top">
+            <span class="part-chip orange">IC3</span>
+            <span class="part-name">HX711 24-Bit ADC (x3 Channels)</span>
+            <span class="part-action-hint">Locate ➔</span>
+          </div>
+          <div class="part-detail">Precision Load-Cell / Bridge Amplifier · Low-Noise Differential Sampling</div>
+        </div>
+
+        <!-- IC4 -->
+        <div class="part-card" data-ref="IC4">
+          <div class="part-card-top">
+            <span class="part-chip orange">IC4</span>
+            <span class="part-name">LM76003 Buck Regulator</span>
+            <span class="part-action-hint">Locate ➔</span>
+          </div>
+          <div class="part-detail">3.5A Synchronous DC-DC Step-Down · Ultra-clean instrumentation power rail</div>
+        </div>
+
+        <!-- CON2 -->
+        <div class="part-card" data-ref="CON2">
+          <div class="part-card-top">
+            <span class="part-chip blue">CON2</span>
+            <span class="part-name">RJ45 Ethernet Modular Port</span>
+            <span class="part-action-hint">Locate ➔</span>
+          </div>
+          <div class="part-detail">Integrated 1:1 Isolation Magnetics · Nickel-plated shielding shell</div>
+        </div>
+
+        <!-- CON1 -->
+        <div class="part-card" data-ref="CON1">
+          <div class="part-card-top">
+            <span class="part-chip blue">CON1</span>
+            <span class="part-name">USB-C Power &amp; Telemetry</span>
+            <span class="part-action-hint">Locate ➔</span>
+          </div>
+          <div class="part-detail">16-Pin Mid-mount Receptacle · 5A / 20V Rating · Firmware &amp; Debug link</div>
+        </div>
+
+        <!-- CON4 -->
+        <div class="part-card" data-ref="CON4">
+          <div class="part-card-top">
+            <span class="part-chip blue">CON4</span>
+            <span class="part-name">XT60 Heavy-Duty DC Connector</span>
+            <span class="part-action-hint">Locate ➔</span>
+          </div>
+          <div class="part-detail">High-Current Polarized DC Power Input · Gold-plated low-resistance terminals</div>
+        </div>
+
+        <!-- CON5 -->
+        <div class="part-card" data-ref="CON5">
+          <div class="part-card-top">
+            <span class="part-chip blue">CON5</span>
+            <span class="part-name">Auxiliary DC Barrel Jack</span>
+            <span class="part-action-hint">Locate ➔</span>
+          </div>
+          <div class="part-detail">Center-positive primary industrial power socket</div>
+        </div>
+
+        <!-- AFE -->
+        <div class="part-card" data-ref="AFE">
+          <div class="part-card-top">
+            <span class="part-chip">AFE</span>
+            <span class="part-name">TLV9062 Precision Dual Op-Amps</span>
+            <span class="part-action-hint">Locate ➔</span>
+          </div>
+          <div class="part-detail">Rail-to-Rail Low-Noise Instrumentation Amplifiers (3 Dual Packages)</div>
+        </div>
+
+        <!-- XTAL -->
+        <div class="part-card" data-ref="XTAL">
+          <div class="part-card-top">
+            <span class="part-chip">XTAL</span>
+            <span class="part-name">25.000 MHz Master Crystal</span>
+            <span class="part-action-hint">Locate ➔</span>
+          </div>
+          <div class="part-detail">Hermetic seam-sealed reference oscillator for Ethernet PHY &amp; MCU PLL</div>
+        </div>
+
+        <!-- SENSORS -->
+        <div class="part-card" data-ref="SENSORS">
+          <div class="part-card-top">
+            <span class="part-chip">JST</span>
+            <span class="part-name">Sensor Input Headers (JST PH)</span>
+            <span class="part-action-hint">Locate ➔</span>
+          </div>
+          <div class="part-detail">Multi-channel 4-pin shrouded right-angle sensor interfaces</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── LOADING SCREEN (Clean Light Studio Theme) ───────────── -->
+  <div id="loading">
+    <img src="/logo.png" alt="Reude Technologies" class="loading-logo">
+    <div class="loading-spinner"></div>
+    <div class="loading-title">INITIALIZING 3D PRESENTATION</div>
+    <div class="loading-bar-wrap">
+      <div id="loadBar" class="loading-bar"></div>
+    </div>
+    <div class="loading-meta-row">
+      <span id="loadPercent" class="loading-percent">0%</span>
+      <span id="loadText" class="loading-sub">Loading DAQ board geometry…</span>
+    </div>
+    <button id="loadingRetry" class="loading-retry" style="display:none" onclick="location.reload()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
+      </svg>
+      <span>Retry</span>
+    </button>
+  </div>
+
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

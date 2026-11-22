@@ -1,0 +1,4323 @@
+{
+ "source": "DAQ_board.glb",
+ "assembly": "20Kg_DAQ_V1 (1) (Default)",
+ "pcb": {
+  "nodeName": "20Kg_DAQ_V1_PCB^20Kg_DAQ_V1 (1)-1",
+  "triangles": 9596,
+  "sizeMm": [
+   85.0,
+   140.0,
+   1.51
+  ]
+ },
+ "clip": {
+  "name": "Explode_Cycle",
+  "explode": 2.5,
+  "hold": 1.5,
+  "return": 2.5,
+  "duration": 6.5
+ },
+ "components": [
+  {
+   "id": "C001",
+   "name": "S4B-PH-SM4-TB--3DModel-STEP-56544 #1",
+   "part": "S4B-PH-SM4-TB--3DModel-STEP-56544",
+   "category": "Connectors",
+   "nodeName": "S4B-PH-SM4-TB--3DModel-STEP-56544^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 2,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 7,
+   "triangles": 1120,
+   "sizeMm": [
+    8.6,
+    11.9,
+    5.6
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C002",
+   "name": "S4B-PH-SM4-TB--3DModel-STEP-56544 #2",
+   "part": "S4B-PH-SM4-TB--3DModel-STEP-56544",
+   "category": "Connectors",
+   "nodeName": "S4B-PH-SM4-TB--3DModel-STEP-56544^20Kg_DAQ_V1 (1)-2",
+   "nodeIndex": 18,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 7,
+   "triangles": 1120,
+   "sizeMm": [
+    8.6,
+    11.9,
+    5.6
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C003",
+   "name": "S4B-PH-SM4-TB--3DModel-STEP-56544 #3",
+   "part": "S4B-PH-SM4-TB--3DModel-STEP-56544",
+   "category": "Connectors",
+   "nodeName": "S4B-PH-SM4-TB--3DModel-STEP-56544^20Kg_DAQ_V1 (1)-3",
+   "nodeIndex": 34,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 7,
+   "triangles": 1120,
+   "sizeMm": [
+    11.9,
+    8.6,
+    5.6
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C004",
+   "name": "S5B-PH-SM4-TB--3DModel-STEP-56544 #1",
+   "part": "S5B-PH-SM4-TB--3DModel-STEP-56544",
+   "category": "Connectors",
+   "nodeName": "S5B-PH-SM4-TB--3DModel-STEP-56544^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 50,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 8,
+   "triangles": 1292,
+   "sizeMm": [
+    8.6,
+    13.9,
+    5.6
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C005",
+   "name": "S4B-PH-SM4-TB--3DModel-STEP-56544 #4",
+   "part": "S4B-PH-SM4-TB--3DModel-STEP-56544",
+   "category": "Connectors",
+   "nodeName": "S4B-PH-SM4-TB--3DModel-STEP-56544^20Kg_DAQ_V1 (1)-4",
+   "nodeIndex": 68,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 7,
+   "triangles": 1120,
+   "sizeMm": [
+    11.9,
+    8.6,
+    5.6
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C006",
+   "name": "TLV9062IDR #1",
+   "part": "TLV9062IDR",
+   "category": "Integrated Circuits",
+   "nodeName": "TLV9062IDR^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 84,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 10,
+   "triangles": 1138,
+   "sizeMm": [
+    4.9,
+    5.99,
+    1.75
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C007",
+   "name": "TLV9062IDR #2",
+   "part": "TLV9062IDR",
+   "category": "Integrated Circuits",
+   "nodeName": "TLV9062IDR^20Kg_DAQ_V1 (1)-2",
+   "nodeIndex": 107,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 10,
+   "triangles": 1138,
+   "sizeMm": [
+    4.9,
+    5.99,
+    1.75
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C008",
+   "name": "S4B-PH-SM4-TB--3DModel-STEP-56544 #5",
+   "part": "S4B-PH-SM4-TB--3DModel-STEP-56544",
+   "category": "Connectors",
+   "nodeName": "S4B-PH-SM4-TB--3DModel-STEP-56544^20Kg_DAQ_V1 (1)-5",
+   "nodeIndex": 130,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 7,
+   "triangles": 1120,
+   "sizeMm": [
+    11.9,
+    8.6,
+    5.6
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C009",
+   "name": "XT60PW-F--3DModel-STEP-510211 #1",
+   "part": "XT60PW-F--3DModel-STEP-510211",
+   "category": "Connectors",
+   "nodeName": "XT60PW-F--3DModel-STEP-510211^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 146,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 7,
+   "triangles": 3690,
+   "sizeMm": [
+    17.2,
+    15.5,
+    10.95
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C010",
+   "name": "S4B-PH-SM4-TB--3DModel-STEP-56544 #6",
+   "part": "S4B-PH-SM4-TB--3DModel-STEP-56544",
+   "category": "Connectors",
+   "nodeName": "S4B-PH-SM4-TB--3DModel-STEP-56544^20Kg_DAQ_V1 (1)-6",
+   "nodeIndex": 162,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 7,
+   "triangles": 1120,
+   "sizeMm": [
+    11.9,
+    8.6,
+    5.6
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C011",
+   "name": "HR911105A--3DModel-STEP-56544 #1",
+   "part": "HR911105A--3DModel-STEP-56544",
+   "category": "Connectors",
+   "nodeName": "HR911105A--3DModel-STEP-56544^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 178,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 24,
+   "triangles": 14118,
+   "sizeMm": [
+    21.3,
+    16.04,
+    16.55
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C012",
+   "name": "TLV9062IDR #3",
+   "part": "TLV9062IDR",
+   "category": "Integrated Circuits",
+   "nodeName": "TLV9062IDR^20Kg_DAQ_V1 (1)-3",
+   "nodeIndex": 228,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 10,
+   "triangles": 1138,
+   "sizeMm": [
+    5.99,
+    4.9,
+    1.75
+   ],
+   "side": "bottom"
+  },
+  {
+   "id": "C013",
+   "name": "S4B-PH-SM4-TB--3DModel-STEP-56544 #7",
+   "part": "S4B-PH-SM4-TB--3DModel-STEP-56544",
+   "category": "Connectors",
+   "nodeName": "S4B-PH-SM4-TB--3DModel-STEP-56544^20Kg_DAQ_V1 (1)-7",
+   "nodeIndex": 251,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 7,
+   "triangles": 1120,
+   "sizeMm": [
+    8.6,
+    11.9,
+    5.6
+   ],
+   "side": "bottom"
+  },
+  {
+   "id": "C014",
+   "name": "S6B-PH-SM4-TB (LF)(SN)--3DModel-STEP-56544 #1",
+   "part": "S6B-PH-SM4-TB (LF)(SN)--3DModel-STEP-56544",
+   "category": "Connectors",
+   "nodeName": "S6B-PH-SM4-TB (LF)(SN)--3DModel-STEP-56544^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 267,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 9,
+   "triangles": 1496,
+   "sizeMm": [
+    8.6,
+    15.9,
+    5.6
+   ],
+   "side": "bottom"
+  },
+  {
+   "id": "C015",
+   "name": "S4B-PH-SM4-TB--3DModel-STEP-56544 #8",
+   "part": "S4B-PH-SM4-TB--3DModel-STEP-56544",
+   "category": "Connectors",
+   "nodeName": "S4B-PH-SM4-TB--3DModel-STEP-56544^20Kg_DAQ_V1 (1)-8",
+   "nodeIndex": 287,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 7,
+   "triangles": 1120,
+   "sizeMm": [
+    11.9,
+    8.6,
+    5.6
+   ],
+   "side": "bottom"
+  },
+  {
+   "id": "C016",
+   "name": "Crystal_SMD_3225-4Pin_3.2x2.5mm #1",
+   "part": "Crystal_SMD_3225-4Pin_3.2x2.5mm",
+   "category": "Other Components",
+   "nodeName": "Crystal_SMD_3225-4Pin_3.2x2.5mm^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 303,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 336,
+   "sizeMm": [
+    4.03,
+    4.03,
+    0.64
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C017",
+   "name": "R_0603_1608Metric #1",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 307,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C018",
+   "name": "R_0603_1608Metric #2",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-2",
+   "nodeIndex": 311,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C019",
+   "name": "C_0603_1608Metric #1",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 315,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C020",
+   "name": "C_0603_1608Metric #2",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-2",
+   "nodeIndex": 318,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C021",
+   "name": "R_0603_1608Metric #3",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-3",
+   "nodeIndex": 321,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C022",
+   "name": "C_0603_1608Metric #3",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-3",
+   "nodeIndex": 325,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C023",
+   "name": "R_0603_1608Metric #4",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-4",
+   "nodeIndex": 328,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C024",
+   "name": "R_0603_1608Metric #5",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-5",
+   "nodeIndex": 332,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C025",
+   "name": "C_0603_1608Metric #4",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-4",
+   "nodeIndex": 336,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C026",
+   "name": "SOT-23 #1",
+   "part": "SOT-23",
+   "category": "Other Components",
+   "nodeName": "SOT-23^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 339,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 448,
+   "sizeMm": [
+    2.5,
+    3.0,
+    1.2
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C027",
+   "name": "R_0603_1608Metric #6",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-6",
+   "nodeIndex": 342,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C028",
+   "name": "R_0603_1608Metric #7",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-7",
+   "nodeIndex": 346,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C029",
+   "name": "SOT-23 #2",
+   "part": "SOT-23",
+   "category": "Other Components",
+   "nodeName": "SOT-23^20Kg_DAQ_V1 (1)-2",
+   "nodeIndex": 350,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 448,
+   "sizeMm": [
+    2.5,
+    3.0,
+    1.2
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C030",
+   "name": "R_0603_1608Metric #8",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-8",
+   "nodeIndex": 353,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C031",
+   "name": "R_0603_1608Metric #9",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-9",
+   "nodeIndex": 357,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C032",
+   "name": "LED_0805_2012Metric #1",
+   "part": "LED_0805_2012Metric",
+   "category": "LEDs",
+   "nodeName": "LED_0805_2012Metric^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 361,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 328,
+   "sizeMm": [
+    2.0,
+    1.25,
+    1.1
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C033",
+   "name": "C_0603_1608Metric #5",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-5",
+   "nodeIndex": 364,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C034",
+   "name": "R_0603_1608Metric #10",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-10",
+   "nodeIndex": 367,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C035",
+   "name": "AP2114H-3.3TRG1 #1",
+   "part": "AP2114H-3.3TRG1",
+   "category": "Power Components",
+   "nodeName": "AP2114H-3.3TRG1^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 371,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 5,
+   "triangles": 416,
+   "sizeMm": [
+    7.0,
+    6.5,
+    1.65
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C036",
+   "name": "R_0603_1608Metric #11",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-11",
+   "nodeIndex": 382,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C037",
+   "name": "C_1206_3216Metric #1",
+   "part": "C_1206_3216Metric",
+   "category": "Capacitors",
+   "nodeName": "C_1206_3216Metric^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 386,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    3.2,
+    1.6
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C038",
+   "name": "R_0603_1608Metric #12",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-12",
+   "nodeIndex": 389,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C039",
+   "name": "C_0603_1608Metric #6",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-6",
+   "nodeIndex": 393,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C040",
+   "name": "R_0603_1608Metric #13",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-13",
+   "nodeIndex": 396,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C041",
+   "name": "C_0603_1608Metric #7",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-7",
+   "nodeIndex": 400,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C042",
+   "name": "R_0603_1608Metric #14",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-14",
+   "nodeIndex": 403,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C043",
+   "name": "SOIC-8_3.9x4.9mm_P1.27mm #1",
+   "part": "SOIC-8_3.9x4.9mm_P1.27mm",
+   "category": "Integrated Circuits",
+   "nodeName": "SOIC-8_3.9x4.9mm_P1.27mm^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 407,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 1230,
+   "sizeMm": [
+    6.0,
+    4.9,
+    1.75
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C044",
+   "name": "SOT-23 #3",
+   "part": "SOT-23",
+   "category": "Other Components",
+   "nodeName": "SOT-23^20Kg_DAQ_V1 (1)-3",
+   "nodeIndex": 410,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 448,
+   "sizeMm": [
+    2.5,
+    3.0,
+    1.2
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C045",
+   "name": "C_0603_1608Metric #8",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-8",
+   "nodeIndex": 413,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.7,
+    1.7,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C046",
+   "name": "C_0603_1608Metric #9",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-9",
+   "nodeIndex": 416,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C047",
+   "name": "C_0603_1608Metric #10",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-10",
+   "nodeIndex": 419,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C048",
+   "name": "R_0603_1608Metric #15",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-15",
+   "nodeIndex": 422,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C049",
+   "name": "R_0603_1608Metric #16",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-16",
+   "nodeIndex": 426,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C050",
+   "name": "R_0603_1608Metric #17",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-17",
+   "nodeIndex": 430,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C051",
+   "name": "C_0603_1608Metric #11",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-11",
+   "nodeIndex": 434,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C052",
+   "name": "R_0603_1608Metric #18",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-18",
+   "nodeIndex": 437,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C053",
+   "name": "R_0603_1608Metric #19",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-19",
+   "nodeIndex": 441,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C054",
+   "name": "C_0603_1608Metric #12",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-12",
+   "nodeIndex": 445,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.7,
+    1.7,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C055",
+   "name": "HX711--3DModel-STEP-56544 #1",
+   "part": "HX711--3DModel-STEP-56544",
+   "category": "Integrated Circuits",
+   "nodeName": "HX711--3DModel-STEP-56544^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 448,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 18,
+   "triangles": 2256,
+   "sizeMm": [
+    9.9,
+    6.0,
+    1.6
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C056",
+   "name": "R_0603_1608Metric #20",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-20",
+   "nodeIndex": 485,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C057",
+   "name": "SRR1280A #1",
+   "part": "SRR1280A",
+   "category": "Power Components",
+   "nodeName": "SRR1280A^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 489,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 38,
+   "triangles": 330411,
+   "sizeMm": [
+    12.5,
+    12.5,
+    7.83
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C058",
+   "name": "SOT-23 #4",
+   "part": "SOT-23",
+   "category": "Other Components",
+   "nodeName": "SOT-23^20Kg_DAQ_V1 (1)-4",
+   "nodeIndex": 566,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 448,
+   "sizeMm": [
+    3.0,
+    2.5,
+    1.2
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C059",
+   "name": "R_0603_1608Metric #21",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-21",
+   "nodeIndex": 569,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C060",
+   "name": "PinHeader_1x01_P2.54mm_Vertical #1",
+   "part": "PinHeader_1x01_P2.54mm_Vertical",
+   "category": "Connectors",
+   "nodeName": "PinHeader_1x01_P2.54mm_Vertical^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 573,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 76,
+   "sizeMm": [
+    2.54,
+    2.54,
+    11.54
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C061",
+   "name": "C_1206_3216Metric #2",
+   "part": "C_1206_3216Metric",
+   "category": "Capacitors",
+   "nodeName": "C_1206_3216Metric^20Kg_DAQ_V1 (1)-2",
+   "nodeIndex": 576,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    3.2,
+    1.6
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C062",
+   "name": "R_0603_1608Metric #22",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-22",
+   "nodeIndex": 579,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C063",
+   "name": "R_0603_1608Metric #23",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-23",
+   "nodeIndex": 583,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C064",
+   "name": "R_0402_1005Metric #1",
+   "part": "R_0402_1005Metric",
+   "category": "Resistors",
+   "nodeName": "R_0402_1005Metric^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 587,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.0,
+    0.5,
+    0.35
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C065",
+   "name": "R_0603_1608Metric #24",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-24",
+   "nodeIndex": 591,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C066",
+   "name": "LED_0805_2012Metric #2",
+   "part": "LED_0805_2012Metric",
+   "category": "LEDs",
+   "nodeName": "LED_0805_2012Metric^20Kg_DAQ_V1 (1)-2",
+   "nodeIndex": 595,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 328,
+   "sizeMm": [
+    2.0,
+    1.25,
+    1.1
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C067",
+   "name": "LM76003RNPR #1",
+   "part": "LM76003RNPR",
+   "category": "Power Components",
+   "nodeName": "LM76003RNPR^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 598,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 41,
+   "triangles": 5500,
+   "sizeMm": [
+    4.0,
+    6.0,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C068",
+   "name": "R_0603_1608Metric #25",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-25",
+   "nodeIndex": 681,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C069",
+   "name": "R_0603_1608Metric #26",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-26",
+   "nodeIndex": 685,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C070",
+   "name": "S2B-PH-SM4-TB--3DModel-STEP-269445 #1",
+   "part": "S2B-PH-SM4-TB--3DModel-STEP-269445",
+   "category": "Connectors",
+   "nodeName": "S2B-PH-SM4-TB--3DModel-STEP-269445^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 689,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 5,
+   "triangles": 816,
+   "sizeMm": [
+    8.6,
+    7.9,
+    5.6
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C071",
+   "name": "R_0603_1608Metric #27",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-27",
+   "nodeIndex": 700,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C072",
+   "name": "R_0603_1608Metric #28",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-28",
+   "nodeIndex": 704,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C073",
+   "name": "C_0603_1608Metric #13",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-13",
+   "nodeIndex": 708,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C074",
+   "name": "R_0603_1608Metric #29",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-29",
+   "nodeIndex": 711,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C075",
+   "name": "R_0402_1005Metric #2",
+   "part": "R_0402_1005Metric",
+   "category": "Resistors",
+   "nodeName": "R_0402_1005Metric^20Kg_DAQ_V1 (1)-2",
+   "nodeIndex": 715,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.0,
+    0.5,
+    0.35
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C076",
+   "name": "R_0603_1608Metric #30",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-30",
+   "nodeIndex": 719,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C077",
+   "name": "R_0603_1608Metric #31",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-31",
+   "nodeIndex": 723,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C078",
+   "name": "C_0603_1608Metric #14",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-14",
+   "nodeIndex": 727,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C079",
+   "name": "R_0603_1608Metric #32",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-32",
+   "nodeIndex": 730,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C080",
+   "name": "C_0603_1608Metric #15",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-15",
+   "nodeIndex": 734,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C081",
+   "name": "R_0603_1608Metric #33",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-33",
+   "nodeIndex": 737,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C082",
+   "name": "W5500--3DModel-STEP-56544 #1",
+   "part": "W5500--3DModel-STEP-56544",
+   "category": "Integrated Circuits",
+   "nodeName": "W5500--3DModel-STEP-56544^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 741,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 50,
+   "triangles": 8432,
+   "sizeMm": [
+    9.0,
+    9.0,
+    1.6
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C083",
+   "name": "C_0603_1608Metric #16",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-16",
+   "nodeIndex": 842,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C084",
+   "name": "C_0603_1608Metric #17",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-17",
+   "nodeIndex": 845,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C085",
+   "name": "IRF4905STRLPBF #1",
+   "part": "IRF4905STRLPBF",
+   "category": "Power Components",
+   "nodeName": "IRF4905STRLPBF^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 848,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 5,
+   "triangles": 536,
+   "sizeMm": [
+    10.16,
+    15.24,
+    4.95
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C086",
+   "name": "C_0603_1608Metric #18",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-18",
+   "nodeIndex": 859,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C087",
+   "name": "R_0603_1608Metric #34",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-34",
+   "nodeIndex": 862,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C088",
+   "name": "SOT-23-6 #1",
+   "part": "SOT-23-6",
+   "category": "Integrated Circuits",
+   "nodeName": "SOT-23-6^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 866,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 868,
+   "sizeMm": [
+    2.8,
+    2.9,
+    1.55
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C089",
+   "name": "R_0603_1608Metric #35",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-35",
+   "nodeIndex": 869,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C090",
+   "name": "Crystal_SMD_3225-4Pin_3.2x2.5mm #2",
+   "part": "Crystal_SMD_3225-4Pin_3.2x2.5mm",
+   "category": "Other Components",
+   "nodeName": "Crystal_SMD_3225-4Pin_3.2x2.5mm^20Kg_DAQ_V1 (1)-2",
+   "nodeIndex": 873,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 336,
+   "sizeMm": [
+    2.5,
+    3.2,
+    0.64
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C091",
+   "name": "C_0603_1608Metric #19",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-19",
+   "nodeIndex": 877,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C092",
+   "name": "C_0603_1608Metric #20",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-20",
+   "nodeIndex": 880,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.7,
+    1.7,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C093",
+   "name": "S3B-PH-SM4-TB--3DModel-STEP-269445 #1",
+   "part": "S3B-PH-SM4-TB--3DModel-STEP-269445",
+   "category": "Connectors",
+   "nodeName": "S3B-PH-SM4-TB--3DModel-STEP-269445^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 883,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 6,
+   "triangles": 960,
+   "sizeMm": [
+    8.6,
+    9.9,
+    5.6
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C094",
+   "name": "HX711--3DModel-STEP-56544 #2",
+   "part": "HX711--3DModel-STEP-56544",
+   "category": "Integrated Circuits",
+   "nodeName": "HX711--3DModel-STEP-56544^20Kg_DAQ_V1 (1)-2",
+   "nodeIndex": 896,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 18,
+   "triangles": 2256,
+   "sizeMm": [
+    9.9,
+    6.0,
+    1.6
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C095",
+   "name": "C_0603_1608Metric #21",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-21",
+   "nodeIndex": 933,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C096",
+   "name": "C_0603_1608Metric #22",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-22",
+   "nodeIndex": 936,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C097",
+   "name": "C_0603_1608Metric #23",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-23",
+   "nodeIndex": 939,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C098",
+   "name": "C_0603_1608Metric #24",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-24",
+   "nodeIndex": 942,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C099",
+   "name": "C_0603_1608Metric #25",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-25",
+   "nodeIndex": 945,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C100",
+   "name": "USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal #1",
+   "part": "USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+   "category": "Connectors",
+   "nodeName": "USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 948,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 36,
+   "triangles": 5276,
+   "sizeMm": [
+    7.78,
+    8.94,
+    4.26
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C101",
+   "name": "R_0603_1608Metric #36",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-36",
+   "nodeIndex": 1021,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C102",
+   "name": "C_0603_1608Metric #26",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-26",
+   "nodeIndex": 1025,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C103",
+   "name": "R_0402_1005Metric #3",
+   "part": "R_0402_1005Metric",
+   "category": "Resistors",
+   "nodeName": "R_0402_1005Metric^20Kg_DAQ_V1 (1)-3",
+   "nodeIndex": 1028,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.0,
+    0.5,
+    0.35
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C104",
+   "name": "R_0603_1608Metric #37",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-37",
+   "nodeIndex": 1032,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C105",
+   "name": "R_0603_1608Metric #38",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-38",
+   "nodeIndex": 1036,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C106",
+   "name": "C_0603_1608Metric #27",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-27",
+   "nodeIndex": 1040,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C107",
+   "name": "C_0603_1608Metric #28",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-28",
+   "nodeIndex": 1043,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C108",
+   "name": "C_0805_2012Metric #1",
+   "part": "C_0805_2012Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0805_2012Metric^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 1046,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.25,
+    2.0,
+    1.25
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C109",
+   "name": "R_0603_1608Metric #39",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-39",
+   "nodeIndex": 1049,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C110",
+   "name": "C_0603_1608Metric #29",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-29",
+   "nodeIndex": 1053,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C111",
+   "name": "C_0603_1608Metric #30",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-30",
+   "nodeIndex": 1056,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C112",
+   "name": "C_0603_1608Metric #31",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-31",
+   "nodeIndex": 1059,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C113",
+   "name": "C_0603_1608Metric #32",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-32",
+   "nodeIndex": 1062,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C114",
+   "name": "R_0603_1608Metric #40",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-40",
+   "nodeIndex": 1065,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C115",
+   "name": "C_0603_1608Metric #33",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-33",
+   "nodeIndex": 1069,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C116",
+   "name": "R_0603_1608Metric #41",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-41",
+   "nodeIndex": 1072,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C117",
+   "name": "C_0603_1608Metric #34",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-34",
+   "nodeIndex": 1076,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C118",
+   "name": "C_0603_1608Metric #35",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-35",
+   "nodeIndex": 1079,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C119",
+   "name": "R_0603_1608Metric #42",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-42",
+   "nodeIndex": 1082,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C120",
+   "name": "R_0603_1608Metric #43",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-43",
+   "nodeIndex": 1086,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C121",
+   "name": "PinHeader_1x01_P2.54mm_Vertical #2",
+   "part": "PinHeader_1x01_P2.54mm_Vertical",
+   "category": "Connectors",
+   "nodeName": "PinHeader_1x01_P2.54mm_Vertical^20Kg_DAQ_V1 (1)-2",
+   "nodeIndex": 1090,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 76,
+   "sizeMm": [
+    2.54,
+    2.54,
+    11.54
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C122",
+   "name": "C_0603_1608Metric #36",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-36",
+   "nodeIndex": 1093,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C123",
+   "name": "D_0805_2012Metric #1",
+   "part": "D_0805_2012Metric",
+   "category": "Other Components",
+   "nodeName": "D_0805_2012Metric^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 1096,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 628,
+   "sizeMm": [
+    2.0,
+    1.27,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C124",
+   "name": "C_0603_1608Metric #37",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-37",
+   "nodeIndex": 1099,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C125",
+   "name": "C_0603_1608Metric #38",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-38",
+   "nodeIndex": 1102,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C126",
+   "name": "R_0603_1608Metric #44",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-44",
+   "nodeIndex": 1105,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C127",
+   "name": "C_0603_1608Metric #39",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-39",
+   "nodeIndex": 1109,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C128",
+   "name": "R_0603_1608Metric #45",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-45",
+   "nodeIndex": 1112,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C129",
+   "name": "R_0603_1608Metric #46",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-46",
+   "nodeIndex": 1116,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C130",
+   "name": "R_0603_1608Metric #47",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-47",
+   "nodeIndex": 1120,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C131",
+   "name": "R_0603_1608Metric #48",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-48",
+   "nodeIndex": 1124,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C132",
+   "name": "C_0603_1608Metric #40",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-40",
+   "nodeIndex": 1128,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C133",
+   "name": "PinSocket_1x03_P2.54mm_Horizontal #1",
+   "part": "PinSocket_1x03_P2.54mm_Horizontal",
+   "category": "Connectors",
+   "nodeName": "PinSocket_1x03_P2.54mm_Horizontal^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 1131,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 460,
+   "sizeMm": [
+    10.13,
+    7.62,
+    5.84
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C134",
+   "name": "R_0603_1608Metric #49",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-49",
+   "nodeIndex": 1134,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.7,
+    1.7,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C135",
+   "name": "C_0603_1608Metric #41",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-41",
+   "nodeIndex": 1138,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C136",
+   "name": "R_0603_1608Metric #50",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-50",
+   "nodeIndex": 1141,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C137",
+   "name": "PinHeader_1x04_P2.54mm_Vertical #1",
+   "part": "PinHeader_1x04_P2.54mm_Vertical",
+   "category": "Connectors",
+   "nodeName": "PinHeader_1x04_P2.54mm_Vertical^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 1145,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 292,
+   "sizeMm": [
+    10.16,
+    2.54,
+    11.54
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C138",
+   "name": "C_0603_1608Metric #42",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-42",
+   "nodeIndex": 1148,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C139",
+   "name": "C_0603_1608Metric #43",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-43",
+   "nodeIndex": 1151,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C140",
+   "name": "C_0603_1608Metric #44",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-44",
+   "nodeIndex": 1154,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C141",
+   "name": "C_0603_1608Metric #45",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-45",
+   "nodeIndex": 1157,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C142",
+   "name": "LED_0805_2012Metric #3",
+   "part": "LED_0805_2012Metric",
+   "category": "LEDs",
+   "nodeName": "LED_0805_2012Metric^20Kg_DAQ_V1 (1)-3",
+   "nodeIndex": 1160,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 328,
+   "sizeMm": [
+    2.0,
+    1.25,
+    1.1
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C143",
+   "name": "R_0603_1608Metric #51",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-51",
+   "nodeIndex": 1163,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C144",
+   "name": "R_0402_1005Metric #4",
+   "part": "R_0402_1005Metric",
+   "category": "Resistors",
+   "nodeName": "R_0402_1005Metric^20Kg_DAQ_V1 (1)-4",
+   "nodeIndex": 1167,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.0,
+    0.5,
+    0.35
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C145",
+   "name": "R_0603_1608Metric #52",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-52",
+   "nodeIndex": 1171,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C146",
+   "name": "C_1206_3216Metric #3",
+   "part": "C_1206_3216Metric",
+   "category": "Capacitors",
+   "nodeName": "C_1206_3216Metric^20Kg_DAQ_V1 (1)-3",
+   "nodeIndex": 1175,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    3.2,
+    1.6
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C147",
+   "name": "R_0603_1608Metric #53",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-53",
+   "nodeIndex": 1178,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C148",
+   "name": "C_0603_1608Metric #46",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-46",
+   "nodeIndex": 1182,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C149",
+   "name": "C_0402_1005Metric #1",
+   "part": "C_0402_1005Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0402_1005Metric^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 1185,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C150",
+   "name": "C_0603_1608Metric #47",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-47",
+   "nodeIndex": 1188,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C151",
+   "name": "R_0603_1608Metric #54",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-54",
+   "nodeIndex": 1191,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C152",
+   "name": "C_0603_1608Metric #48",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-48",
+   "nodeIndex": 1195,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C153",
+   "name": "R_0603_1608Metric #55",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-55",
+   "nodeIndex": 1198,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C154",
+   "name": "Buzzer_12x9.5RM7.6 #1",
+   "part": "Buzzer_12x9.5RM7.6",
+   "category": "Other Components",
+   "nodeName": "Buzzer_12x9.5RM7.6^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 1202,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 3354,
+   "sizeMm": [
+    12.0,
+    12.0,
+    12.53
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C155",
+   "name": "C_1206_3216Metric #4",
+   "part": "C_1206_3216Metric",
+   "category": "Capacitors",
+   "nodeName": "C_1206_3216Metric^20Kg_DAQ_V1 (1)-4",
+   "nodeIndex": 1205,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    3.2,
+    1.6,
+    1.6
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C156",
+   "name": "R_0402_1005Metric #5",
+   "part": "R_0402_1005Metric",
+   "category": "Resistors",
+   "nodeName": "R_0402_1005Metric^20Kg_DAQ_V1 (1)-5",
+   "nodeIndex": 1208,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.0,
+    0.5,
+    0.35
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C157",
+   "name": "D_SMA #1",
+   "part": "D_SMA",
+   "category": "Other Components",
+   "nodeName": "D_SMA^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 1212,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 212,
+   "sizeMm": [
+    5.0,
+    2.7,
+    2.22
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C158",
+   "name": "C_0603_1608Metric #49",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-49",
+   "nodeIndex": 1215,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C159",
+   "name": "LQFP-100_14x14mm_P0.5mm #1",
+   "part": "LQFP-100_14x14mm_P0.5mm",
+   "category": "Integrated Circuits",
+   "nodeName": "LQFP-100_14x14mm_P0.5mm^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 1218,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 13638,
+   "sizeMm": [
+    16.0,
+    16.0,
+    1.5
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C160",
+   "name": "SOT-23-5 #1",
+   "part": "SOT-23-5",
+   "category": "Integrated Circuits",
+   "nodeName": "SOT-23-5^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 1221,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 736,
+   "sizeMm": [
+    2.8,
+    2.9,
+    1.55
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C161",
+   "name": "R_0603_1608Metric #56",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-56",
+   "nodeIndex": 1224,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C162",
+   "name": "R_0603_1608Metric #57",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-57",
+   "nodeIndex": 1228,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C163",
+   "name": "R_0603_1608Metric #58",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-58",
+   "nodeIndex": 1232,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C164",
+   "name": "R_0603_1608Metric #59",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-59",
+   "nodeIndex": 1236,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C165",
+   "name": "C_0603_1608Metric #50",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-50",
+   "nodeIndex": 1240,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C166",
+   "name": "R_0603_1608Metric #60",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-60",
+   "nodeIndex": 1243,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C167",
+   "name": "R_0603_1608Metric #61",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-61",
+   "nodeIndex": 1247,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C168",
+   "name": "C_0603_1608Metric #51",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-51",
+   "nodeIndex": 1251,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C169",
+   "name": "C_0603_1608Metric #52",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-52",
+   "nodeIndex": 1254,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C170",
+   "name": "C_0603_1608Metric #53",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-53",
+   "nodeIndex": 1257,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C171",
+   "name": "R_0603_1608Metric #62",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-62",
+   "nodeIndex": 1260,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C172",
+   "name": "C_0603_1608Metric #54",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-54",
+   "nodeIndex": 1264,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C173",
+   "name": "R_0603_1608Metric #63",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-63",
+   "nodeIndex": 1267,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C174",
+   "name": "PinHeader_1x01_P2.54mm_Vertical #3",
+   "part": "PinHeader_1x01_P2.54mm_Vertical",
+   "category": "Connectors",
+   "nodeName": "PinHeader_1x01_P2.54mm_Vertical^20Kg_DAQ_V1 (1)-3",
+   "nodeIndex": 1271,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 76,
+   "sizeMm": [
+    2.54,
+    2.54,
+    11.54
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C175",
+   "name": "C_0603_1608Metric #55",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-55",
+   "nodeIndex": 1274,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C176",
+   "name": "C_0603_1608Metric #56",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-56",
+   "nodeIndex": 1277,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.7,
+    1.7,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C177",
+   "name": "R_0603_1608Metric #64",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-64",
+   "nodeIndex": 1280,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C178",
+   "name": "R_0603_1608Metric #65",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-65",
+   "nodeIndex": 1284,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C179",
+   "name": "R_0603_1608Metric #66",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-66",
+   "nodeIndex": 1288,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C180",
+   "name": "R_0603_1608Metric #67",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-67",
+   "nodeIndex": 1292,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C181",
+   "name": "R_0402_1005Metric #6",
+   "part": "R_0402_1005Metric",
+   "category": "Resistors",
+   "nodeName": "R_0402_1005Metric^20Kg_DAQ_V1 (1)-6",
+   "nodeIndex": 1296,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.0,
+    0.5,
+    0.35
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C182",
+   "name": "C_0603_1608Metric #57",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-57",
+   "nodeIndex": 1300,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C183",
+   "name": "R_0603_1608Metric #68",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-68",
+   "nodeIndex": 1303,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C184",
+   "name": "C_0603_1608Metric #58",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-58",
+   "nodeIndex": 1307,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C185",
+   "name": "R_0603_1608Metric #69",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-69",
+   "nodeIndex": 1310,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C186",
+   "name": "R_0603_1608Metric #70",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-70",
+   "nodeIndex": 1314,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C187",
+   "name": "SOT-23 #5",
+   "part": "SOT-23",
+   "category": "Other Components",
+   "nodeName": "SOT-23^20Kg_DAQ_V1 (1)-5",
+   "nodeIndex": 1318,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 448,
+   "sizeMm": [
+    2.5,
+    3.0,
+    1.2
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C188",
+   "name": "R_0603_1608Metric #71",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-71",
+   "nodeIndex": 1321,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C189",
+   "name": "C_0603_1608Metric #59",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-59",
+   "nodeIndex": 1325,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C190",
+   "name": "BarrelJack_GCT_DCJ200-10-A_Horizontal #1",
+   "part": "BarrelJack_GCT_DCJ200-10-A_Horizontal",
+   "category": "Connectors",
+   "nodeName": "BarrelJack_GCT_DCJ200-10-A_Horizontal^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 1328,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 2362,
+   "sizeMm": [
+    14.3,
+    9.55,
+    14.59
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C191",
+   "name": "C_0603_1608Metric #60",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-60",
+   "nodeIndex": 1331,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C192",
+   "name": "R_0603_1608Metric #72",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-72",
+   "nodeIndex": 1334,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C193",
+   "name": "R_0603_1608Metric #73",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-73",
+   "nodeIndex": 1338,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C194",
+   "name": "C_0603_1608Metric #61",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-61",
+   "nodeIndex": 1342,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C195",
+   "name": "C_0603_1608Metric #62",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-62",
+   "nodeIndex": 1345,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C196",
+   "name": "R_0603_1608Metric #74",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-74",
+   "nodeIndex": 1348,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C197",
+   "name": "C_0603_1608Metric #63",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-63",
+   "nodeIndex": 1352,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C198",
+   "name": "R_0603_1608Metric #75",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-75",
+   "nodeIndex": 1355,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C199",
+   "name": "C_0603_1608Metric #64",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-64",
+   "nodeIndex": 1359,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C200",
+   "name": "R_0603_1608Metric #76",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-76",
+   "nodeIndex": 1362,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.7,
+    1.7,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C201",
+   "name": "C_1206_3216Metric #5",
+   "part": "C_1206_3216Metric",
+   "category": "Capacitors",
+   "nodeName": "C_1206_3216Metric^20Kg_DAQ_V1 (1)-5",
+   "nodeIndex": 1366,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    3.2,
+    1.6
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C202",
+   "name": "C_0603_1608Metric #65",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-65",
+   "nodeIndex": 1369,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.7,
+    1.7,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C203",
+   "name": "C_0603_1608Metric #66",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-66",
+   "nodeIndex": 1372,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.7,
+    1.7,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C204",
+   "name": "C_0603_1608Metric #67",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-67",
+   "nodeIndex": 1375,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C205",
+   "name": "R_0603_1608Metric #77",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-77",
+   "nodeIndex": 1378,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C206",
+   "name": "R_0603_1608Metric #78",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-78",
+   "nodeIndex": 1382,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C207",
+   "name": "C_0603_1608Metric #68",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-68",
+   "nodeIndex": 1386,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C208",
+   "name": "C_0603_1608Metric #69",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-69",
+   "nodeIndex": 1389,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C209",
+   "name": "C_0603_1608Metric #70",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-70",
+   "nodeIndex": 1392,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C210",
+   "name": "HX711--3DModel-STEP-56544 #3",
+   "part": "HX711--3DModel-STEP-56544",
+   "category": "Integrated Circuits",
+   "nodeName": "HX711--3DModel-STEP-56544^20Kg_DAQ_V1 (1)-3",
+   "nodeIndex": 1395,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 18,
+   "triangles": 2256,
+   "sizeMm": [
+    9.9,
+    6.0,
+    1.6
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C211",
+   "name": "C_0603_1608Metric #71",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-71",
+   "nodeIndex": 1432,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C212",
+   "name": "R_0402_1005Metric #7",
+   "part": "R_0402_1005Metric",
+   "category": "Resistors",
+   "nodeName": "R_0402_1005Metric^20Kg_DAQ_V1 (1)-7",
+   "nodeIndex": 1435,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.0,
+    0.5,
+    0.35
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C213",
+   "name": "R_0603_1608Metric #79",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-79",
+   "nodeIndex": 1439,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C214",
+   "name": "C_0603_1608Metric #72",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-72",
+   "nodeIndex": 1443,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C215",
+   "name": "R_0603_1608Metric #80",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-80",
+   "nodeIndex": 1446,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C216",
+   "name": "PinHeader_1x01_P2.54mm_Vertical #4",
+   "part": "PinHeader_1x01_P2.54mm_Vertical",
+   "category": "Connectors",
+   "nodeName": "PinHeader_1x01_P2.54mm_Vertical^20Kg_DAQ_V1 (1)-4",
+   "nodeIndex": 1450,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 76,
+   "sizeMm": [
+    2.54,
+    2.54,
+    11.54
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C217",
+   "name": "R_0603_1608Metric #81",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-81",
+   "nodeIndex": 1453,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C218",
+   "name": "AP2114H-3.3TRG1 #2",
+   "part": "AP2114H-3.3TRG1",
+   "category": "Power Components",
+   "nodeName": "AP2114H-3.3TRG1^20Kg_DAQ_V1 (1)-2",
+   "nodeIndex": 1457,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 5,
+   "triangles": 416,
+   "sizeMm": [
+    7.0,
+    6.5,
+    1.65
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C219",
+   "name": "R_0603_1608Metric #82",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-82",
+   "nodeIndex": 1468,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C220",
+   "name": "C_1206_3216Metric #6",
+   "part": "C_1206_3216Metric",
+   "category": "Capacitors",
+   "nodeName": "C_1206_3216Metric^20Kg_DAQ_V1 (1)-6",
+   "nodeIndex": 1472,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    3.2,
+    1.6
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C221",
+   "name": "R_0603_1608Metric #83",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-83",
+   "nodeIndex": 1475,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C222",
+   "name": "C_0603_1608Metric #73",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-73",
+   "nodeIndex": 1479,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C223",
+   "name": "R_0402_1005Metric #8",
+   "part": "R_0402_1005Metric",
+   "category": "Resistors",
+   "nodeName": "R_0402_1005Metric^20Kg_DAQ_V1 (1)-8",
+   "nodeIndex": 1482,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.0,
+    0.5,
+    0.35
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C224",
+   "name": "D_0805_2012Metric #2",
+   "part": "D_0805_2012Metric",
+   "category": "Other Components",
+   "nodeName": "D_0805_2012Metric^20Kg_DAQ_V1 (1)-2",
+   "nodeIndex": 1486,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 628,
+   "sizeMm": [
+    2.0,
+    1.27,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C225",
+   "name": "C_0603_1608Metric #74",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-74",
+   "nodeIndex": 1489,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C226",
+   "name": "R_0603_1608Metric #84",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-84",
+   "nodeIndex": 1492,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C227",
+   "name": "C_1206_3216Metric #7",
+   "part": "C_1206_3216Metric",
+   "category": "Capacitors",
+   "nodeName": "C_1206_3216Metric^20Kg_DAQ_V1 (1)-7",
+   "nodeIndex": 1496,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    3.2,
+    1.6
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C228",
+   "name": "R_0603_1608Metric #85",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-85",
+   "nodeIndex": 1499,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C229",
+   "name": "R_0603_1608Metric #86",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-86",
+   "nodeIndex": 1503,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C230",
+   "name": "C_0603_1608Metric #75",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-75",
+   "nodeIndex": 1507,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C231",
+   "name": "C_0603_1608Metric #76",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-76",
+   "nodeIndex": 1510,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C232",
+   "name": "C_0603_1608Metric #77",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-77",
+   "nodeIndex": 1513,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C233",
+   "name": "R_0603_1608Metric #87",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-87",
+   "nodeIndex": 1516,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C234",
+   "name": "R_0603_1608Metric #88",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-88",
+   "nodeIndex": 1520,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C235",
+   "name": "C_0603_1608Metric #78",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-78",
+   "nodeIndex": 1524,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C236",
+   "name": "R_0603_1608Metric #89",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-89",
+   "nodeIndex": 1527,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C237",
+   "name": "R_0603_1608Metric #90",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-90",
+   "nodeIndex": 1531,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.45
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C238",
+   "name": "D_SOD-882 #1",
+   "part": "D_SOD-882",
+   "category": "Other Components",
+   "nodeName": "D_SOD-882^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 1535,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 60,
+   "sizeMm": [
+    0.6,
+    1.0,
+    0.49
+   ],
+   "side": "top"
+  },
+  {
+   "id": "C239",
+   "name": "R_0603_1608Metric #91",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-91",
+   "nodeIndex": 1538,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "bottom"
+  },
+  {
+   "id": "C240",
+   "name": "R_0603_1608Metric #92",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-92",
+   "nodeIndex": 1542,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "bottom"
+  },
+  {
+   "id": "C241",
+   "name": "C_0603_1608Metric #79",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-79",
+   "nodeIndex": 1546,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.8
+   ],
+   "side": "bottom"
+  },
+  {
+   "id": "C242",
+   "name": "C_0603_1608Metric #80",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-80",
+   "nodeIndex": 1549,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "bottom"
+  },
+  {
+   "id": "C243",
+   "name": "D_SOD-882 #2",
+   "part": "D_SOD-882",
+   "category": "Other Components",
+   "nodeName": "D_SOD-882^20Kg_DAQ_V1 (1)-2",
+   "nodeIndex": 1552,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 60,
+   "sizeMm": [
+    0.6,
+    1.0,
+    0.49
+   ],
+   "side": "bottom"
+  },
+  {
+   "id": "C244",
+   "name": "S3B-PH-SM4-TB--3DModel-STEP-269445 #2",
+   "part": "S3B-PH-SM4-TB--3DModel-STEP-269445",
+   "category": "Connectors",
+   "nodeName": "S3B-PH-SM4-TB--3DModel-STEP-269445^20Kg_DAQ_V1 (1)-2",
+   "nodeIndex": 1555,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 6,
+   "triangles": 960,
+   "sizeMm": [
+    8.6,
+    9.9,
+    5.6
+   ],
+   "side": "bottom"
+  },
+  {
+   "id": "C245",
+   "name": "D_SOD-882 #3",
+   "part": "D_SOD-882",
+   "category": "Other Components",
+   "nodeName": "D_SOD-882^20Kg_DAQ_V1 (1)-3",
+   "nodeIndex": 1568,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 60,
+   "sizeMm": [
+    0.6,
+    1.0,
+    0.49
+   ],
+   "side": "bottom"
+  },
+  {
+   "id": "C246",
+   "name": "C_0603_1608Metric #81",
+   "part": "C_0603_1608Metric",
+   "category": "Capacitors",
+   "nodeName": "C_0603_1608Metric^20Kg_DAQ_V1 (1)-81",
+   "nodeIndex": 1571,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 332,
+   "sizeMm": [
+    0.8,
+    1.6,
+    0.8
+   ],
+   "side": "bottom"
+  },
+  {
+   "id": "C247",
+   "name": "S3B-PH-SM4-TB--3DModel-STEP-269445 #3",
+   "part": "S3B-PH-SM4-TB--3DModel-STEP-269445",
+   "category": "Connectors",
+   "nodeName": "S3B-PH-SM4-TB--3DModel-STEP-269445^20Kg_DAQ_V1 (1)-3",
+   "nodeIndex": 1574,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 6,
+   "triangles": 960,
+   "sizeMm": [
+    8.6,
+    9.9,
+    5.6
+   ],
+   "side": "bottom"
+  },
+  {
+   "id": "C248",
+   "name": "R_0603_1608Metric #93",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-93",
+   "nodeIndex": 1587,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "bottom"
+  },
+  {
+   "id": "C249",
+   "name": "S3B-PH-SM4-TB--3DModel-STEP-269445 #4",
+   "part": "S3B-PH-SM4-TB--3DModel-STEP-269445",
+   "category": "Connectors",
+   "nodeName": "S3B-PH-SM4-TB--3DModel-STEP-269445^20Kg_DAQ_V1 (1)-4",
+   "nodeIndex": 1591,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 6,
+   "triangles": 960,
+   "sizeMm": [
+    9.9,
+    8.6,
+    5.6
+   ],
+   "side": "bottom"
+  },
+  {
+   "id": "C250",
+   "name": "S3B-PH-SM4-TB--3DModel-STEP-269445 #5",
+   "part": "S3B-PH-SM4-TB--3DModel-STEP-269445",
+   "category": "Connectors",
+   "nodeName": "S3B-PH-SM4-TB--3DModel-STEP-269445^20Kg_DAQ_V1 (1)-5",
+   "nodeIndex": 1604,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 6,
+   "triangles": 960,
+   "sizeMm": [
+    8.6,
+    9.9,
+    5.6
+   ],
+   "side": "bottom"
+  },
+  {
+   "id": "C251",
+   "name": "D_SOD-523 #1",
+   "part": "D_SOD-523",
+   "category": "Other Components",
+   "nodeName": "D_SOD-523^20Kg_DAQ_V1 (1)-1",
+   "nodeIndex": 1617,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 2,
+   "triangles": 68,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.63
+   ],
+   "side": "bottom"
+  },
+  {
+   "id": "C252",
+   "name": "R_0603_1608Metric #94",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-94",
+   "nodeIndex": 1620,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "bottom"
+  },
+  {
+   "id": "C253",
+   "name": "R_0603_1608Metric #95",
+   "part": "R_0603_1608Metric",
+   "category": "Resistors",
+   "nodeName": "R_0603_1608Metric^20Kg_DAQ_V1 (1)-95",
+   "nodeIndex": 1624,
+   "parentAssembly": "20Kg_DAQ_V1 (1) (Default)",
+   "meshCount": 3,
+   "triangles": 244,
+   "sizeMm": [
+    1.6,
+    0.8,
+    0.45
+   ],
+   "side": "bottom"
+  }
+ ]
+}

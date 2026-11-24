@@ -30,6 +30,9 @@ export class DrawingEngine {
     this.isDrawing = false;
     this.lastPoint = null;
     this.pointsBuffer = [];
+    this.stage = null;
+    this.dataManager = null;
+    this.routeStartPart = null;
 
     // Listener bindings
     this.boundPointerDown = this.onPointerDown.bind(this);
@@ -143,6 +146,33 @@ export class DrawingEngine {
     return null;
   }
 
+  setStage(stage, dataManager) {
+    this.stage = stage;
+    this.dataManager = dataManager;
+  }
+
+  findComponentUnderPointer(e) {
+    if (!this.stage || !this.dataManager) return null;
+    const rect = this.canvasElement.getBoundingClientRect();
+    const ptr = new THREE.Vector2(
+      ((e.clientX - rect.left) / rect.width) * 2 - 1,
+      -((e.clientY - rect.top) / rect.height) * 2 + 1
+    );
+    this.raycaster.setFromCamera(ptr, this.camera);
+    const intersects = this.raycaster.intersectObjects(this.stage.children, true);
+    if (intersects.length > 0) {
+      let cur = intersects[0].object;
+      while (cur && cur !== this.stage) {
+        if (cur.userData?.compId) {
+          const ref = this.dataManager.getRefForCompId(cur.userData.compId);
+          if (ref) return ref;
+        }
+        cur = cur.parent;
+      }
+    }
+    return null;
+  }
+
   onPointerDown(e) {
     if (!this.enabled) return;
 
@@ -151,6 +181,13 @@ export class DrawingEngine {
 
     const pt = this.getCanvasPointFromEvent(e);
     if (!pt) return; // Pointer clicked outside board
+
+    // If pen tool, record starting component for route validation
+    if (this.tool === 'pen') {
+      this.routeStartPart = this.findComponentUnderPointer(e);
+    } else {
+      this.routeStartPart = null;
+    }
 
     // Disable OrbitControls while drawing
     if (this.controls) this.controls.enabled = false;
@@ -203,6 +240,37 @@ export class DrawingEngine {
 
     // Re-enable OrbitControls
     if (this.controls) this.controls.enabled = true;
+
+    // Route Validation: Check if route connected two parts on active net
+    if (this.tool === 'pen' && this.routeStartPart) {
+      const endPart = this.findComponentUnderPointer(e);
+      if (endPart && this.routeStartPart !== endPart) {
+        const netName = this.activeNet ? (this.activeNet.name.split(' ')[0] || this.activeNet.name) : null;
+        if (this.dataManager) {
+          const res = this.dataManager.validateRoute(this.routeStartPart, endPart, netName);
+          if (!res.valid) {
+            window.dispatchEvent(new CustomEvent('daq-route-warning', {
+              detail: {
+                refA: this.routeStartPart,
+                refB: endPart,
+                net: netName,
+                warning: res.warning || `Warning: ${this.routeStartPart} and ${endPart} are not both on net ${netName}!`
+              }
+            }));
+          } else if (res.valid && res.message) {
+            window.dispatchEvent(new CustomEvent('daq-route-success', {
+              detail: {
+                refA: this.routeStartPart,
+                refB: endPart,
+                net: netName,
+                message: res.message
+              }
+            }));
+          }
+        }
+      }
+      this.routeStartPart = null;
+    }
 
     const activeLayer = this.layerManager.getActiveLayer();
     if (activeLayer) {

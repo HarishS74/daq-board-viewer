@@ -74,11 +74,11 @@ export class TraceMode {
     window.addEventListener('trace-panel-closed', () => {
       this.disable();
     });
+  }
 
-    // Pre-load reference photo on top layer in memory without showing until activated
-    this.layerManager.loadImage('top', '/reference_trace.jpg')
-      .catch(() => this.layerManager.loadImage('top', '/schematic.jpg'))
-      .catch(() => {});
+  setStage(stage, dataManager) {
+    this.stage = stage;
+    this.drawingEngine.setStage(stage, dataManager);
   }
 
   setPcbNode(node) {
@@ -93,9 +93,11 @@ export class TraceMode {
     el.style.display = 'none';
     el.innerHTML = `
       <svg class="hint-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>
+        <polyline points="3 17 8 12 13 12 17 7 21 7"/>
+        <circle cx="3" cy="17" r="1.5" fill="currentColor"/>
+        <circle cx="21" cy="7" r="1.5" fill="currentColor"/>
       </svg>
-      <span class="hint-text" id="traceHintText">Tracing on Top Layer · Pen (6px) · [P] Pen [E] Eraser [Ctrl+Z] Undo</span>
+      <span class="hint-text" id="traceHintText">Top · Pen (6px) · [P/E/1/2/Z]</span>
     `;
     this.container.appendChild(el);
     return el;
@@ -105,11 +107,12 @@ export class TraceMode {
     const textEl = document.getElementById('traceHintText');
     if (!textEl) return;
     const layer = this.layerManager.getActiveLayer();
-    const layerName = layer ? layer.name : 'Layer';
-    const toolName = state.tool === 'pen' ? `Pen (${state.brushSize}px)` : `Eraser (${state.brushSize}px)`;
-    const netName = state.activeNet ? `· Net: ${state.activeNet.name.split(' ')[0]}` : '';
+    const side = layer ? (layer.side === 'top' ? 'Top' : 'Bottom') : 'Top';
+    const tool = state.tool === 'pen' ? `Pen (${state.brushSize}px)` : 'Erase';
+    const net = state.activeNet ? (state.activeNet.name.split(' ')[0] || state.activeNet.name) : 'No Net';
 
-    textEl.textContent = `Tracing on ${layerName} · ${toolName} ${netName} · [P] Pen [E] Eraser [1/2] Flip [Ctrl+Z] Undo`;
+    // Shortened status line format per user specification
+    textEl.textContent = `${side} · ${tool} · ${net} · [P/E/1/2/Z]`;
   }
 
   enable() {

@@ -208,6 +208,13 @@ export class LayerManager {
     });
   }
 
+  removeImage(layerId) {
+    const layer = this.layers.get(layerId);
+    if (!layer) return;
+    layer.image = null;
+    this.redrawLayer(layerId);
+  }
+
   updateAlignment(layerId, delta) {
     const layer = this.layers.get(layerId);
     if (!layer) return;

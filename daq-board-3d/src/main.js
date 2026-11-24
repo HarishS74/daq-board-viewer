@@ -5,110 +5,11 @@ import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { TraceMode } from './trace/TraceMode.js';
+import { dataManager } from './dataManager.js';
 
 // ─── DOM Helpers ─────────────────────────────────────────────────────────────
 const $ = (id) => document.getElementById(id);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
-
-// ─── Component Data & Schematic Mappings ─────────────────────────────────────
-const SCHEMATIC_COMPONENTS = {
-  IC1: {
-    compId: 'C159',
-    badge: 'IC1',
-    title: 'STM32 Cortex-M4 Master MCU',
-    category: 'Processor & Digital Core',
-    desc: 'High-performance central MCU responsible for orchestrating multi-channel ADC sampling, digital filtering, timestamping, and protocol packetization.',
-    specs: ['168 MHz Clock', 'LQFP-100 (14×14mm)', 'Hardware FPU', 'Direct DMA Access']
-  },
-  IC2: {
-    compId: 'C082',
-    badge: 'IC2',
-    title: 'W5500 Hardware TCP/IP Ethernet',
-    category: 'Communication Core',
-    desc: 'Hardwired TCP/IP embedded Ethernet controller providing robust 10/100 Mbps telemetry streaming with 32KB internal socket memory buffers.',
-    specs: ['10/100 Mbps PHY', '32KB TX/RX Buffer', '8 Sockets', '80 MHz High-Speed SPI']
-  },
-  IC3: {
-    compId: 'C055',
-    badge: 'IC3',
-    title: 'HX711 24-Bit Precision ADC',
-    category: 'Analog Front End / ADC',
-    desc: 'Precision 24-bit delta-sigma analog-to-digital converter for high-resolution strain gauge and bridge sensor measurement (3 independent channels on board).',
-    specs: ['24-Bit Delta-Sigma', 'Gain 32/64/128', 'Differential Inputs', 'Low-Noise PGA']
-  },
-  IC4: {
-    compId: 'C067',
-    badge: 'IC4',
-    title: 'LM76003 Synchronous Buck Regulator',
-    category: 'Power Delivery Network',
-    desc: '3.5A continuous synchronous step-down voltage regulator delivering ultra-clean, low-ripple power to digital and sensitive analog rails.',
-    specs: ['3.5V to 60V Input', '3.5A Continuous Output', '95% Peak Efficiency', 'Spread-Spectrum EMI']
-  },
-  CON2: {
-    compId: 'C011',
-    badge: 'CON2',
-    title: 'HR911105A RJ45 Modular Jack',
-    category: 'Ethernet Interface',
-    desc: 'Industrial 10/100Base-T Ethernet connector featuring integrated 1:1 isolation transformers, common-mode filtering, and robust nickel shielding.',
-    specs: ['1500 Vrms Isolation', 'Integrated Magnetics', 'Internal Status LEDs', 'Nickel-Plated Shield']
-  },
-  CON1: {
-    compId: 'C100',
-    badge: 'CON1',
-    title: 'USB Type-C Configuration Port',
-    category: 'Communication Interface',
-    desc: 'Mid-mount USB 2.0/Power Delivery connector used for board diagnostics, high-speed telemetry logging, and direct in-system firmware updates.',
-    specs: ['5A / 20V Rated (100W)', '16-Pin Mid-Mount', '10,000 Cycle Durability', 'Through-Hole Ground Stakes']
-  },
-  CON4: {
-    compId: 'C009',
-    badge: 'CON4',
-    title: 'XT60PW-F High-Current DC Connector',
-    category: 'Main DC Power Input',
-    desc: 'Polarized right-angle DC power connector engineered for high continuous current delivery with heavy gold-plated spring pins.',
-    specs: ['30A Cont. / 60A Peak', 'Gold-Plated Contacts', '< 0.50 mΩ Resistance', 'Keyed Polarity Nylon']
-  },
-  CON5: {
-    compId: 'C190',
-    badge: 'CON5',
-    title: 'Industrial DC Barrel Jack',
-    category: 'Auxiliary Power Input',
-    desc: 'Standard center-positive 2.1mm DC barrel jack serving as auxiliary laboratory and bench power input for field calibration.',
-    specs: ['2.1mm Pin', '5A Current Rating', 'Internal Ground Shunt', 'Horizontal Through-Hole']
-  },
-  LCD1: {
-    compId: 'C137',
-    badge: 'LCD1',
-    title: 'Display & Header Interface',
-    category: 'User Interface / Expansion',
-    desc: '2.54mm pitch breakout header providing direct SPI/I2C and GPIO lines to external TFT/OLED displays and status indicators.',
-    specs: ['2.54mm Pitch', 'Gold-Plated Pins', 'Multi-Protocol Bus', 'Direct MCU Lines']
-  },
-  AFE: {
-    compId: 'C006',
-    badge: 'AFE',
-    title: 'TLV9062 Precision Dual Op-Amps',
-    category: 'Analog Signal Conditioning',
-    desc: 'Rail-to-rail input and output dual operational amplifiers engineered for low-noise instrumentation signal amplification before ADC conversion.',
-    specs: ['10 MHz GBW', '6.5 V/µs Slew Rate', '0.3 mV Offset', 'RRIO Architecture']
-  },
-  XTAL: {
-    compId: 'C016',
-    badge: 'XTAL',
-    title: '25.000 MHz Master Reference Oscillator',
-    category: 'Clock & Synchronization',
-    desc: 'Hermetically seam-sealed SMD quartz crystal resonator providing low-jitter reference timing for the MCU and Ethernet PHY.',
-    specs: ['25.000 MHz', '±10 ppm Stability', '3.2×2.5mm Package', 'Low Phase Jitter']
-  },
-  SENSORS: {
-    compId: 'C001',
-    badge: 'JST',
-    title: 'JST PH Sensor Input Headers',
-    category: 'Analog Bridge Channels',
-    desc: 'Shrouded 2.0mm pitch right-angle headers linking multi-channel external Wheatstone bridge load cells and analog force transducers.',
-    specs: ['2.00mm Pitch', 'Friction Lock', 'Gold-Plated Contacts', '4-Pin Differential']
-  }
-};
 
 // ─── App State ───────────────────────────────────────────────────────────────
 let mixer = null;
@@ -127,11 +28,17 @@ let isCameraAnimating = false;
 const defaultCameraPos = new THREE.Vector3(2.4, 1.7, 2.7);
 const defaultControlsTarget = new THREE.Vector3(0, 0, 0);
 
-// Component lookup map: compId -> THREE.Object3D
+// Component lookup map: compId (C001..C254) -> THREE.Object3D
 const componentMap = new Map();
 let activeHighlightedMeshes = [];
 let highlightTimer = null;
 let beaconObject = null;
+
+// Part Mapping Mode state
+let isPartMapModalOpen = false;
+let selectedMapCompId = null;
+let isUnmappedHighlightActive = false;
+let unmappedHighlightedMeshes = [];
 
 // ─── Render On Demand Architecture ──────────────────────────────────────────
 let renderRequested = false;
@@ -174,13 +81,13 @@ const renderer = new THREE.WebGLRenderer({
   depth: true
 });
 
-// Optimization: Strictly cap pixel ratio at 1.5 to eliminate high-DPI GPU fillrate bottleneck
+// Performance optimization: Cap pixel ratio at 1.5 to eliminate high-DPI GPU fillrate bottleneck
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 
-// Shadow Map: 512x512 with PCFShadowMap (4x reduction from 1024x1024 PCFSoft, crisp shadows, high FPS)
+// Shadow Map: 512x512 with PCFShadowMap (crisp shadows, high FPS)
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 
@@ -215,7 +122,7 @@ scene.add(hemiLight);
 const keyLight = new THREE.DirectionalLight(0xffffff, 1.4);
 keyLight.position.set(3.5, 6.0, 3.5);
 keyLight.castShadow = true;
-keyLight.shadow.mapSize.set(512, 512); // Optimized shadow map resolution
+keyLight.shadow.mapSize.set(512, 512);
 keyLight.shadow.camera.near = 0.1;
 keyLight.shadow.camera.far = 20;
 keyLight.shadow.camera.left = -3.5;
@@ -341,6 +248,26 @@ function setButtonActive(which) {
   $('bAssemble')?.classList.toggle('active', which === 'assemble');
 }
 
+// ─── Floating Toast Alerts ───────────────────────────────────────────────────
+export function showToast(message, type = 'info') {
+  const container = $('toastContainer');
+  if (!container) return;
+
+  const toast = document.createElement('div');
+  toast.className = `daq-toast ${type}`;
+  toast.innerHTML = `
+    <span>${message}</span>
+  `;
+  container.appendChild(toast);
+
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateX(20px)';
+    toast.style.transition = 'all 0.3s ease';
+    setTimeout(() => toast.remove(), 300);
+  }, 4000);
+}
+
 // ─── Model Loading with Real-time Progress Bar ───────────────────────────────
 function setBar(pct, details = '') {
   const b = $('loadBar');
@@ -352,10 +279,15 @@ function setBar(pct, details = '') {
   if (d && details) d.textContent = details;
 }
 
-function boot() {
-  setBar(8, 'Connecting to 3D pipeline…');
+async function boot() {
+  setBar(8, 'Loading verified schematic data…');
 
-  // Initialize Trace Mode orchestrator
+  // 1. Initialize central DataManager
+  await dataManager.init();
+
+  setBar(20, 'Connecting to 3D pipeline…');
+
+  // 2. Initialize Trace Mode orchestrator
   traceMode = new TraceMode({
     scene,
     camera,
@@ -366,9 +298,8 @@ function boot() {
     container: $('app')
   });
 
-  // Setup GLTF loader with Draco and Meshopt decompression
+  // 3. Setup GLTF loader with Draco and Meshopt decompression
   const loader = new GLTFLoader();
-
   const dracoLoader = new DRACOLoader();
   dracoLoader.setDecoderPath('/draco/');
   loader.setDRACOLoader(dracoLoader);
@@ -397,13 +328,13 @@ function boot() {
 
     (evt) => {
       if (evt.lengthComputable && evt.total > 0) {
-        const pct = Math.min(98, Math.max(8, Math.round((evt.loaded / evt.total) * 95)));
+        const pct = Math.min(98, Math.max(20, Math.round((evt.loaded / evt.total) * 95)));
         const loadedMB = (evt.loaded / (1024 * 1024)).toFixed(1);
         const totalMB = (evt.total / (1024 * 1024)).toFixed(1);
         setBar(pct, `Loading Draco geometry ${loadedMB} MB / ${totalMB} MB`);
       } else if (evt.loaded > 0) {
         const estimatedTotal = 2695480;
-        const pct = Math.min(95, Math.max(10, Math.round((evt.loaded / estimatedTotal) * 90)));
+        const pct = Math.min(95, Math.max(20, Math.round((evt.loaded / estimatedTotal) * 90)));
         const loadedMB = (evt.loaded / (1024 * 1024)).toFixed(1);
         setBar(pct, `Loading Draco geometry ${loadedMB} MB (${pct}%)`);
       }
@@ -427,7 +358,7 @@ function setupModel(gltf) {
   gltfScene.traverse((o) => { if (o.isLight || o.isCamera) extras.push(o); });
   extras.forEach((o) => o.removeFromParent());
 
-  // Traverse and index all component nodes
+  // Traverse and index all component nodes by compId
   gltfScene.traverse((o) => {
     if (o.userData?.compId) {
       componentMap.set(o.userData.compId, o);
@@ -548,9 +479,10 @@ function setupModel(gltf) {
   stage.position.sub(center);
   stage.updateMatrixWorld(true);
 
-  // Bind TraceMode directly to PCB node so layer planes animate with exploded view
+  // Bind TraceMode directly to PCB node so layer planes follow animation
   if (pcb && traceMode) {
     traceMode.setPcbNode(pcb);
+    traceMode.setStage(stage, dataManager);
   }
 
   // AnimationMixer for Exploded View Cycle
@@ -564,8 +496,13 @@ function setupModel(gltf) {
 
   // Bind all user interactions
   bindControls();
-  bindSchematicInteractions();
+  bindCameraPresets();
+  bindPartSearch();
+  bindSchematicDrawer();
+  bindPartMappingModal();
+  bindShortcutsModal();
   initGrayPicker();
+
   setHUD('ASSEMBLED VIEW', 'assembled');
   setButtonActive('assemble');
 
@@ -604,27 +541,24 @@ function clearActiveHighlights() {
   if (beaconObject) beaconObject.visible = false;
 
   $$('.part-card').forEach((c) => c.classList.remove('active'));
-  $$('.schema-hotspot').forEach((h) => h.classList.remove('active'));
-
   requestRender();
 }
 
-function focusAndHighlightComponent(refKey) {
-  const compData = SCHEMATIC_COMPONENTS[refKey];
-  if (!compData) return;
+export function focusAndHighlightPart(ref, explicitCompId = null) {
+  const part = dataManager.getPartByRef(ref);
+  const compId = explicitCompId || (part ? dataManager.getCompIdForRef(ref) : null);
 
   clearActiveHighlights();
 
-  $$(`.part-card[data-ref="${refKey}"]`).forEach((c) => c.classList.add('active'));
-  $$(`.schema-hotspot[data-ref="${refKey}"]`).forEach((h) => h.classList.add('active'));
+  $$(`.part-card[data-ref="${ref}"]`).forEach((c) => c.classList.add('active'));
 
-  const targetObj = componentMap.get(compData.compId);
-  if (!targetObj) {
-    console.warn('Could not find 3D node for compId:', compData.compId);
-    showComponentDetail(compData);
+  if (!compId || !componentMap.has(compId)) {
+    // Show detail in card even if 3D mapping is not yet established
+    showComponentDetail(part, compId);
     return;
   }
 
+  const targetObj = componentMap.get(compId);
   targetObj.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(targetObj);
   const worldPos = box.getCenter(new THREE.Vector3());
@@ -653,7 +587,7 @@ function focusAndHighlightComponent(refKey) {
   const newEye = worldPos.clone().add(offset);
   animateCameraTo(worldPos, newEye);
 
-  showComponentDetail(compData);
+  showComponentDetail(part, compId);
 
   highlightTimer = setTimeout(() => {
     clearActiveHighlights();
@@ -662,23 +596,64 @@ function focusAndHighlightComponent(refKey) {
   requestRender();
 }
 
-function showComponentDetail(data) {
+function showComponentDetail(part, compId) {
   const card = $('compDetailCard');
   if (!card) return;
 
-  $('cardBadge').textContent = data.badge;
-  $('cardTitle').textContent = data.title;
-  $('cardCat').textContent = data.category;
-  $('cardDesc').textContent = data.desc;
+  const ref = part ? part.reference : (dataManager.getRefForCompId(compId) || 'UNMAPPED');
+  const title = part ? part.name : (compId ? `CAD Node ${compId}` : 'Unmapped Part');
+  const cat = part ? part.sheet : '3D Geometry';
+  const desc = part ? part.function : 'This component does not have a confirmed schematic designator yet.';
 
-  const specsWrap = $('cardSpecs');
-  specsWrap.innerHTML = '';
-  data.specs.forEach((s) => {
-    const pill = document.createElement('span');
-    pill.className = 'spec-pill';
-    pill.textContent = s;
-    specsWrap.appendChild(pill);
-  });
+  $('cardBadge').textContent = ref;
+  $('cardTitle').textContent = title;
+  $('cardCat').textContent = cat;
+  $('cardDesc').textContent = desc;
+
+  // Render Connected Nets
+  const netsWrap = $('cardNets');
+  if (netsWrap) {
+    netsWrap.innerHTML = '';
+    const nets = dataManager.getNetsForRef(ref);
+    if (nets.length > 0) {
+      nets.forEach((n) => {
+        const pill = document.createElement('span');
+        pill.className = 'net-badge-pill';
+        pill.innerHTML = `
+          <span class="net-badge-dot" style="background:${n.color}"></span>
+          <span>${n.net}</span>
+        `;
+        netsWrap.appendChild(pill);
+      });
+    } else {
+      netsWrap.innerHTML = '<span style="font-size:10px; color:var(--text-muted);">None listed in netlist</span>';
+    }
+  }
+
+  // Render Mapping Action
+  const mapActionWrap = $('cardMapAction');
+  if (mapActionWrap) {
+    mapActionWrap.innerHTML = '';
+    const mappedCompId = compId || (part ? dataManager.getCompIdForRef(part.reference) : null);
+
+    if (mappedCompId) {
+      mapActionWrap.innerHTML = `
+        <span class="comp-map-status-pill">3D Mesh: <strong>${mappedCompId}</strong></span>
+        <button class="btn-card-map" id="btnEditMapping" type="button">Edit Mapping</button>
+      `;
+      $('btnEditMapping')?.addEventListener('click', () => {
+        openPartMapModal(mappedCompId, ref);
+      });
+    } else {
+      mapActionWrap.innerHTML = `
+        <span class="comp-map-status-pill" style="color:#ef4444">Not mapped in 3D</span>
+        <button class="btn-card-map" id="btnEditMapping" type="button">Map Part</button>
+      `;
+      $('btnEditMapping')?.addEventListener('click', () => {
+        openPartMapModal(null, ref);
+      });
+    }
+  }
 
   card.style.display = 'flex';
 }
@@ -688,15 +663,232 @@ function hideComponentDetail() {
   if (card) card.style.display = 'none';
 }
 
-// ─── UI Interactions & Schematic Binding ─────────────────────────────────────
-function bindSchematicInteractions() {
+// ─── Camera Presets (Top, Bottom, Iso, Front) ────────────────────────────────
+function bindCameraPresets() {
+  $$('.btn-cam-preset').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const type = btn.getAttribute('data-cam');
+      $$('.btn-cam-preset').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const lookAt = new THREE.Vector3(0, 0, 0);
+      let eye = defaultCameraPos.clone();
+
+      if (type === 'top') {
+        eye.set(0, 2.3, 0.001);
+      } else if (type === 'bottom') {
+        eye.set(0, -2.3, 0.001);
+      } else if (type === 'iso') {
+        eye.set(2.4, 1.7, 2.7);
+      } else if (type === 'front') {
+        eye.set(0, 0.35, 2.6);
+      }
+
+      animateCameraTo(lookAt, eye);
+    });
+  });
+}
+
+// ─── Quick Part Search in Topbar ─────────────────────────────────────────────
+function bindPartSearch() {
+  const searchInput = $('partSearchInput');
+  const dropdown = $('searchDropdown');
+  const clearBtn = $('searchClear');
+
+  if (!searchInput || !dropdown) return;
+
+  function handleSearch() {
+    const q = searchInput.value.trim().toLowerCase();
+    if (!q) {
+      dropdown.style.display = 'none';
+      if (clearBtn) clearBtn.style.display = 'none';
+      return;
+    }
+
+    if (clearBtn) clearBtn.style.display = 'block';
+
+    const matches = dataManager.parts.filter((p) => {
+      return (
+        p.reference.toLowerCase().includes(q) ||
+        (p.name && p.name.toLowerCase().includes(q)) ||
+        (p.function && p.function.toLowerCase().includes(q))
+      );
+    }).slice(0, 8);
+
+    dropdown.innerHTML = '';
+    if (matches.length === 0) {
+      dropdown.innerHTML = '<div style="padding:8px 12px; font-size:11px; color:var(--text-muted)">No matching parts found.</div>';
+    } else {
+      matches.forEach((part) => {
+        const item = document.createElement('div');
+        item.className = 'search-item';
+        item.innerHTML = `
+          <div class="search-item-left">
+            <span class="search-item-ref">${part.reference}</span>
+            <span class="search-item-name">${part.name}</span>
+          </div>
+          <span class="search-item-sheet">${part.sheet.split(':')[0]}</span>
+        `;
+        item.addEventListener('click', () => {
+          focusAndHighlightPart(part.reference);
+          dropdown.style.display = 'none';
+          searchInput.value = part.reference;
+        });
+        dropdown.appendChild(item);
+      });
+    }
+
+    dropdown.style.display = 'flex';
+  }
+
+  searchInput.addEventListener('input', handleSearch);
+  searchInput.addEventListener('focus', handleSearch);
+
+  clearBtn?.addEventListener('click', () => {
+    searchInput.value = '';
+    dropdown.style.display = 'none';
+    clearBtn.style.display = 'none';
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!searchInput.contains(e.target) && !dropdown.contains(e.target)) {
+      dropdown.style.display = 'none';
+    }
+  });
+}
+
+// ─── 4-Sheet KiCad Schematic Drawer & Pan/Zoom Engine ─────────────────────────
+function bindSchematicDrawer() {
   const toggleBtn = $('btnSchematic');
   const drawer = $('schematicDrawer');
   const closeBtn = $('drawerClose');
 
+  const sheets = {
+    '1': {
+      title: 'Sheet 1: Root / MCU + Connectors + LDOs',
+      src: '/schematics/sheet1_mcu.jpg'
+    },
+    '2': {
+      title: 'Sheet 2: Sensors / HX711 x3 + TLV9062 Op-Amps',
+      src: '/schematics/sheet2_sensors.png'
+    },
+    '3': {
+      title: 'Sheet 3: Ethernet (W5500) + CAN (TJA1051T)',
+      src: '/schematics/sheet3_ethernet_can.png'
+    },
+    '4': {
+      title: 'Sheet 4: Buck Converter (LM76003 12V->5V)',
+      src: '/schematics/sheet4_buck_converter.png'
+    }
+  };
+
+  let currentSheetId = '1';
+
+  // Zoom & Pan state
+  let zoom = 1.0;
+  let panX = 0;
+  let panY = 0;
+  let isPanning = false;
+  let startX = 0;
+  let startY = 0;
+
+  const stageEl = $('schematicStage');
+  const viewportEl = $('schematicViewport');
+  const imgEl = $('schematicImg');
+  const titleEl = $('schematicSheetTitle');
+  const zoomText = $('zoomLevelText');
+
+  function updateTransform() {
+    if (stageEl) {
+      stageEl.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
+    }
+    if (zoomText) {
+      zoomText.textContent = `${Math.round(zoom * 100)}%`;
+    }
+  }
+
+  function resetZoomPan() {
+    zoom = 1.0;
+    panX = 0;
+    panY = 0;
+    updateTransform();
+  }
+
+  function switchSheet(sheetId) {
+    const s = sheets[sheetId];
+    if (!s) return;
+    currentSheetId = sheetId;
+
+    if (titleEl) titleEl.textContent = s.title;
+    if (imgEl) imgEl.src = s.src;
+
+    $$('.schematic-tab').forEach((tab) => {
+      tab.classList.toggle('active', tab.getAttribute('data-sheet') === sheetId);
+    });
+
+    const sheetFilter = $('partSheetFilter');
+    if (sheetFilter) {
+      sheetFilter.value = `Sheet ${sheetId}`;
+      renderPartDirectory();
+    }
+
+    resetZoomPan();
+  }
+
+  // Bind Sheet Tabs
+  $$('.schematic-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const sheetId = tab.getAttribute('data-sheet');
+      switchSheet(sheetId);
+    });
+  });
+
+  // Zoom Buttons
+  $('btnZoomIn')?.addEventListener('click', () => {
+    zoom = Math.min(4.0, zoom + 0.25);
+    updateTransform();
+  });
+  $('btnZoomOut')?.addEventListener('click', () => {
+    zoom = Math.max(0.4, zoom - 0.25);
+    updateTransform();
+  });
+  $('btnZoomReset')?.addEventListener('click', resetZoomPan);
+
+  // Pan Events (Drag to pan)
+  viewportEl?.addEventListener('mousedown', (e) => {
+    isPanning = true;
+    startX = e.clientX - panX;
+    startY = e.clientY - panY;
+    viewportEl.classList.add('grabbing');
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!isPanning) return;
+    panX = e.clientX - startX;
+    panY = e.clientY - startY;
+    updateTransform();
+  });
+
+  window.addEventListener('mouseup', () => {
+    if (isPanning) {
+      isPanning = false;
+      viewportEl?.classList.remove('grabbing');
+    }
+  });
+
+  // Wheel to Zoom
+  viewportEl?.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.15 : 0.85;
+    zoom = Math.max(0.4, Math.min(4.0, zoom * factor));
+    updateTransform();
+  }, { passive: false });
+
+  // Open / Close Drawer
   function openDrawer() {
     drawer.classList.add('open');
     toggleBtn.classList.add('open');
+    renderPartDirectory();
   }
   function closeDrawer() {
     drawer.classList.remove('open');
@@ -708,27 +900,245 @@ function bindSchematicInteractions() {
   });
   closeBtn?.addEventListener('click', closeDrawer);
 
-  $$('.part-card').forEach((card) => {
-    card.addEventListener('click', () => {
-      const ref = card.getAttribute('data-ref');
-      focusAndHighlightComponent(ref);
-    });
-  });
-
-  $$('.schema-hotspot').forEach((spot) => {
-    spot.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const ref = spot.getAttribute('data-ref');
-      focusAndHighlightComponent(ref);
-    });
-  });
-
   $('cardClose')?.addEventListener('click', () => {
     hideComponentDetail();
     clearActiveHighlights();
   });
 
-  $('btnResetView')?.addEventListener('click', resetCameraView);
+  // Filter and Directory Rendering
+  function renderPartDirectory() {
+    const list = $('partDirectoryList');
+    if (!list) return;
+
+    const filterText = ($('partFilterInput')?.value || '').toLowerCase();
+    const sheetFilter = $('partSheetFilter')?.value || 'all';
+
+    const parts = dataManager.parts.filter((p) => {
+      const matchesText = (
+        p.reference.toLowerCase().includes(filterText) ||
+        (p.name && p.name.toLowerCase().includes(filterText)) ||
+        (p.function && p.function.toLowerCase().includes(filterText))
+      );
+
+      const matchesSheet = sheetFilter === 'all' || p.sheet.toLowerCase().includes(sheetFilter.toLowerCase());
+      return matchesText && matchesSheet;
+    });
+
+    list.innerHTML = '';
+    if (parts.length === 0) {
+      list.innerHTML = '<div style="font-size:12px; color:var(--text-muted); padding:10px 0;">No matching components found.</div>';
+      return;
+    }
+
+    parts.forEach((p) => {
+      const card = document.createElement('div');
+      card.className = 'part-card';
+      card.setAttribute('data-ref', p.reference);
+
+      card.innerHTML = `
+        <div class="part-card-top">
+          <span class="part-chip orange">${p.reference}</span>
+          <span class="part-name">${p.name}</span>
+          <span class="part-sheet-badge">${p.sheet.split(':')[0]}</span>
+          <span class="part-action-hint">Locate ➔</span>
+        </div>
+        <div class="part-detail">${p.function}</div>
+      `;
+
+      card.addEventListener('click', () => {
+        focusAndHighlightPart(p.reference);
+      });
+
+      list.appendChild(card);
+    });
+  }
+
+  $('partFilterInput')?.addEventListener('input', renderPartDirectory);
+  $('partSheetFilter')?.addEventListener('change', renderPartDirectory);
+
+  // CSV Export Button
+  $('btnExportCSV')?.addEventListener('click', () => {
+    dataManager.exportPartsCSV();
+    showToast('Exported verified parts directory to CSV', 'success');
+  });
+
+  renderPartDirectory();
+}
+
+// ─── 3D Part Mapping Modal & Workflow ────────────────────────────────────────
+function openPartMapModal(preselectCompId = null, preselectRef = null) {
+  const modal = $('partMapModal');
+  if (!modal) return;
+
+  isPartMapModalOpen = true;
+  modal.style.display = 'flex';
+
+  populatePartMapModalUI(preselectCompId, preselectRef);
+}
+
+function closePartMapModal() {
+  const modal = $('partMapModal');
+  if (modal) modal.style.display = 'none';
+  isPartMapModalOpen = false;
+}
+
+function populatePartMapModalUI(preselectCompId = null, preselectRef = null) {
+  selectedMapCompId = preselectCompId || selectedMapCompId;
+
+  const compIdEl = $('pmSelectedCompId');
+  const currentMapEl = $('pmCurrentMapping');
+  const refSelect = $('pmRefSelect');
+
+  if (compIdEl) {
+    compIdEl.textContent = selectedMapCompId ? selectedMapCompId : 'None (Click part on 3D board)';
+  }
+
+  if (currentMapEl) {
+    if (selectedMapCompId) {
+      const mappedRef = dataManager.getRefForCompId(selectedMapCompId);
+      currentMapEl.textContent = mappedRef ? `${mappedRef} (Verified)` : 'Unmapped';
+      currentMapEl.style.color = mappedRef ? 'var(--orange)' : 'var(--text-muted)';
+    } else {
+      currentMapEl.textContent = '—';
+      currentMapEl.style.color = 'var(--text-muted)';
+    }
+  }
+
+  if (refSelect) {
+    refSelect.innerHTML = '<option value="">-- Choose Schematic Reference --</option>';
+    dataManager.parts.forEach((p) => {
+      const opt = document.createElement('option');
+      opt.value = p.reference;
+      opt.textContent = `${p.reference} — ${p.name} (${p.sheet.split(':')[0]})`;
+      if (preselectRef && p.reference.toLowerCase() === preselectRef.toLowerCase()) {
+        opt.selected = true;
+      }
+      refSelect.appendChild(opt);
+    });
+  }
+
+  // Update Stats
+  const stats = dataManager.getMappingStats();
+  if ($('pmMappedStat')) $('pmMappedStat').textContent = `Mapped: ${stats.mapped} / ${stats.total}`;
+  if ($('pmUnmappedStat')) $('pmUnmappedStat').textContent = `Unmapped: ${stats.unmapped.length}`;
+}
+
+function bindPartMappingModal() {
+  $('closePartMap')?.addEventListener('click', closePartMapModal);
+
+  window.addEventListener('daq-open-part-map', () => {
+    openPartMapModal();
+  });
+
+  // Map Part Action
+  $('pmBtnSaveMapping')?.addEventListener('click', () => {
+    if (!selectedMapCompId) {
+      alert('Please click a part on the 3D board to select it first.');
+      return;
+    }
+    const ref = $('pmRefSelect')?.value;
+    if (!ref) {
+      alert('Please choose a KiCad schematic reference from the dropdown.');
+      return;
+    }
+
+    dataManager.setMapping(selectedMapCompId, ref);
+    populatePartMapModalUI(selectedMapCompId, ref);
+    showToast(`✓ Mapped mesh ${selectedMapCompId} to ${ref}`, 'success');
+  });
+
+  // Unmap Action
+  $('pmBtnUnmap')?.addEventListener('click', () => {
+    if (!selectedMapCompId) return;
+    dataManager.removeMapping(selectedMapCompId);
+    populatePartMapModalUI(selectedMapCompId, null);
+    showToast(`Unmapped mesh ${selectedMapCompId}`, 'info');
+  });
+
+  // Highlight Unmapped Key Parts Toggle
+  $('pmToggleHighlightUnmapped')?.addEventListener('change', (e) => {
+    toggleUnmappedHighlights(e.target.checked);
+  });
+
+  // Export JSON
+  $('pmBtnExportJSON')?.addEventListener('click', () => {
+    dataManager.exportMappingJSON();
+    showToast('Exported part mappings JSON', 'success');
+  });
+
+  // Import JSON
+  $('pmFileInput')?.addEventListener('change', async (e) => {
+    if (e.target.files && e.target.files[0]) {
+      try {
+        await dataManager.importMappingJSON(e.target.files[0]);
+        populatePartMapModalUI();
+        showToast('Successfully imported part mappings', 'success');
+      } catch (err) {
+        alert('Invalid mappings file: ' + err.message);
+      }
+    }
+  });
+
+  // Reset Defaults
+  $('pmBtnResetMappings')?.addEventListener('click', () => {
+    if (confirm('Reset part mappings to factory defaults?')) {
+      dataManager.resetMappings();
+      populatePartMapModalUI();
+      showToast('Part mappings reset to defaults', 'info');
+    }
+  });
+}
+
+function toggleUnmappedHighlights(enable) {
+  isUnmappedHighlightActive = enable;
+
+  if (!enable) {
+    unmappedHighlightedMeshes.forEach(({ mesh, originalEmissive, originalIntensity }) => {
+      if (mesh.material) {
+        const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+        mats.forEach((m) => {
+          m.emissive.copy(originalEmissive);
+          m.emissiveIntensity = originalIntensity;
+        });
+      }
+    });
+    unmappedHighlightedMeshes = [];
+    requestRender();
+    return;
+  }
+
+  // Find all unmapped components
+  componentMap.forEach((obj, compId) => {
+    const isMapped = !!dataManager.getRefForCompId(compId);
+    if (!isMapped) {
+      obj.traverse((o) => {
+        if (o.isMesh && o.material) {
+          const mats = Array.isArray(o.material) ? o.material : [o.material];
+          mats.forEach((m) => {
+            unmappedHighlightedMeshes.push({
+              mesh: o,
+              originalEmissive: m.emissive.clone(),
+              originalIntensity: m.emissiveIntensity || 0
+            });
+            m.emissive.setHex(0xeab308); // Amber highlight for unmapped
+            m.emissiveIntensity = 0.65;
+          });
+        }
+      });
+    }
+  });
+
+  requestRender();
+}
+
+// ─── Shortcuts Help Modal ────────────────────────────────────────────────────
+function bindShortcutsModal() {
+  $('btnShortcutsHelp')?.addEventListener('click', () => {
+    $('shortcutsModal').style.display = 'flex';
+  });
+  $('closeShortcuts')?.addEventListener('click', () => {
+    $('shortcutsModal').style.display = 'none';
+  });
 }
 
 // ─── Primary Controls & Animation Logic ──────────────────────────────────────
@@ -787,22 +1197,75 @@ function bindControls() {
     }
   });
 
+  // Net Explorer Highlighting
+  window.addEventListener('daq-highlight-net', (e) => {
+    const { net, color } = e.detail;
+    clearActiveHighlights();
+
+    const partsOnNet = dataManager.getPartsForNet(net);
+    const colorHex = color ? parseInt(color.replace('#', '0x'), 16) : 0x3b82f6;
+
+    let highlightedCount = 0;
+    partsOnNet.forEach((p) => {
+      const compId = dataManager.getCompIdForRef(p.reference);
+      if (compId && componentMap.has(compId)) {
+        const obj = componentMap.get(compId);
+        obj.traverse((o) => {
+          if (o.isMesh && o.material) {
+            const mats = Array.isArray(o.material) ? o.material : [o.material];
+            mats.forEach((m) => {
+              activeHighlightedMeshes.push({
+                mesh: o,
+                originalEmissive: m.emissive.clone(),
+                originalEmissiveIntensity: m.emissiveIntensity || 0
+              });
+              m.emissive.setHex(colorHex);
+              m.emissiveIntensity = 0.85;
+            });
+          }
+        });
+        highlightedCount++;
+      }
+    });
+
+    requestRender();
+    showToast(`Highlighting ${highlightedCount} parts on net ${net}`, 'info');
+  });
+
+  // Route Validation Events
+  window.addEventListener('daq-route-warning', (e) => {
+    showToast(e.detail.warning, 'warning');
+  });
+  window.addEventListener('daq-route-success', (e) => {
+    showToast(e.detail.message, 'success');
+  });
+
+  $('btnResetView')?.addEventListener('click', resetCameraView);
+
   window.addEventListener('keydown', (e) => {
     if (e.code === 'Space') {
-      // Do not toggle exploded view if user is typing in trace panel inputs
-      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')) return;
       e.preventDefault();
       (state === 'assembled' || state === 'assembling') ? triggerExplode() : triggerAssemble();
     }
+    if (e.code === 'Escape') {
+      closePartMapModal();
+      $('shortcutsModal').style.display = 'none';
+      hideComponentDetail();
+      clearActiveHighlights();
+      if (traceMode && traceMode.isActive) {
+        traceMode.disable();
+      }
+    }
   });
 
-  // 3D Raycasting: Direct clicking on 3D PCB parts (only when Trace Mode is not drawing)
+  // 3D Raycasting: Direct clicking on 3D PCB parts
   const raycaster = new THREE.Raycaster();
   const mouse = new THREE.Vector2();
 
   canvas.addEventListener('click', (evt) => {
-    if (traceMode && traceMode.isActive) {
-      return; // In Trace Mode, clicks on board are reserved for drawing/inspecting traces
+    if (traceMode && traceMode.isActive && traceMode.drawingEngine && traceMode.drawingEngine.isDrawing) {
+      return;
     }
 
     const rect = canvas.getBoundingClientRect();
@@ -814,23 +1277,53 @@ function bindControls() {
 
     if (intersects.length > 0) {
       let cur = intersects[0].object;
-      let matchedRef = null;
+      let clickedCompId = null;
 
       while (cur && cur !== stage) {
         if (cur.userData?.compId) {
-          for (const [ref, data] of Object.entries(SCHEMATIC_COMPONENTS)) {
-            if (data.compId === cur.userData.compId) {
-              matchedRef = ref;
-              break;
-            }
-          }
+          clickedCompId = cur.userData.compId;
+          break;
         }
-        if (matchedRef) break;
         cur = cur.parent;
       }
 
-      if (matchedRef) {
-        focusAndHighlightComponent(matchedRef);
+      if (clickedCompId) {
+        // If Part Mapping Modal is open, set as selected mesh for mapping
+        if (isPartMapModalOpen) {
+          selectedMapCompId = clickedCompId;
+          const mappedRef = dataManager.getRefForCompId(clickedCompId);
+          populatePartMapModalUI(clickedCompId, mappedRef);
+
+          // Flash highlight on selected mesh
+          const targetObj = componentMap.get(clickedCompId);
+          if (targetObj) {
+            targetObj.traverse((o) => {
+              if (o.isMesh && o.material) {
+                const mats = Array.isArray(o.material) ? o.material : [o.material];
+                mats.forEach((m) => {
+                  const orig = m.emissive.clone();
+                  m.emissive.setHex(0xf97316);
+                  m.emissiveIntensity = 0.9;
+                  setTimeout(() => {
+                    m.emissive.copy(orig);
+                    m.emissiveIntensity = 0;
+                    requestRender();
+                  }, 400);
+                });
+              }
+            });
+            requestRender();
+          }
+          return;
+        }
+
+        // Regular Part Inspector click
+        const mappedRef = dataManager.getRefForCompId(clickedCompId);
+        if (mappedRef) {
+          focusAndHighlightPart(mappedRef, clickedCompId);
+        } else {
+          showComponentDetail(null, clickedCompId);
+        }
       }
     }
   });

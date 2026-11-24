@@ -2,10 +2,28 @@
  * TracePanel.js
  * 
  * Clean, modern light-theme PCB Tracer side panel.
- * Features 4 primary action buttons (Upload, Draw, Erase, Export),
- * compact essential controls (Side switch, Opacity, Net dropdown),
- * and a clean collapsed "Advanced" accordion for fine alignment and netlist management.
+ * Features 4 primary action buttons:
+ *   1. Map Parts (opens 3D Part Mapping Tool)
+ *   2. Draw Route (pen tool with schematic net validation)
+ *   3. Erase (eraser tool)
+ *   4. Export (PNG / Save Session / Load Session)
+ * Compact essential controls:
+ *   - Face switch: Top | Bottom | Both
+ *   - Opacity slider (with current % shown)
+ *   - Net dropdown selector
+ * Net Explorer:
+ *   - Category pills: All, Power, Load Cell, Ethernet, CAN, MCU/USB
+ *   - 3D highlighting of parts on net + connected parts listing
+ * Advanced Accordion (collapsed by default):
+ *   - Reference image upload (PNG/JPG/WebP, drag & drop, sample load, remove image)
+ *   - Ortho Top / Ortho Bottom camera snaps
+ *   - Flip Horizontal & Grayscale toggles
+ *   - Fine alignment nudge, scale, rotation
+ *   - Stroke width, Undo / Redo / Clear Layer
+ *   - Custom net addition & visibility toggles
  */
+
+import { dataManager } from '../dataManager.js';
 
 export class TracePanel {
   constructor(container, layerManager, drawingEngine, netManager, cameraController) {
@@ -17,12 +35,22 @@ export class TracePanel {
 
     this.isOpen = false;
     this.panelEl = null;
+    this.activeNetCategory = 'all';
 
     this.render();
     this.bindEvents();
 
     this.drawingEngine.setOnChange(() => this.updateToolUI());
-    this.netManager.setOnChange(() => this.updateNetUI());
+    this.netManager.setOnChange(() => {
+      this.updateNetUI();
+      this.renderNetExplorer();
+    });
+
+    dataManager.onChange(() => {
+      this.updateMapStatsBadge();
+      this.populateNetDropdownFromDataManager();
+      this.renderNetExplorer();
+    });
   }
 
   render() {
@@ -33,12 +61,15 @@ export class TracePanel {
       <!-- Header -->
       <div class="tp-header">
         <div class="tp-title-group">
+          <!-- Clean PCB Route Line Icon (No Dollar Sign) -->
           <svg class="tp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            <polyline points="3 17 8 12 13 12 17 7 21 7"/>
+            <circle cx="3" cy="17" r="1.5" fill="currentColor"/>
+            <circle cx="21" cy="7" r="1.5" fill="currentColor"/>
           </svg>
           <span class="tp-title">PCB TRACER</span>
         </div>
-        <button class="tp-close-btn" id="tpClose" type="button" title="Close Trace Mode">
+        <button class="tp-close-btn" id="tpClose" type="button" title="Close Trace Mode [Esc]">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
           </svg>
@@ -48,29 +79,28 @@ export class TracePanel {
       <div class="tp-content">
         <!-- ── 4 PRIMARY ACTION BUTTONS (2x2 Grid) ── -->
         <div class="tp-action-grid">
-          <!-- 1. Upload Image -->
-          <div class="tp-action-card tp-upload-card" id="tpUploadCard" title="Upload reference photo or drag file here">
-            <input type="file" id="tpFileInput" accept="image/png, image/jpeg, image/webp" style="display:none">
+          <!-- 1. Map Parts Button -->
+          <button class="tp-action-card" id="tpBtnMapParts" type="button" title="Map 3D components to verified KiCad schematic references">
             <svg class="tp-card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-              <circle cx="8.5" cy="8.5" r="1.5"/>
-              <polyline points="21 15 16 10 5 21"/>
+              <rect x="2" y="2" width="20" height="20" rx="4"/>
+              <circle cx="8" cy="8" r="2"/>
+              <path d="M16 8h.01M8 16h8M16 12h.01M12 8h.01M12 16h.01"/>
             </svg>
-            <span class="tp-card-label">Upload Image</span>
-            <button class="tp-sublink" id="tpLoadSample" type="button" title="Load sample board photo">Load sample</button>
-          </div>
+            <span class="tp-card-label">Map Parts</span>
+            <span class="tp-card-badge" id="tpMapStatsBadge">Map Tool</span>
+          </button>
 
-          <!-- 2. Draw Tool -->
-          <button class="tp-action-card active" id="tpToolDraw" type="button" title="Pen Drawing Tool [Shortcut: P]">
+          <!-- 2. Draw Route Button -->
+          <button class="tp-action-card active" id="tpToolDraw" type="button" title="Draw Route with schematic net validation [Shortcut: P]">
             <svg class="tp-card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>
             </svg>
-            <span class="tp-card-label">Draw</span>
+            <span class="tp-card-label">Draw Route</span>
             <span class="tp-card-badge">Pen (P)</span>
           </button>
 
-          <!-- 3. Erase Tool -->
-          <button class="tp-action-card" id="tpToolErase" type="button" title="Eraser Tool [Shortcut: E]">
+          <!-- 3. Erase Button -->
+          <button class="tp-action-card" id="tpToolErase" type="button" title="Erase Route [Shortcut: E]">
             <svg class="tp-card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/>
               <path d="M22 21H7"/>
@@ -80,7 +110,7 @@ export class TracePanel {
             <span class="tp-card-badge">Eraser (E)</span>
           </button>
 
-          <!-- 4. Export Menu -->
+          <!-- 4. Export Menu Button -->
           <div class="tp-export-dropdown-wrap">
             <button class="tp-action-card" id="tpBtnExportMenu" type="button" title="Export traces or session">
               <svg class="tp-card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -134,11 +164,27 @@ export class TracePanel {
           <div class="tp-control-row">
             <span class="tp-label">Net</span>
             <div class="tp-select-wrap">
-              <span class="tp-net-indicator" id="tpNetIndicator" style="background:#3b82f6"></span>
-              <select class="tp-select" id="tpNetSelect" title="Select active electrical net">
-                <!-- Populated dynamically -->
+              <span class="tp-net-indicator" id="tpNetIndicator" style="background:#ef4444"></span>
+              <select class="tp-select" id="tpNetSelect" title="Select active electrical net for routing">
+                <!-- Populated dynamically from DataManager -->
               </select>
             </div>
+          </div>
+        </div>
+
+        <!-- ── NET EXPLORER SECTION ── -->
+        <div class="tp-net-explorer" id="tpNetExplorer">
+          <div class="tp-section-heading">NET EXPLORER</div>
+          <div class="tp-category-pills" id="tpNetCategoryPills">
+            <button class="tp-cat-pill active" data-cat="all" type="button">All</button>
+            <button class="tp-cat-pill" data-cat="Power" type="button">Power</button>
+            <button class="tp-cat-pill" data-cat="Sensors" type="button">Load Cell</button>
+            <button class="tp-cat-pill" data-cat="Ethernet" type="button">Ethernet</button>
+            <button class="tp-cat-pill" data-cat="CAN" type="button">CAN</button>
+            <button class="tp-cat-pill" data-cat="MCU / USB" type="button">MCU/USB</button>
+          </div>
+          <div class="tp-net-explorer-list" id="tpNetExplorerList">
+            <!-- Dynamically populated net cards -->
           </div>
         </div>
 
@@ -151,16 +197,34 @@ export class TracePanel {
             </svg>
           </summary>
 
-          <div class="tp-accordion-body">
+          <div class="tp-accordion-content">
+            <!-- Reference Image Import & Clear -->
+            <div class="tp-acc-section">
+              <span class="tp-acc-title">REFERENCE PHOTO</span>
+              <div class="tp-upload-card" id="tpUploadCard" title="Upload reference photo or drag file here">
+                <input type="file" id="tpFileInput" accept="image/png, image/jpeg, image/webp" style="display:none">
+                <svg class="tp-card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                  <circle cx="8.5" cy="8.5" r="1.5"/>
+                  <polyline points="21 15 16 10 5 21"/>
+                </svg>
+                <span class="tp-card-label" style="font-size:12px">Upload Image (PNG/JPG)</span>
+                <div style="display:flex; gap:10px; align-items:center; margin-top:2px;">
+                  <button class="tp-sublink" id="tpLoadSample" type="button" title="Load sample board photo">Load sample</button>
+                  <button class="tp-sublink" id="tpRemoveImage" type="button" style="color:#ef4444" title="Remove reference photo and return to pure 3D GLB">Remove image</button>
+                </div>
+              </div>
+            </div>
+
             <!-- Camera Alignment Helpers -->
-            <div class="tp-adv-block">
-              <span class="tp-adv-heading">CAMERA ALIGNMENT</span>
-              <div class="tp-button-pair">
-                <button class="tp-btn-secondary" id="tpSnapTop" type="button" title="Perpendicular orthographic view of Top">
+            <div class="tp-acc-section">
+              <span class="tp-acc-title">CAMERA ALIGNMENT</span>
+              <div class="tp-btn-group">
+                <button class="tp-mini-btn" id="tpSnapTop" type="button" title="Perpendicular orthographic view of Top">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                   <span>Ortho Top</span>
                 </button>
-                <button class="tp-btn-secondary" id="tpSnapBottom" type="button" title="Perpendicular view of Bottom">
+                <button class="tp-mini-btn" id="tpSnapBottom" type="button" title="Perpendicular view of Bottom">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/><line x1="12" y1="21" x2="12" y2="9"/></svg>
                   <span>Ortho Bottom</span>
                 </button>
@@ -168,109 +232,93 @@ export class TracePanel {
             </div>
 
             <!-- Image Filters & Toggles -->
-            <div class="tp-adv-block">
-              <span class="tp-adv-heading">IMAGE FILTERS</span>
-              <div class="tp-toggles-pair">
-                <label class="tp-toggle-item" title="Flip photo horizontally (essential for bottom layer)">
+            <div class="tp-acc-section">
+              <span class="tp-acc-title">IMAGE FILTERS</span>
+              <div class="tp-toggle-row">
+                <span class="tp-switch-label">Flip Horizontal</span>
+                <label class="tp-switch" title="Flip photo horizontally (essential for bottom layer)">
                   <input type="checkbox" id="tpFlipH">
-                  <span class="tp-toggle-switch"></span>
-                  <span>Flip Horizontal</span>
+                  <span class="tp-switch-slider"></span>
                 </label>
-                <label class="tp-toggle-item" title="Convert photo to black and white for trace contrast">
+              </div>
+              <div class="tp-toggle-row">
+                <span class="tp-switch-label">Grayscale Mode</span>
+                <label class="tp-switch" title="Convert photo to black and white for trace contrast">
                   <input type="checkbox" id="tpGrayscale">
-                  <span class="tp-toggle-switch"></span>
-                  <span>Grayscale</span>
+                  <span class="tp-switch-slider"></span>
                 </label>
               </div>
             </div>
 
             <!-- Fine Alignment Nudge -->
-            <div class="tp-adv-block">
-              <div class="tp-block-header">
-                <span class="tp-adv-heading">FINE ALIGNMENT</span>
-                <button class="tp-link-btn" id="tpAlignReset" type="button" title="Reset alignment">Reset</button>
+            <div class="tp-acc-section">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="tp-acc-title">FINE ALIGNMENT</span>
+                <button class="tp-link-btn" id="tpAlignReset" type="button" title="Reset image alignment">Reset</button>
               </div>
 
-              <div class="tp-nudge-layout">
-                <div class="tp-nudge-pad">
-                  <button class="tp-nudge-btn" data-dir="up" title="Nudge Up">▲</button>
-                  <div class="tp-nudge-row">
-                    <button class="tp-nudge-btn" data-dir="left" title="Nudge Left">◀</button>
-                    <span class="tp-nudge-cross">┼</span>
-                    <button class="tp-nudge-btn" data-dir="right" title="Nudge Right">▶</button>
-                  </div>
-                  <button class="tp-nudge-btn" data-dir="down" title="Nudge Down">▼</button>
+              <div class="tp-nudge-pad">
+                <button class="tp-btn-nudge" data-dir="up" title="Nudge Up">▲</button>
+                <div class="tp-nudge-mid">
+                  <button class="tp-btn-nudge" data-dir="left" title="Nudge Left">◀</button>
+                  <button class="tp-btn-nudge" data-dir="right" title="Nudge Right">▶</button>
                 </div>
+                <button class="tp-btn-nudge" data-dir="down" title="Nudge Down">▼</button>
+              </div>
 
-                <div class="tp-nudge-metrics">
-                  <div class="tp-metric">
-                    <span>Pos:</span>
-                    <strong id="tpValOffset">0px, 0px</strong>
-                  </div>
-                  <div class="tp-metric">
-                    <span>Scale:</span>
-                    <div class="tp-stepper">
-                      <button class="tp-step-btn" data-step="scale-down">−</button>
-                      <strong id="tpValScale">100.0%</strong>
-                      <button class="tp-step-btn" data-step="scale-up">+</button>
-                    </div>
-                  </div>
-                  <div class="tp-metric">
-                    <span>Rot:</span>
-                    <div class="tp-stepper">
-                      <button class="tp-step-btn" data-step="rot-ccw">↺</button>
-                      <strong id="tpValRot">0.0°</strong>
-                      <button class="tp-step-btn" data-step="rot-cw">↻</button>
-                    </div>
-                  </div>
-                </div>
+              <div class="tp-align-readout" id="tpAlignReadout">
+                Pos: <strong id="tpValOffset">0px, 0px</strong> · Scale: <strong id="tpValScale">100%</strong> · Rot: <strong id="tpValRot">0°</strong>
+              </div>
+
+              <div class="tp-btn-group" style="margin-top:4px;">
+                <button class="tp-mini-btn tp-step-btn" data-step="scale-down">Scale −</button>
+                <button class="tp-mini-btn tp-step-btn" data-step="scale-up">Scale +</button>
+                <button class="tp-mini-btn tp-step-btn" data-step="rot-ccw">↺ Rot</button>
+                <button class="tp-mini-btn tp-step-btn" data-step="rot-cw">Rot ↻</button>
               </div>
             </div>
 
             <!-- Stroke Tuning & History -->
-            <div class="tp-adv-block">
-              <span class="tp-adv-heading">DRAWING ADJUSTMENTS</span>
+            <div class="tp-acc-section">
+              <span class="tp-acc-title">DRAWING ADJUSTMENTS</span>
               <div class="tp-control-row">
                 <div class="tp-label-with-val">
-                  <span class="tp-label">Stroke Width</span>
+                  <span class="tp-label">Stroke</span>
                   <span class="tp-val" id="tpBrushSizeVal">6px</span>
                 </div>
                 <input type="range" class="tp-slider" id="tpBrushSlider" min="1" max="36" value="6" title="Trace stroke thickness">
               </div>
 
-              <div class="tp-history-row">
-                <button class="tp-btn-secondary" id="tpUndo" type="button" title="Undo stroke [Ctrl+Z]">
+              <div class="tp-btn-group">
+                <button class="tp-mini-btn" id="tpUndo" type="button" title="Undo stroke [Ctrl+Z]">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
                   <span>Undo</span>
                 </button>
-                <button class="tp-btn-secondary" id="tpRedo" type="button" title="Redo stroke [Ctrl+Y]">
+                <button class="tp-mini-btn" id="tpRedo" type="button" title="Redo stroke [Ctrl+Y]">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
                   <span>Redo</span>
                 </button>
-                <button class="tp-btn-secondary danger" id="tpToolClear" type="button" title="Clear all drawn lines on current layer">
+                <button class="tp-mini-btn danger" id="tpToolClear" type="button" title="Clear all drawn lines on current layer">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
                   <span>Clear</span>
                 </button>
               </div>
             </div>
 
-            <!-- Net Management & Visibility -->
-            <div class="tp-adv-block">
-              <span class="tp-adv-heading">NETLIST MANAGEMENT</span>
-              <div class="tp-net-create-row">
+            <!-- Custom Net Creation -->
+            <div class="tp-acc-section">
+              <span class="tp-acc-title">CUSTOM SIGNAL NET</span>
+              <div class="tp-net-add-row">
                 <input type="text" class="tp-input" id="tpNewNetName" placeholder="Net name (e.g. SPI_CLK)" maxlength="20">
-                <input type="color" class="tp-color-pick" id="tpNewNetColor" value="#f97316">
-                <button class="tp-btn-primary" id="tpBtnAddNet" type="button">+ Add</button>
-              </div>
-              <div class="tp-net-items" id="tpNetItemsList">
-                <!-- Populated dynamically -->
+                <input type="color" class="tp-color-input" id="tpNewNetColor" value="#f97316">
+                <button class="tp-btn-add" id="tpBtnAddNet" type="button">+ Add</button>
               </div>
             </div>
 
             <!-- Extensible Layers -->
-            <div class="tp-adv-block">
-              <span class="tp-adv-heading">STACKUP LAYERS</span>
-              <button class="tp-btn-secondary full" id="tpBtnAddLayer" type="button">
+            <div class="tp-acc-section">
+              <span class="tp-acc-title">STACKUP LAYERS</span>
+              <button class="tp-mini-btn" id="tpBtnAddLayer" type="button" style="width:100%">
                 <span>+ Register New Layer (Inner / Gerber)</span>
               </button>
             </div>
@@ -280,6 +328,7 @@ export class TracePanel {
     `;
 
     this.container.appendChild(this.panelEl);
+    this.updateMapStatsBadge();
   }
 
   bindEvents() {
@@ -288,44 +337,12 @@ export class TracePanel {
       this.close();
     });
 
-    // 1. Upload Image Card
-    const uploadCard = this.panelEl.querySelector('#tpUploadCard');
-    const fileInput = this.panelEl.querySelector('#tpFileInput');
-
-    uploadCard?.addEventListener('click', (e) => {
-      if (e.target.id !== 'tpLoadSample') {
-        fileInput?.click();
-      }
+    // 1. Map Parts Button
+    this.panelEl.querySelector('#tpBtnMapParts')?.addEventListener('click', () => {
+      window.dispatchEvent(new CustomEvent('daq-open-part-map'));
     });
 
-    fileInput?.addEventListener('change', (e) => {
-      if (e.target.files && e.target.files[0]) {
-        this.layerManager.loadImage(this.layerManager.activeLayerId, e.target.files[0]);
-      }
-    });
-
-    // Drag and Drop on Upload Card
-    uploadCard?.addEventListener('dragover', (e) => {
-      e.preventDefault();
-      uploadCard.classList.add('drag-over');
-    });
-    uploadCard?.addEventListener('dragleave', () => uploadCard.classList.remove('drag-over'));
-    uploadCard?.addEventListener('drop', (e) => {
-      e.preventDefault();
-      uploadCard.classList.remove('drag-over');
-      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-        this.layerManager.loadImage(this.layerManager.activeLayerId, e.dataTransfer.files[0]);
-      }
-    });
-
-    // Load sample link
-    this.panelEl.querySelector('#tpLoadSample')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      this.layerManager.loadImage(this.layerManager.activeLayerId, '/reference_trace.jpg')
-        .catch(() => this.layerManager.loadImage(this.layerManager.activeLayerId, '/schematic.jpg'));
-    });
-
-    // 2. Draw Tool
+    // 2. Draw Route Tool
     const btnDraw = this.panelEl.querySelector('#tpToolDraw');
     btnDraw?.addEventListener('click', () => {
       this.drawingEngine.setTool('pen');
@@ -413,12 +430,64 @@ export class TracePanel {
     const netSelect = this.panelEl.querySelector('#tpNetSelect');
     netSelect?.addEventListener('change', (e) => {
       const netId = e.target.value;
-      this.netManager.setActiveNet(netId);
-      const activeNet = this.netManager.getActiveNet();
-      if (activeNet) {
-        this.drawingEngine.setActiveNet(activeNet);
-        this.updateNetIndicator(activeNet.color);
+      this.selectNet(netId);
+    });
+
+    // Net Explorer Category Filter Pills
+    this.panelEl.querySelectorAll('.tp-cat-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        this.panelEl.querySelectorAll('.tp-cat-pill').forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        this.activeNetCategory = pill.getAttribute('data-cat');
+        this.renderNetExplorer();
+      });
+    });
+
+    // Advanced: Upload Image Card
+    const uploadCard = this.panelEl.querySelector('#tpUploadCard');
+    const fileInput = this.panelEl.querySelector('#tpFileInput');
+
+    uploadCard?.addEventListener('click', (e) => {
+      if (e.target.id !== 'tpLoadSample' && e.target.id !== 'tpRemoveImage') {
+        fileInput?.click();
       }
+    });
+
+    fileInput?.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) {
+        this.layerManager.loadImage(this.layerManager.activeLayerId, e.target.files[0]);
+      }
+    });
+
+    // Drag & Drop on Upload Card
+    uploadCard?.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      uploadCard.classList.add('drag-active');
+    });
+    uploadCard?.addEventListener('dragleave', () => uploadCard.classList.remove('drag-active'));
+    uploadCard?.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadCard.classList.remove('drag-active');
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        this.layerManager.loadImage(this.layerManager.activeLayerId, e.dataTransfer.files[0]);
+      }
+    });
+
+    // Load Sample Photo (Explicit user click only - never autosaved)
+    this.panelEl.querySelector('#tpLoadSample')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.layerManager.loadImage(this.layerManager.activeLayerId, '/reference_trace.jpg')
+        .catch(() => this.layerManager.loadImage(this.layerManager.activeLayerId, '/schematics/sheet1_mcu.jpg'))
+        .then(() => {
+          this.updateLayerStateUI();
+        });
+    });
+
+    // Remove Image Button
+    this.panelEl.querySelector('#tpRemoveImage')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.layerManager.removeImage(this.layerManager.activeLayerId);
+      this.updateLayerStateUI();
     });
 
     // Advanced: Camera Snaps
@@ -441,7 +510,7 @@ export class TracePanel {
     });
 
     // Advanced: Alignment Nudge
-    this.panelEl.querySelectorAll('.tp-nudge-btn').forEach((btn) => {
+    this.panelEl.querySelectorAll('.tp-btn-nudge').forEach((btn) => {
       btn.addEventListener('click', () => {
         const dir = btn.getAttribute('data-dir');
         const active = this.layerManager.getActiveLayer();
@@ -507,6 +576,7 @@ export class TracePanel {
       if (name) {
         this.netManager.addNet({ name, color: colorInput.value });
         nameInput.value = '';
+        this.renderNetExplorer();
       }
     });
 
@@ -526,15 +596,119 @@ export class TracePanel {
       }
     });
 
-    // Populate initial UI
-    this.updateNetUI();
+    // Initial population
+    this.populateNetDropdownFromDataManager();
+    this.renderNetExplorer();
     this.updateAlignmentMetrics();
+  }
+
+  updateMapStatsBadge() {
+    const badge = this.panelEl.querySelector('#tpMapStatsBadge');
+    if (!badge) return;
+    const stats = dataManager.getMappingStats();
+    badge.textContent = `${stats.mapped} / ${stats.total} Mapped`;
+  }
+
+  populateNetDropdownFromDataManager() {
+    const select = this.panelEl.querySelector('#tpNetSelect');
+    if (!select) return;
+
+    const allNets = dataManager.getAllNets();
+    if (allNets.length === 0) return;
+
+    select.innerHTML = '';
+    allNets.forEach((netObj) => {
+      const opt = document.createElement('option');
+      opt.value = netObj.net;
+      opt.textContent = `${netObj.net} (${netObj.category})`;
+      select.appendChild(opt);
+    });
+
+    // Also populate default into netManager if needed
+    if (!this.netManager.getActiveNet() && allNets.length > 0) {
+      const first = allNets[0];
+      this.selectNet(first.net);
+    }
+  }
+
+  selectNet(netName) {
+    const allNets = dataManager.getAllNets();
+    const found = allNets.find((n) => n.net.toLowerCase() === netName.toLowerCase());
+    const netColor = found ? found.color : '#f97316';
+
+    const netObj = {
+      id: netName,
+      name: netName,
+      color: netColor,
+      visible: true
+    };
+
+    this.netManager.addNet(netObj);
+    this.netManager.setActiveNet(netName);
+    this.drawingEngine.setActiveNet(netObj);
+    this.updateNetIndicator(netColor);
+
+    const select = this.panelEl.querySelector('#tpNetSelect');
+    if (select) select.value = netName;
+
+    // Dispatch event to highlight parts in 3D
+    window.dispatchEvent(new CustomEvent('daq-highlight-net', {
+      detail: { net: netName, category: found?.category || 'Power', color: netColor }
+    }));
+  }
+
+  renderNetExplorer() {
+    const list = this.panelEl.querySelector('#tpNetExplorerList');
+    if (!list) return;
+
+    const allNets = dataManager.getAllNets();
+    const activeNet = this.netManager.getActiveNet();
+    const activeNetName = activeNet ? activeNet.name : '';
+
+    const filtered = allNets.filter((n) => {
+      if (this.activeNetCategory === 'all') return true;
+      return n.category.toLowerCase().includes(this.activeNetCategory.toLowerCase());
+    });
+
+    list.innerHTML = '';
+    if (filtered.length === 0) {
+      list.innerHTML = '<div style="font-size:11px; color:var(--text-muted); padding:6px;">No nets in this section.</div>';
+      return;
+    }
+
+    filtered.forEach((netObj) => {
+      const isSelected = activeNetName.toLowerCase() === netObj.net.toLowerCase();
+      const card = document.createElement('div');
+      card.className = `tp-net-item-card ${isSelected ? 'active' : ''}`;
+
+      const connectedParts = dataManager.getPartsForNet(netObj.net).map((p) => p.reference).join(', ');
+
+      card.innerHTML = `
+        <div class="tp-net-item-header">
+          <div class="tp-net-item-name-group">
+            <span class="tp-net-dot" style="background:${netObj.color}"></span>
+            <strong style="font-family:var(--font-mono); font-size:11px; color:var(--text-main);">${netObj.net}</strong>
+          </div>
+          <span class="tp-net-count-pill">${netObj.partsCount} parts</span>
+        </div>
+        ${connectedParts ? `<div class="tp-net-parts-line" title="${connectedParts}">${connectedParts}</div>` : ''}
+      `;
+
+      card.addEventListener('click', () => {
+        this.selectNet(netObj.net);
+        this.renderNetExplorer();
+      });
+
+      list.appendChild(card);
+    });
   }
 
   open() {
     this.isOpen = true;
     this.panelEl.classList.add('open');
     this.updateToolUI();
+    this.updateMapStatsBadge();
+    this.renderNetExplorer();
   }
 
   close() {
@@ -596,65 +770,15 @@ export class TracePanel {
     if (valOffset) valOffset.textContent = `${layer.alignment.offsetX}px, ${layer.alignment.offsetY}px`;
 
     const valScale = this.panelEl.querySelector('#tpValScale');
-    if (valScale) valScale.textContent = `${(layer.alignment.scale * 100).toFixed(1)}%`;
+    if (valScale) valScale.textContent = `${(layer.alignment.scale * 100).toFixed(0)}%`;
 
     const valRot = this.panelEl.querySelector('#tpValRot');
-    if (valRot) valRot.textContent = `${layer.alignment.rotation.toFixed(1)}°`;
+    if (valRot) valRot.textContent = `${layer.alignment.rotation.toFixed(0)}°`;
   }
 
   updateNetUI() {
-    const select = this.panelEl.querySelector('#tpNetSelect');
-    const itemsList = this.panelEl.querySelector('#tpNetItemsList');
-    if (!select || !itemsList) return;
-
-    const nets = this.netManager.getAllNets();
     const active = this.netManager.getActiveNet();
-
-    // 1. Update compact dropdown
-    select.innerHTML = '';
-    nets.forEach((net) => {
-      const opt = document.createElement('option');
-      opt.value = net.id;
-      opt.textContent = net.name;
-      if (active && active.id === net.id) opt.selected = true;
-      select.appendChild(opt);
-    });
-
     if (active) this.updateNetIndicator(active.color);
-
-    // 2. Update advanced list with eye toggles
-    itemsList.innerHTML = '';
-    nets.forEach((net) => {
-      const row = document.createElement('div');
-      row.className = `tp-net-row ${active && active.id === net.id ? 'active' : ''}`;
-      row.innerHTML = `
-        <span class="tp-net-dot" style="background:${net.color}"></span>
-        <span class="tp-net-row-name">${net.name}</span>
-        <button class="tp-eye-btn" title="Toggle visibility">
-          ${net.visible
-            ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`
-            : `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`
-          }
-        </button>
-      `;
-
-      row.addEventListener('click', (e) => {
-        if (!e.target.classList.contains('tp-eye-btn')) {
-          this.netManager.setActiveNet(net.id);
-          this.drawingEngine.setActiveNet(net);
-          select.value = net.id;
-          this.updateNetIndicator(net.color);
-        }
-      });
-
-      const eye = row.querySelector('.tp-eye-btn');
-      eye?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        this.netManager.setNetVisibility(net.id, !net.visible);
-      });
-
-      itemsList.appendChild(row);
-    });
   }
 
   updateNetIndicator(color) {

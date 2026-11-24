@@ -1,0 +1,310 @@
+[
+  {
+    "reference": "U1",
+    "name": "STM32F407",
+    "package": "LQFP-100",
+    "function": "Master microcontroller unit for sampling orchestration and communication",
+    "sheet": "Sheet 1: Root / MCU"
+  },
+  {
+    "reference": "U3",
+    "name": "AP2114H-3.3 (or 5V->3.3V LDO)",
+    "package": "SOT-23-5",
+    "function": "5V to 3.3V low-dropout linear regulator for MCU core power",
+    "sheet": "Sheet 1: Root / MCU"
+  },
+  {
+    "reference": "IC1",
+    "name": "AP2114H-3.3TRG1",
+    "package": "SOT-223 / SOT-89",
+    "function": "3.3V analog low-dropout linear regulator (+3V3A)",
+    "sheet": "Sheet 1: Root / MCU"
+  },
+  {
+    "reference": "IC2",
+    "name": "AP2114H-3.3TRG1",
+    "package": "SOT-223 / SOT-89",
+    "function": "3.3V digital low-dropout linear regulator (+3V3)",
+    "sheet": "Sheet 1: Root / MCU"
+  },
+  {
+    "reference": "U4",
+    "name": "HX711",
+    "package": "SOP-16",
+    "function": "24-bit delta-sigma ADC for load cell channel 1",
+    "sheet": "Sheet 2: Sensors"
+  },
+  {
+    "reference": "U6",
+    "name": "HX711",
+    "package": "SOP-16",
+    "function": "24-bit delta-sigma ADC for load cell channel 2",
+    "sheet": "Sheet 2: Sensors"
+  },
+  {
+    "reference": "U7",
+    "name": "HX711",
+    "package": "SOP-16",
+    "function": "24-bit delta-sigma ADC for load cell channel 3",
+    "sheet": "Sheet 2: Sensors"
+  },
+  {
+    "reference": "U8",
+    "name": "LM76003RNPR",
+    "package": "WQFN-30",
+    "function": "Synchronous step-down DC-DC buck converter (12V to 5V)",
+    "sheet": "Sheet 4: Buck Converter"
+  },
+  {
+    "reference": "U10",
+    "name": "W5500",
+    "package": "LQFP-48",
+    "function": "Hardwired TCP/IP embedded Ethernet controller",
+    "sheet": "Sheet 3: Ethernet & CAN"
+  },
+  {
+    "reference": "U12",
+    "name": "TJA1051T/3",
+    "package": "SOIC-8",
+    "function": "High-speed CAN bus transceiver",
+    "sheet": "Sheet 3: Ethernet & CAN"
+  },
+  {
+    "reference": "U5",
+    "name": "TLV9062IDR",
+    "package": "SOIC-8",
+    "function": "Dual precision rail-to-rail operational amplifier for voltage & current sensing",
+    "sheet": "Sheet 2: Sensors"
+  },
+  {
+    "reference": "U2",
+    "name": "TLV9062IDR",
+    "package": "SOIC-8",
+    "function": "Dual precision operational amplifier for analog signal conditioning",
+    "sheet": "Sheet 2: Sensors"
+  },
+  {
+    "reference": "U9",
+    "name": "TLV9062IDR",
+    "package": "SOIC-8",
+    "function": "Dual precision operational amplifier for sensor buffer conditioning",
+    "sheet": "Sheet 2: Sensors"
+  },
+  {
+    "reference": "Q1",
+    "name": "S8550 (PNP)",
+    "package": "SOT-23",
+    "function": "Regulator pass transistor for HX711 channel 1 bridge excitation",
+    "sheet": "Sheet 2: Sensors"
+  },
+  {
+    "reference": "Q2",
+    "name": "S8550 (PNP)",
+    "package": "SOT-23",
+    "function": "Regulator pass transistor for HX711 channel 2 bridge excitation",
+    "sheet": "Sheet 2: Sensors"
+  },
+  {
+    "reference": "Q3",
+    "name": "S8550 (PNP)",
+    "package": "SOT-23",
+    "function": "Regulator pass transistor for HX711 channel 3 bridge excitation",
+    "sheet": "Sheet 2: Sensors"
+  },
+  {
+    "reference": "Q4",
+    "name": "IRF4905",
+    "package": "DPAK / TO-252 (or TO-220)",
+    "function": "P-channel power MOSFET for reverse-polarity input protection",
+    "sheet": "Sheet 4: Buck Converter"
+  },
+  {
+    "reference": "Q5",
+    "name": "Transistor (NPN/N-FET)",
+    "package": "SOT-23",
+    "function": "Drive transistor for audible buzzer annunciator",
+    "sheet": "Sheet 1: Root / MCU"
+  },
+  {
+    "reference": "D1",
+    "name": "LED (Green)",
+    "package": "LED_0805",
+    "function": "Power rail indicator LED",
+    "sheet": "Sheet 1: Root / MCU"
+  },
+  {
+    "reference": "D2",
+    "name": "LED (Yellow)",
+    "package": "LED_0805",
+    "function": "MCU status indicator LED",
+    "sheet": "Sheet 1: Root / MCU"
+  },
+  {
+    "reference": "D4",
+    "name": "LED (Red)",
+    "package": "LED_0805",
+    "function": "System fault / error indicator LED",
+    "sheet": "Sheet 1: Root / MCU"
+  },
+  {
+    "reference": "D3",
+    "name": "SMAJ36A",
+    "package": "SMA / DO-214AC",
+    "function": "36V unidirectional TVS diode for input transient surge protection",
+    "sheet": "Sheet 4: Buck Converter"
+  },
+  {
+    "reference": "D5",
+    "name": "BZX585-C15",
+    "package": "SOD-523",
+    "function": "15V Zener diode for Q4 gate-source overvoltage clamping",
+    "sheet": "Sheet 4: Buck Converter"
+  },
+  {
+    "reference": "L1",
+    "name": "Power Inductor (1uH / 10uH)",
+    "package": "SMD Inductor",
+    "function": "Main switching energy storage inductor for LM76003 buck converter",
+    "sheet": "Sheet 4: Buck Converter"
+  },
+  {
+    "reference": "FB1",
+    "name": "Ferrite Bead",
+    "package": "0805",
+    "function": "High-frequency decoupling bead for analog supply rail (VDDA)",
+    "sheet": "Sheet 1: Root / MCU"
+  },
+  {
+    "reference": "FB2",
+    "name": "Ferrite Bead",
+    "package": "0805",
+    "function": "High-frequency decoupling bead for Ethernet analog supply",
+    "sheet": "Sheet 3: Ethernet & CAN"
+  },
+  {
+    "reference": "Y1",
+    "name": "Crystal Resonator",
+    "package": "SMD 3225-4Pin",
+    "function": "Master reference crystal oscillator for STM32F407 MCU",
+    "sheet": "Sheet 1: Root / MCU"
+  },
+  {
+    "reference": "Y2",
+    "name": "Crystal 25 MHz",
+    "package": "SMD 3225-4Pin",
+    "function": "25.000 MHz reference crystal oscillator for W5500 Ethernet controller",
+    "sheet": "Sheet 3: Ethernet & CAN"
+  },
+  {
+    "reference": "J1",
+    "name": "USB_C_Receptacle_16P",
+    "package": "Mid-Mount USB Type-C",
+    "function": "USB 2.0 Type-C interface for configuration and telemetry",
+    "sheet": "Sheet 1: Root / MCU"
+  },
+  {
+    "reference": "J6",
+    "name": "HR911105A",
+    "package": "RJ45 Horizontal",
+    "function": "RJ45 modular Ethernet jack with integrated isolation magnetics and status LEDs",
+    "sheet": "Sheet 3: Ethernet & CAN"
+  },
+  {
+    "reference": "J7",
+    "name": "DC Barrel Jack",
+    "package": "2.1mm Center-Positive",
+    "function": "Auxiliary DC bench power input (nominal +12V)",
+    "sheet": "Sheet 4: Buck Converter"
+  },
+  {
+    "reference": "J8",
+    "name": "XT60PW-M",
+    "package": "XT60 Right-Angle",
+    "function": "High-current DC input power connector (nominal +12V)",
+    "sheet": "Sheet 4: Buck Converter"
+  },
+  {
+    "reference": "J2",
+    "name": "S4B-PH-SM4-TB",
+    "package": "JST PH 4-Pin 2.0mm",
+    "function": "RPM sensor channel 1 input connector",
+    "sheet": "Sheet 1: Root / MCU"
+  },
+  {
+    "reference": "J3",
+    "name": "S4B-PH-SM4-TB",
+    "package": "JST PH 4-Pin 2.0mm",
+    "function": "RPM sensor channel 2 input connector",
+    "sheet": "Sheet 1: Root / MCU"
+  },
+  {
+    "reference": "J4",
+    "name": "S4B-PH-SM4-TB",
+    "package": "JST PH 4-Pin 2.0mm",
+    "function": "RPM sensor channel 3 input connector",
+    "sheet": "Sheet 1: Root / MCU"
+  },
+  {
+    "reference": "J5",
+    "name": "S4B-PH-SM4-TB",
+    "package": "JST PH 4-Pin 2.0mm",
+    "function": "Temperature sensor channel 1 input connector",
+    "sheet": "Sheet 1: Root / MCU"
+  },
+  {
+    "reference": "J9",
+    "name": "S4B-PH-SM4-TB",
+    "package": "JST PH 4-Pin 2.0mm",
+    "function": "Temperature sensor channel 2 input connector",
+    "sheet": "Sheet 1: Root / MCU"
+  },
+  {
+    "reference": "J10",
+    "name": "S5B-PH-SM4-TB",
+    "package": "JST PH 5-Pin 2.0mm",
+    "function": "Current sense transducer interface connector",
+    "sheet": "Sheet 1: Root / MCU"
+  },
+  {
+    "reference": "J11",
+    "name": "S4B-PH-SM4-TB",
+    "package": "JST PH 4-Pin 2.0mm",
+    "function": "Battery voltage sense interface connector",
+    "sheet": "Sheet 1: Root / MCU"
+  },
+  {
+    "reference": "J12",
+    "name": "SWD Header",
+    "package": "1x04 2.54mm Pin Header",
+    "function": "Serial Wire Debug programming and emulation port",
+    "sheet": "Sheet 1: Root / MCU"
+  },
+  {
+    "reference": "J13",
+    "name": "CAN Connector",
+    "package": "JST PH 4-Pin 2.0mm",
+    "function": "External CAN differential bus connector (CAN_H, CAN_L)",
+    "sheet": "Sheet 1: Root / MCU"
+  },
+  {
+    "reference": "J14",
+    "name": "UART Header",
+    "package": "JST PH 4-Pin 2.0mm",
+    "function": "UART serial diagnostic communication header",
+    "sheet": "Sheet 1: Root / MCU"
+  },
+  {
+    "reference": "J15",
+    "name": "GPIO Header",
+    "package": "JST PH 6-Pin 2.0mm",
+    "function": "General purpose digital expansion header",
+    "sheet": "Sheet 1: Root / MCU"
+  },
+  {
+    "reference": "BZ1",
+    "name": "Piezo Buzzer",
+    "package": "Audio Transducer",
+    "function": "Acoustic status and warning annunciator",
+    "sheet": "Sheet 1: Root / MCU"
+  }
+]

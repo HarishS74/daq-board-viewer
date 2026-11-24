@@ -1,0 +1,361 @@
+{
+  "rails": [
+    {
+      "net": "+12V",
+      "category": "Power",
+      "color": "#ef4444",
+      "description": "Primary DC input bus (post-reverse-polarity protection)",
+      "connectedParts": [
+        { "reference": "J7", "sheet": "Sheet 4: Buck Converter", "pin": "UNVERIFIED (DC in)" },
+        { "reference": "J8", "sheet": "Sheet 4: Buck Converter", "pin": "Pin 1 (+12V)" },
+        { "reference": "Q4", "sheet": "Sheet 4: Buck Converter", "pin": "Drain / Source (P-FET)" },
+        { "reference": "D3", "sheet": "Sheet 4: Buck Converter", "pin": "Cathode (TVS)" },
+        { "reference": "U8", "sheet": "Sheet 4: Buck Converter", "pin": "VIN / PVIN" }
+      ]
+    },
+    {
+      "net": "+5V",
+      "category": "Power",
+      "color": "#f97316",
+      "description": "Regulated main 5.0V system bus from LM76003 buck converter",
+      "connectedParts": [
+        { "reference": "U8", "sheet": "Sheet 4: Buck Converter", "pin": "VOUT (Switch node / Inductor)" },
+        { "reference": "L1", "sheet": "Sheet 4: Buck Converter", "pin": "Output terminal" },
+        { "reference": "U3", "sheet": "Sheet 1: Root / MCU", "pin": "VIN" },
+        { "reference": "IC1", "sheet": "Sheet 1: Root / MCU", "pin": "VIN" },
+        { "reference": "IC2", "sheet": "Sheet 1: Root / MCU", "pin": "VIN" },
+        { "reference": "U12", "sheet": "Sheet 3: Ethernet & CAN", "pin": "VCC" }
+      ]
+    },
+    {
+      "net": "+5VA",
+      "category": "Power",
+      "color": "#f59e0b",
+      "description": "Analog filtered 5V supply for sensor bridge excitation & op-amps",
+      "connectedParts": [
+        { "reference": "U4", "sheet": "Sheet 2: Sensors", "pin": "AVDD / VDD" },
+        { "reference": "U6", "sheet": "Sheet 2: Sensors", "pin": "AVDD / VDD" },
+        { "reference": "U7", "sheet": "Sheet 2: Sensors", "pin": "AVDD / VDD" },
+        { "reference": "U5", "sheet": "Sheet 2: Sensors", "pin": "V+" },
+        { "reference": "U2", "sheet": "Sheet 2: Sensors", "pin": "V+" },
+        { "reference": "U9", "sheet": "Sheet 2: Sensors", "pin": "V+" }
+      ]
+    },
+    {
+      "net": "+3V3",
+      "category": "Power",
+      "color": "#3b82f6",
+      "description": "Regulated 3.3V digital rail from IC2 and U3",
+      "connectedParts": [
+        { "reference": "U3", "sheet": "Sheet 1: Root / MCU", "pin": "VOUT" },
+        { "reference": "IC2", "sheet": "Sheet 1: Root / MCU", "pin": "VOUT" },
+        { "reference": "U1", "sheet": "Sheet 1: Root / MCU", "pin": "VDD (multiple pins)" },
+        { "reference": "U10", "sheet": "Sheet 3: Ethernet & CAN", "pin": "VDD" },
+        { "reference": "FB2", "sheet": "Sheet 3: Ethernet & CAN", "pin": "Input terminal" },
+        { "reference": "D1", "sheet": "Sheet 1: Root / MCU", "pin": "Anode (via resistor)" },
+        { "reference": "J12", "sheet": "Sheet 1: Root / MCU", "pin": "VTarget (SWD)" },
+        { "reference": "J14", "sheet": "Sheet 1: Root / MCU", "pin": "VCC" },
+        { "reference": "J15", "sheet": "Sheet 1: Root / MCU", "pin": "VCC" }
+      ]
+    },
+    {
+      "net": "+3V3A",
+      "category": "Power",
+      "color": "#8b5cf6",
+      "description": "Clean 3.3V analog rail from IC1 for MCU ADC reference and VDDA",
+      "connectedParts": [
+        { "reference": "IC1", "sheet": "Sheet 1: Root / MCU", "pin": "VOUT" },
+        { "reference": "FB1", "sheet": "Sheet 1: Root / MCU", "pin": "Input terminal" },
+        { "reference": "U1", "sheet": "Sheet 1: Root / MCU", "pin": "VDDA / VREF+" }
+      ]
+    },
+    {
+      "net": "GND",
+      "category": "Power",
+      "color": "#10b981",
+      "description": "Common system reference ground plane",
+      "connectedParts": [
+        { "reference": "U1", "sheet": "Sheet 1: Root / MCU", "pin": "VSS" },
+        { "reference": "U3", "sheet": "Sheet 1: Root / MCU", "pin": "GND" },
+        { "reference": "IC1", "sheet": "Sheet 1: Root / MCU", "pin": "GND" },
+        { "reference": "IC2", "sheet": "Sheet 1: Root / MCU", "pin": "GND" },
+        { "reference": "U4", "sheet": "Sheet 2: Sensors", "pin": "AGND / DGND" },
+        { "reference": "U6", "sheet": "Sheet 2: Sensors", "pin": "AGND / DGND" },
+        { "reference": "U7", "sheet": "Sheet 2: Sensors", "pin": "AGND / DGND" },
+        { "reference": "U8", "sheet": "Sheet 4: Buck Converter", "pin": "AGND / PGND / PAD" },
+        { "reference": "U10", "sheet": "Sheet 3: Ethernet & CAN", "pin": "GND" },
+        { "reference": "U12", "sheet": "Sheet 3: Ethernet & CAN", "pin": "GND" },
+        { "reference": "J1", "sheet": "Sheet 1: Root / MCU", "pin": "GND / Shield" },
+        { "reference": "J6", "sheet": "Sheet 3: Ethernet & CAN", "pin": "GND / Shield" },
+        { "reference": "J7", "sheet": "Sheet 4: Buck Converter", "pin": "GND / Sleeve" },
+        { "reference": "J8", "sheet": "Sheet 4: Buck Converter", "pin": "Pin 2 (GND)" },
+        { "reference": "D3", "sheet": "Sheet 4: Buck Converter", "pin": "Anode (TVS)" }
+      ]
+    }
+  ],
+  "signalGroups": [
+    {
+      "group": "W5500 SPI Interface",
+      "category": "Ethernet",
+      "description": "High-speed SPI synchronous serial bus between STM32 MCU and W5500",
+      "nets": [
+        {
+          "net": "W_SCLK",
+          "connectedParts": [
+            { "reference": "U1", "sheet": "Sheet 1: Root / MCU", "pin": "PB13 (SPI2_SCK)" },
+            { "reference": "U10", "sheet": "Sheet 3: Ethernet & CAN", "pin": "SCLK" }
+          ]
+        },
+        {
+          "net": "W_MISO",
+          "connectedParts": [
+            { "reference": "U1", "sheet": "Sheet 1: Root / MCU", "pin": "PB14 (SPI2_MISO)" },
+            { "reference": "U10", "sheet": "Sheet 3: Ethernet & CAN", "pin": "MISO" }
+          ]
+        },
+        {
+          "net": "W_MOSI",
+          "connectedParts": [
+            { "reference": "U1", "sheet": "Sheet 1: Root / MCU", "pin": "PB15 (SPI2_MOSI)" },
+            { "reference": "U10", "sheet": "Sheet 3: Ethernet & CAN", "pin": "MOSI" }
+          ]
+        },
+        {
+          "net": "W_SCSN",
+          "connectedParts": [
+            { "reference": "U1", "sheet": "Sheet 1: Root / MCU", "pin": "PB12 (SPI2_NSS)" },
+            { "reference": "U10", "sheet": "Sheet 3: Ethernet & CAN", "pin": "SCSn" }
+          ]
+        },
+        {
+          "net": "W_INTN",
+          "connectedParts": [
+            { "reference": "U1", "sheet": "Sheet 1: Root / MCU", "pin": "PC5 (EXTI5)" },
+            { "reference": "U10", "sheet": "Sheet 3: Ethernet & CAN", "pin": "INTn" }
+          ]
+        },
+        {
+          "net": "W_RST",
+          "connectedParts": [
+            { "reference": "U1", "sheet": "Sheet 1: Root / MCU", "pin": "PC4 (GPIO)" },
+            { "reference": "U10", "sheet": "Sheet 3: Ethernet & CAN", "pin": "RSTn" }
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Ethernet Physical Interface",
+      "category": "Ethernet",
+      "description": "Differential transmit and receive pairs between W5500 controller and J6 RJ45 jack",
+      "nets": [
+        {
+          "net": "ETH_TXP",
+          "connectedParts": [
+            { "reference": "U10", "sheet": "Sheet 3: Ethernet & CAN", "pin": "TXP" },
+            { "reference": "J6", "sheet": "Sheet 3: Ethernet & CAN", "pin": "TD+" }
+          ]
+        },
+        {
+          "net": "ETH_TXN",
+          "connectedParts": [
+            { "reference": "U10", "sheet": "Sheet 3: Ethernet & CAN", "pin": "TXN" },
+            { "reference": "J6", "sheet": "Sheet 3: Ethernet & CAN", "pin": "TD-" }
+          ]
+        },
+        {
+          "net": "ETH_RXP",
+          "connectedParts": [
+            { "reference": "U10", "sheet": "Sheet 3: Ethernet & CAN", "pin": "RXP" },
+            { "reference": "J6", "sheet": "Sheet 3: Ethernet & CAN", "pin": "RD+" }
+          ]
+        },
+        {
+          "net": "ETH_RXN",
+          "connectedParts": [
+            { "reference": "U10", "sheet": "Sheet 3: Ethernet & CAN", "pin": "RXN" },
+            { "reference": "J6", "sheet": "Sheet 3: Ethernet & CAN", "pin": "RD-" }
+          ]
+        },
+        {
+          "net": "ETH_ACTLED",
+          "connectedParts": [
+            { "reference": "U10", "sheet": "Sheet 3: Ethernet & CAN", "pin": "ACTLED" },
+            { "reference": "J6", "sheet": "Sheet 3: Ethernet & CAN", "pin": "LED1" }
+          ]
+        },
+        {
+          "net": "ETH_LINKLED",
+          "connectedParts": [
+            { "reference": "U10", "sheet": "Sheet 3: Ethernet & CAN", "pin": "LINKLED" },
+            { "reference": "J6", "sheet": "Sheet 3: Ethernet & CAN", "pin": "LED2" }
+          ]
+        }
+      ]
+    },
+    {
+      "group": "CAN Bus Interface",
+      "category": "CAN",
+      "description": "Controller Area Network differential bus lines and MCU interface",
+      "nets": [
+        {
+          "net": "CAN_TX",
+          "connectedParts": [
+            { "reference": "U1", "sheet": "Sheet 1: Root / MCU", "pin": "PA12 (CAN1_TX)" },
+            { "reference": "U12", "sheet": "Sheet 3: Ethernet & CAN", "pin": "TXD" }
+          ]
+        },
+        {
+          "net": "CAN_RX",
+          "connectedParts": [
+            { "reference": "U1", "sheet": "Sheet 1: Root / MCU", "pin": "PA11 (CAN1_RX)" },
+            { "reference": "U12", "sheet": "Sheet 3: Ethernet & CAN", "pin": "RXD" }
+          ]
+        },
+        {
+          "net": "CAN_H",
+          "connectedParts": [
+            { "reference": "U12", "sheet": "Sheet 3: Ethernet & CAN", "pin": "CANH" },
+            { "reference": "J13", "sheet": "Sheet 1: Root / MCU", "pin": "Pin 2 (CAN_H)" }
+          ]
+        },
+        {
+          "net": "CAN_L",
+          "connectedParts": [
+            { "reference": "U12", "sheet": "Sheet 3: Ethernet & CAN", "pin": "CANL" },
+            { "reference": "J13", "sheet": "Sheet 1: Root / MCU", "pin": "Pin 3 (CAN_L)" }
+          ]
+        }
+      ]
+    },
+    {
+      "group": "USB Interface",
+      "category": "MCU/USB",
+      "description": "Full-speed USB differential lines with ESD protection",
+      "nets": [
+        {
+          "net": "USB_D+",
+          "connectedParts": [
+            { "reference": "U1", "sheet": "Sheet 1: Root / MCU", "pin": "PA12 (OTG_FS_DP)" },
+            { "reference": "J1", "sheet": "Sheet 1: Root / MCU", "pin": "A6/B6 (DP)" },
+            { "reference": "D_ESD", "sheet": "Sheet 1: Root / MCU", "pin": "I/O 1" }
+          ]
+        },
+        {
+          "net": "USB_D-",
+          "connectedParts": [
+            { "reference": "U1", "sheet": "Sheet 1: Root / MCU", "pin": "PA11 (OTG_FS_DM)" },
+            { "reference": "J1", "sheet": "Sheet 1: Root / MCU", "pin": "A7/B7 (DM)" },
+            { "reference": "D_ESD", "sheet": "Sheet 1: Root / MCU", "pin": "I/O 2" }
+          ]
+        }
+      ]
+    },
+    {
+      "group": "HX711 Load Cell Synchronous Lines",
+      "category": "Load Cell",
+      "description": "Clock and serial data lines for the 3 strain gauge ADC channels",
+      "nets": [
+        {
+          "net": "DOUT_1",
+          "connectedParts": [
+            { "reference": "U4", "sheet": "Sheet 2: Sensors", "pin": "DOUT" },
+            { "reference": "U1", "sheet": "Sheet 1: Root / MCU", "pin": "GPIO input" }
+          ]
+        },
+        {
+          "net": "PD_SCK_1",
+          "connectedParts": [
+            { "reference": "U4", "sheet": "Sheet 2: Sensors", "pin": "PD_SCK" },
+            { "reference": "U1", "sheet": "Sheet 1: Root / MCU", "pin": "GPIO output" }
+          ]
+        },
+        {
+          "net": "DOUT_2",
+          "connectedParts": [
+            { "reference": "U6", "sheet": "Sheet 2: Sensors", "pin": "DOUT" },
+            { "reference": "U1", "sheet": "Sheet 1: Root / MCU", "pin": "GPIO input" }
+          ]
+        },
+        {
+          "net": "PD_SCK_2",
+          "connectedParts": [
+            { "reference": "U6", "sheet": "Sheet 2: Sensors", "pin": "PD_SCK" },
+            { "reference": "U1", "sheet": "Sheet 1: Root / MCU", "pin": "GPIO output" }
+          ]
+        },
+        {
+          "net": "DOUT_3",
+          "connectedParts": [
+            { "reference": "U7", "sheet": "Sheet 2: Sensors", "pin": "DOUT" },
+            { "reference": "U1", "sheet": "Sheet 1: Root / MCU", "pin": "GPIO input" }
+          ]
+        },
+        {
+          "net": "PD_SCK_3",
+          "connectedParts": [
+            { "reference": "U7", "sheet": "Sheet 2: Sensors", "pin": "PD_SCK" },
+            { "reference": "U1", "sheet": "Sheet 1: Root / MCU", "pin": "GPIO output" }
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Analog & Telemetry Sense Lines",
+      "category": "MCU/USB",
+      "description": "Sensor inputs, tachometer RPM lines, voltage and current monitoring",
+      "nets": [
+        {
+          "net": "RPM_1",
+          "connectedParts": [
+            { "reference": "J2", "sheet": "Sheet 1: Root / MCU", "pin": "Signal" },
+            { "reference": "U1", "sheet": "Sheet 1: Root / MCU", "pin": "TIM capture input" }
+          ]
+        },
+        {
+          "net": "RPM_2",
+          "connectedParts": [
+            { "reference": "J3", "sheet": "Sheet 1: Root / MCU", "pin": "Signal" },
+            { "reference": "U1", "sheet": "Sheet 1: Root / MCU", "pin": "TIM capture input" }
+          ]
+        },
+        {
+          "net": "RPM_3",
+          "connectedParts": [
+            { "reference": "J4", "sheet": "Sheet 1: Root / MCU", "pin": "Signal" },
+            { "reference": "U1", "sheet": "Sheet 1: Root / MCU", "pin": "TIM capture input" }
+          ]
+        },
+        {
+          "net": "BATT_SENSE",
+          "connectedParts": [
+            { "reference": "J11", "sheet": "Sheet 1: Root / MCU", "pin": "Sense terminal" },
+            { "reference": "U5", "sheet": "Sheet 2: Sensors", "pin": "Op-amp non-inverting input" },
+            { "reference": "U1", "sheet": "Sheet 1: Root / MCU", "pin": "ADC channel input" }
+          ]
+        },
+        {
+          "net": "CURR_SENSE",
+          "connectedParts": [
+            { "reference": "J10", "sheet": "Sheet 1: Root / MCU", "pin": "Sense terminal" },
+            { "reference": "U2", "sheet": "Sheet 2: Sensors", "pin": "Op-amp inverting/non-inverting input" },
+            { "reference": "U1", "sheet": "Sheet 1: Root / MCU", "pin": "ADC channel input" }
+          ]
+        },
+        {
+          "net": "TEMP_1",
+          "connectedParts": [
+            { "reference": "J5", "sheet": "Sheet 1: Root / MCU", "pin": "Signal" },
+            { "reference": "U1", "sheet": "Sheet 1: Root / MCU", "pin": "ADC channel input" }
+          ]
+        },
+        {
+          "net": "TEMP_2",
+          "connectedParts": [
+            { "reference": "J9", "sheet": "Sheet 1: Root / MCU", "pin": "Signal" },
+            { "reference": "U1", "sheet": "Sheet 1: Root / MCU", "pin": "ADC channel input" }
+          ]
+        }
+      ]
+    }
+  ]
+}

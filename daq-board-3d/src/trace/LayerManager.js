@@ -44,7 +44,7 @@ export class LayerManager {
       opacity = 0.85,
       grayscale = false,
       flipH = side === 'bottom',
-      offsetZ = side === 'top' ? 0.00151 + 0.00012 : -0.00012
+      offsetZ = side === 'top' ? 0.001573 + 0.0004 : -0.0004
     } = config;
 
     // 1. Offscreen composite canvas
@@ -74,8 +74,8 @@ export class LayerManager {
       depthWrite: false,
       depthTest: true,
       polygonOffset: true,
-      polygonOffsetFactor: -2,
-      polygonOffsetUnits: -2,
+      polygonOffsetFactor: -4,
+      polygonOffsetUnits: -4,
       side: THREE.DoubleSide
     });
 

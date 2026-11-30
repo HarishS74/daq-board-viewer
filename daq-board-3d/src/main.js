@@ -5,6 +5,8 @@ import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { TraceMode } from './trace/TraceMode.js';
+import { AssemblyGuide } from './assembly/AssemblyGuide.js';
+import { AssemblyPanel } from './assembly/AssemblyPanel.js';
 import { dataManager } from './dataManager.js';
 
 // ─── DOM Helpers ─────────────────────────────────────────────────────────────
@@ -16,6 +18,8 @@ let mixer = null;
 let stage = null;
 let pcb = null;
 let traceMode = null;
+let assemblyGuide = null;
+let assemblyPanel = null;
 let state = 'assembled'; // assembled | exploding | exploded | assembling
 let currentT = 0;
 const T_EXPLODE = 2.5;
@@ -25,8 +29,13 @@ const ANIM_SPEED = 1.35; // Snappy, responsive animation speed
 const cameraTargetPos = new THREE.Vector3();
 const controlsTargetPos = new THREE.Vector3();
 let isCameraAnimating = false;
-const defaultCameraPos = new THREE.Vector3(2.4, 1.7, 2.7);
-const defaultControlsTarget = new THREE.Vector3(0, 0, 0);
+
+// ─── Shared Isometric Camera Configuration ──────────────────────────────────
+export const ISO_CAMERA_CONFIG = {
+  position: new THREE.Vector3(2.55, 1.95, 2.75),
+  target: new THREE.Vector3(0, 0, 0),
+  fov: 32
+};
 
 // Component lookup map: compId (C001..C254) -> THREE.Object3D
 const componentMap = new Map();
@@ -81,15 +90,15 @@ const renderer = new THREE.WebGLRenderer({
   depth: true
 });
 
-// Performance optimization: Cap pixel ratio at 1.5 to eliminate high-DPI GPU fillrate bottleneck
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+// Performance optimization: Cap pixel ratio at 1.75 to eliminate high-DPI GPU fillrate bottleneck
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 
-// Shadow Map: 512x512 with PCFShadowMap (crisp shadows, high FPS)
+// Shadow Map: 2048x2048 with PCFSoftShadowMap (silky soft shadows, tight shadow frustum)
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(GRAY_TONES.medium.color);
@@ -98,9 +107,9 @@ scene.background = new THREE.Color(GRAY_TONES.medium.color);
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
 
-// Perspective Camera
-const camera = new THREE.PerspectiveCamera(32, 1, 0.05, 100);
-camera.position.copy(defaultCameraPos);
+// Perspective Camera with tuned near/far (0.1 - 25m) to maximize 24-bit depth precision and eliminate Z-fighting
+const camera = new THREE.PerspectiveCamera(ISO_CAMERA_CONFIG.fov, 1, 0.1, 25);
+camera.position.copy(ISO_CAMERA_CONFIG.position);
 
 // Orbit Controls with smooth damping
 const controls = new OrbitControls(camera, canvas);
@@ -110,10 +119,13 @@ controls.screenSpacePanning = true;
 controls.zoomToCursor = true;
 controls.minDistance = 0.35;
 controls.maxDistance = 16;
-controls.target.copy(defaultControlsTarget);
+controls.target.copy(ISO_CAMERA_CONFIG.target);
 
 // Trigger on-demand rendering whenever camera controls change
-controls.addEventListener('change', requestRender);
+controls.addEventListener('change', () => {
+  updateLightingForCamera(camera.position);
+  requestRender();
+});
 
 // ─── Studio Lighting Setup ───────────────────────────────────────────────────
 const hemiLight = new THREE.HemisphereLight(0xffffff, 0xcbd0d8, 0.85);
@@ -122,14 +134,15 @@ scene.add(hemiLight);
 const keyLight = new THREE.DirectionalLight(0xffffff, 1.4);
 keyLight.position.set(3.5, 6.0, 3.5);
 keyLight.castShadow = true;
-keyLight.shadow.mapSize.set(512, 512);
-keyLight.shadow.camera.near = 0.1;
-keyLight.shadow.camera.far = 20;
-keyLight.shadow.camera.left = -3.5;
-keyLight.shadow.camera.right = 3.5;
-keyLight.shadow.camera.top = 3.5;
-keyLight.shadow.camera.bottom = -3.5;
-keyLight.shadow.bias = -0.0004;
+keyLight.shadow.mapSize.set(2048, 2048);
+keyLight.shadow.camera.near = 1.0;
+keyLight.shadow.camera.far = 12.0;
+keyLight.shadow.camera.left = -1.5;
+keyLight.shadow.camera.right = 1.5;
+keyLight.shadow.camera.top = 1.5;
+keyLight.shadow.camera.bottom = -1.5;
+keyLight.shadow.bias = -0.0001;
+keyLight.shadow.normalBias = 0.02;
 scene.add(keyLight);
 
 const fillLight = new THREE.DirectionalLight(0xe5e7eb, 0.75);
@@ -140,6 +153,17 @@ const rimLight = new THREE.DirectionalLight(0xf97316, 0.45);
 rimLight.position.set(-3.0, 2.0, 2.5);
 scene.add(rimLight);
 
+// Bottom Lighting for Underneath & Step 1 Views
+const bottomLight = new THREE.DirectionalLight(0xffffff, 1.35);
+bottomLight.position.set(2.5, -5.0, 2.5);
+bottomLight.visible = false;
+scene.add(bottomLight);
+
+const bottomFillLight = new THREE.DirectionalLight(0xcbd0d8, 0.75);
+bottomFillLight.position.set(-2.5, -4.5, -2.5);
+bottomFillLight.visible = false;
+scene.add(bottomFillLight);
+
 // Table Contact Shadow Ground Plane
 const groundMat = new THREE.ShadowMaterial({ opacity: GRAY_TONES.medium.shadowOpacity });
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), groundMat);
@@ -147,6 +171,17 @@ ground.rotation.x = -Math.PI / 2;
 ground.position.y = -0.06;
 ground.receiveShadow = true;
 scene.add(ground);
+
+function updateLightingForCamera(camPos) {
+  if (!camPos) return;
+  const isBelow = camPos.y < -0.05;
+  if (bottomLight.visible !== isBelow) {
+    bottomLight.visible = isBelow;
+    bottomFillLight.visible = isBelow;
+    ground.visible = !isBelow;
+    requestRender();
+  }
+}
 
 // ─── Gray Tone Switcher Logic ────────────────────────────────────────────────
 function setGrayTone(toneKey) {
@@ -222,18 +257,188 @@ function createBeacon() {
 }
 beaconObject = createBeacon();
 
-// ─── Window Resize Handler ───────────────────────────────────────────────────
+// ─── Window Resize Handler (Debounced with rAF) ──────────────────────────────
+let resizePending = false;
 function resize() {
-  const w = window.innerWidth;
-  const h = window.innerHeight;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-  renderer.setSize(w, h, false);
-  camera.aspect = w / h;
-  camera.updateProjectionMatrix();
-  requestRender();
+  if (!resizePending) {
+    resizePending = true;
+    requestAnimationFrame(() => {
+      resizePending = false;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      requestRender();
+    });
+  }
 }
 window.addEventListener('resize', resize);
 resize();
+
+// ─── WebGL Context Loss / Restore Handling ──────────────────────────────────
+canvas.addEventListener('webglcontextlost', (event) => {
+  event.preventDefault();
+  console.warn('WebGL context lost. Rendering paused.');
+}, false);
+
+canvas.addEventListener('webglcontextrestored', () => {
+  console.info('WebGL context restored. Re-rendering scene.');
+  requestRender();
+}, false);
+
+// ─── Mode Definitions & State Management ─────────────────────────────────────
+const MODE_DEFS = {
+  assemble: {
+    label: 'Assembled View',
+    icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>'
+  },
+  explode: {
+    label: 'Exploded View',
+    icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>'
+  },
+  assemblyGuide: {
+    label: 'Assembly Guide',
+    icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>'
+  },
+  trace: {
+    label: 'Trace Mode',
+    icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 8 12 13 12 17 7 21 7"/><circle cx="3" cy="17" r="1.5" fill="currentColor"/><circle cx="21" cy="7" r="1.5" fill="currentColor"/></svg>'
+  },
+  schematic: {
+    label: 'Schematic & Directory',
+    icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="8" height="8" rx="1.5"/><rect x="14" y="2" width="8" height="8" rx="1.5"/><rect x="2" y="14" width="8" height="8" rx="1.5"/><path d="M14 18h8M18 14v8"/></svg>'
+  }
+};
+
+let currentAppMode = 'assemble'; // assemble | explode | assemblyGuide | trace | schematic
+let openSchematicDrawer = () => {};
+let closeSchematicDrawer = () => {};
+
+function renderModeDropdownOptions() {
+  const menu = $('topRightModeMenu');
+  if (!menu) return;
+  menu.innerHTML = '';
+
+  // Menu Header: uppercase "VIEW MODE"
+  const header = document.createElement('div');
+  header.className = 'top-mode-menu-header';
+  header.textContent = 'VIEW MODE';
+  menu.appendChild(header);
+
+  const allModes = ['assemble', 'explode', 'assemblyGuide', 'trace', 'schematic'];
+  // Show ONLY the other 4 modes!
+  const otherModes = allModes.filter((m) => m !== currentAppMode);
+
+  otherModes.forEach((mKey) => {
+    const def = MODE_DEFS[mKey];
+    const btn = document.createElement('button');
+    btn.className = 'top-mode-item';
+    btn.setAttribute('data-mode', mKey);
+    btn.setAttribute('role', 'menuitem');
+    btn.innerHTML = `
+      <span class="top-mode-item-icon">${def.icon}</span>
+      <span class="top-mode-item-text">${def.label}</span>
+    `;
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setAppMode(mKey);
+    });
+    menu.appendChild(btn);
+  });
+}
+
+function updateModeButtonUI(modeKey) {
+  const def = MODE_DEFS[modeKey];
+  if (!def) return;
+  const labelEl = $('modeBtnLabel');
+  const iconEl = $('modeBtnIcon');
+  if (labelEl) labelEl.textContent = def.label;
+  if (iconEl) iconEl.innerHTML = def.icon;
+  renderModeDropdownOptions();
+}
+
+function toggleTopRightModeMenu() {
+  const menu = $('topRightModeMenu');
+  const btn = $('topRightModeBtn');
+  if (!menu || !btn) return;
+  const isOpen = menu.classList.contains('open');
+  if (isOpen) {
+    closeTopRightModeMenu();
+  } else {
+    renderModeDropdownOptions();
+    menu.style.display = 'flex';
+    requestAnimationFrame(() => {
+      menu.classList.add('open');
+      btn.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+    });
+  }
+}
+
+function closeTopRightModeMenu() {
+  const menu = $('topRightModeMenu');
+  const btn = $('topRightModeBtn');
+  if (menu) {
+    menu.classList.remove('open');
+    setTimeout(() => {
+      if (!menu.classList.contains('open')) {
+        menu.style.display = 'none';
+      }
+    }, 150);
+  }
+  if (btn) {
+    btn.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+  }
+}
+
+function setAppMode(targetMode, triggeredByPanelClose = false) {
+  if (currentAppMode === targetMode && !triggeredByPanelClose) {
+    closeTopRightModeMenu();
+    return;
+  }
+
+  currentAppMode = targetMode;
+  closeTopRightModeMenu();
+
+  // Mutual exclusivity: deactivate other panels/modes
+  if (targetMode !== 'assemblyGuide' && assemblyGuide?.isActive) {
+    assemblyGuide.deactivate();
+  }
+
+  if (targetMode !== 'trace' && traceMode?.isActive) {
+    traceMode.disable();
+  }
+
+  if (targetMode !== 'schematic') {
+    closeSchematicDrawer();
+  }
+
+  if (targetMode === 'assemble') {
+    triggerAssemble();
+    assemblyPanel?.showAssembledPartsList();
+  } else if (targetMode === 'explode') {
+    triggerExplode();
+    assemblyPanel?.hide();
+  } else if (targetMode === 'assemblyGuide') {
+    if (assemblyGuide && !assemblyGuide.isActive) {
+      assemblyGuide.activate();
+    }
+  } else if (targetMode === 'trace') {
+    assemblyPanel?.hide();
+    if (traceMode && !traceMode.isActive) {
+      traceMode.enable();
+    }
+  } else if (targetMode === 'schematic') {
+    assemblyPanel?.hide();
+    openSchematicDrawer();
+  }
+
+  updateModeButtonUI(targetMode);
+  requestRender();
+}
 
 // ─── HUD & Controls Helpers ──────────────────────────────────────────────────
 function setHUD(text, dotClass) {
@@ -244,8 +449,9 @@ function setHUD(text, dotClass) {
 }
 
 function setButtonActive(which) {
-  $('bExplode')?.classList.toggle('active', which === 'explode');
-  $('bAssemble')?.classList.toggle('active', which === 'assemble');
+  if (['assemble', 'explode', 'assemblyGuide', 'trace', 'schematic'].includes(which)) {
+    updateModeButtonUI(which);
+  }
 }
 
 // ─── Floating Toast Alerts ───────────────────────────────────────────────────
@@ -268,24 +474,29 @@ export function showToast(message, type = 'info') {
   }, 4000);
 }
 
-// ─── Model Loading with Real-time Progress Bar ───────────────────────────────
-function setBar(pct, details = '') {
+// ─── Model Loading with Real-time Monotonic Progress Bar ─────────────────────
+let currentProgress = 0;
+function setBar(pct) {
   const b = $('loadBar');
-  const p = $('loadPercent');
-  const d = $('loadText');
+  if (!b) return;
   const rounded = Math.round(Math.min(100, Math.max(0, pct)));
-  if (b) b.style.width = `${rounded}%`;
-  if (p) p.textContent = `${rounded}%`;
-  if (d && details) d.textContent = details;
+  if (rounded > currentProgress) {
+    currentProgress = rounded;
+    b.style.width = `${currentProgress}%`;
+  }
 }
 
 async function boot() {
-  setBar(8, 'Loading verified schematic data…');
+  setBar(12);
+
+  // Wire retry button to reload
+  $('loadingRetry')?.addEventListener('click', () => {
+    window.location.reload();
+  });
 
   // 1. Initialize central DataManager
   await dataManager.init();
-
-  setBar(20, 'Connecting to 3D pipeline…');
+  setBar(25);
 
   // 2. Initialize Trace Mode orchestrator
   traceMode = new TraceMode({
@@ -298,10 +509,27 @@ async function boot() {
     container: $('app')
   });
 
-  // 3. Setup GLTF loader with Draco and Meshopt decompression
-  const loader = new GLTFLoader();
-  const dracoLoader = new DRACOLoader();
+  // Ensure Trace Mode starts completely dormant
+  if (traceMode && traceMode.isActive) {
+    traceMode.disable();
+  }
+
+  // 3. Setup GLTF loader with LoadingManager, Draco, and Meshopt decompression
+  const loadingManager = new THREE.LoadingManager();
+
+  loadingManager.onProgress = (url, itemsLoaded, itemsTotal) => {
+    const pct = Math.min(95, Math.max(25, Math.round((itemsLoaded / itemsTotal) * 90)));
+    setBar(pct);
+  };
+
+  loadingManager.onError = (url) => {
+    console.error('LoadingManager error on asset:', url);
+  };
+
+  const dracoLoader = new DRACOLoader(loadingManager);
   dracoLoader.setDecoderPath('/draco/');
+
+  const loader = new GLTFLoader(loadingManager);
   loader.setDRACOLoader(dracoLoader);
   loader.setMeshoptDecoder(MeshoptDecoder);
 
@@ -309,42 +537,50 @@ async function boot() {
     '/DAQ_board.glb',
 
     (gltf) => {
-      setBar(100, 'Decompressing geometry & assembling scene…');
+      setBar(98);
       requestAnimationFrame(() => {
         try {
           setupModel(gltf);
-          setBar(100, 'Ready');
+          setBar(100);
+
+          // Render initial frame while stage is positioned
           requestRender();
+
+          // Reveal stage smoothly
+          if (stage) {
+            stage.visible = true;
+          }
+          requestRender();
+
+          // Reveal UI and smoothly fade out minimal loading screen
+          $('appUI')?.classList.add('ready');
           setTimeout(() => {
             $('loading')?.classList.add('done');
             dracoLoader.dispose(); // Free worker memory
-          }, 250);
+          }, 300);
         } catch (err) {
           console.error('setupModel error:', err);
-          setBar(100, 'Model setup error: ' + err.message);
+          const btn = $('loadingRetry');
+          if (btn) btn.style.display = 'block';
         }
       });
     },
 
     (evt) => {
       if (evt.lengthComputable && evt.total > 0) {
-        const pct = Math.min(98, Math.max(20, Math.round((evt.loaded / evt.total) * 95)));
-        const loadedMB = (evt.loaded / (1024 * 1024)).toFixed(1);
-        const totalMB = (evt.total / (1024 * 1024)).toFixed(1);
-        setBar(pct, `Loading Draco geometry ${loadedMB} MB / ${totalMB} MB`);
+        const pct = Math.min(95, Math.max(25, Math.round((evt.loaded / evt.total) * 92)));
+        setBar(pct);
       } else if (evt.loaded > 0) {
         const estimatedTotal = 2695480;
-        const pct = Math.min(95, Math.max(20, Math.round((evt.loaded / estimatedTotal) * 90)));
-        const loadedMB = (evt.loaded / (1024 * 1024)).toFixed(1);
-        setBar(pct, `Loading Draco geometry ${loadedMB} MB (${pct}%)`);
+        const pct = Math.min(95, Math.max(25, Math.round((evt.loaded / estimatedTotal) * 88)));
+        setBar(pct);
       }
     },
 
     (err) => {
       console.error('GLTF loading error:', err);
-      setBar(0, 'Could not load 3D model file.\nEnsure the dev server is active.');
       const btn = $('loadingRetry');
-      if (btn) btn.style.display = 'inline-flex';
+      if (btn) btn.style.display = 'block';
     }
   );
 }
@@ -358,15 +594,26 @@ function setupModel(gltf) {
   gltfScene.traverse((o) => { if (o.isLight || o.isCamera) extras.push(o); });
   extras.forEach((o) => o.removeFromParent());
 
-  // Traverse and index all component nodes by compId
+  // Explicit Mesh Classification: BOARD vs PARTS
+  let boardNodesCount = 0;
+  let partNodesCount = 0;
+
   gltfScene.traverse((o) => {
-    if (o.userData?.compId) {
-      componentMap.set(o.userData.compId, o);
-    }
-    if (o.userData?.compId === 'PCB' || o.name?.includes('PCB')) {
-      pcb = o;
+    const cid = o.userData?.compId;
+    const name = (o.name || '').toLowerCase();
+    const isBoard = cid === 'PCB' || o.userData?.isPCB || name.includes('pcb') || name.includes('board');
+
+    if (isBoard) {
+      if (!pcb) pcb = o;
+      o.visible = true;
+      boardNodesCount++;
+    } else if (cid && cid.startsWith('C')) {
+      componentMap.set(cid, o);
+      partNodesCount++;
     }
   });
+
+  console.log(`[Classification] Explicit Mesh Separation: BOARD = ${boardNodesCount} nodes, PARTS = ${partNodesCount} components (from parts.json).`);
 
   // Performance Optimization: Only key structural objects cast shadows
   gltfScene.traverse((o) => {
@@ -383,6 +630,7 @@ function setupModel(gltf) {
 
     mats.forEach((m) => {
       if (!m) return;
+      m.side = THREE.DoubleSide; // Render double-sided for board substrate and components from all angles
 
       if (m.roughness !== undefined && m.roughness < 0.2) {
         m.roughness = 0.48;
@@ -465,6 +713,7 @@ function setupModel(gltf) {
   // Stage Setup: Scale from meter units to world units
   stage = new THREE.Group();
   stage.scale.setScalar(10);
+  stage.visible = false; // Kept hidden until setup is complete to eliminate visual pop-in
 
   const orient = new THREE.Group();
   orient.rotation.x = -Math.PI / 2; // Normal Z -> Y
@@ -494,6 +743,28 @@ function setupModel(gltf) {
     mixer.setTime(0);
   }
 
+  // Initialize Assembly Guide & Soldering Timeline Engine
+  assemblyGuide = new AssemblyGuide({
+    scene,
+    camera,
+    controls,
+    componentMap,
+    pcb,
+    dataManager,
+    requestRender,
+    animateCameraTo,
+    setHUD,
+    setButtonActive
+  });
+  assemblyGuide.init();
+
+  assemblyPanel = new AssemblyPanel({
+    guide: assemblyGuide,
+    dataManager,
+    showToast,
+    requestRender
+  });
+
   // Bind all user interactions
   bindControls();
   bindCameraPresets();
@@ -504,7 +775,13 @@ function setupModel(gltf) {
   initGrayPicker();
 
   setHUD('ASSEMBLED VIEW', 'assembled');
-  setButtonActive('assemble');
+  updateModeButtonUI('assemble');
+  currentAppMode = 'assemble';
+  window.focusAndHighlightPart = focusAndHighlightPart;
+
+  // Ensure default Iso camera preset button is marked active
+  $$('.btn-cam-preset').forEach((b) => b.classList.remove('active'));
+  document.querySelector('.btn-cam-preset[data-cam="iso"]')?.classList.add('active');
 
   requestRender();
 }
@@ -518,7 +795,16 @@ function animateCameraTo(targetLookAt, targetEye) {
 }
 
 function resetCameraView() {
-  animateCameraTo(defaultControlsTarget, defaultCameraPos);
+  if (assemblyGuide && assemblyGuide.isActive) {
+    assemblyGuide.resetToCurrentStepCamera();
+    hideComponentDetail();
+    clearActiveHighlights();
+    return;
+  }
+
+  animateCameraTo(ISO_CAMERA_CONFIG.target, ISO_CAMERA_CONFIG.position);
+  $$('.btn-cam-preset').forEach((b) => b.classList.remove('active'));
+  document.querySelector('.btn-cam-preset[data-cam="iso"]')?.classList.add('active');
   hideComponentDetail();
   clearActiveHighlights();
 }
@@ -546,7 +832,7 @@ function clearActiveHighlights() {
 
 export function focusAndHighlightPart(ref, explicitCompId = null) {
   const part = dataManager.getPartByRef(ref);
-  const compId = explicitCompId || (part ? dataManager.getCompIdForRef(ref) : null);
+  const compId = explicitCompId || (part ? (part.id || dataManager.getCompIdForRef(ref)) : dataManager.getCompIdForRef(ref));
 
   clearActiveHighlights();
 
@@ -601,9 +887,9 @@ function showComponentDetail(part, compId) {
   if (!card) return;
 
   const ref = part ? part.reference : (dataManager.getRefForCompId(compId) || 'UNMAPPED');
-  const title = part ? part.name : (compId ? `CAD Node ${compId}` : 'Unmapped Part');
-  const cat = part ? part.sheet : '3D Geometry';
-  const desc = part ? part.function : 'This component does not have a confirmed schematic designator yet.';
+  const title = part ? (part.name || part.value || (compId ? `CAD Node ${compId}` : 'Unmapped Part')) : (compId ? `CAD Node ${compId}` : 'Unmapped Part');
+  const cat = part ? (part.sheet || '3D Geometry') : '3D Geometry';
+  const desc = part ? (part.function || (part.footprint ? `${part.footprint} (${part.category || 'Component'})` : 'This component does not have a confirmed schematic designator yet.')) : 'This component does not have a confirmed schematic designator yet.';
 
   $('cardBadge').textContent = ref;
   $('cardTitle').textContent = title;
@@ -671,15 +957,15 @@ function bindCameraPresets() {
       $$('.btn-cam-preset').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
 
-      const lookAt = new THREE.Vector3(0, 0, 0);
-      let eye = defaultCameraPos.clone();
+      const lookAt = ISO_CAMERA_CONFIG.target.clone();
+      let eye = ISO_CAMERA_CONFIG.position.clone();
 
       if (type === 'top') {
         eye.set(0, 2.3, 0.001);
       } else if (type === 'bottom') {
         eye.set(0, -2.3, 0.001);
       } else if (type === 'iso') {
-        eye.set(2.4, 1.7, 2.7);
+        eye.copy(ISO_CAMERA_CONFIG.position);
       } else if (type === 'front') {
         eye.set(0, 0.35, 2.6);
       }
@@ -708,10 +994,18 @@ function bindPartSearch() {
     if (clearBtn) clearBtn.style.display = 'block';
 
     const matches = dataManager.parts.filter((p) => {
+      const compId = p.id || dataManager.getCompIdForRef(p.reference);
+      if (!compId || !componentMap.has(compId)) return false;
+
+      const pRef = (p.reference || '').toLowerCase();
+      const pName = (p.name || '').toLowerCase();
+      const pVal = (p.value || '').toLowerCase();
+      const pFunc = (p.function || '').toLowerCase();
       return (
-        p.reference.toLowerCase().includes(q) ||
-        (p.name && p.name.toLowerCase().includes(q)) ||
-        (p.function && p.function.toLowerCase().includes(q))
+        pRef.includes(q) ||
+        pName.includes(q) ||
+        pVal.includes(q) ||
+        pFunc.includes(q)
       );
     }).slice(0, 8);
 
@@ -722,12 +1016,15 @@ function bindPartSearch() {
       matches.forEach((part) => {
         const item = document.createElement('div');
         item.className = 'search-item';
+        const pRef = part.reference || part.id;
+        const pName = part.name || part.value || pRef;
+        const pSheet = (part.sheet || 'Sheet 1').split(':')[0];
         item.innerHTML = `
           <div class="search-item-left">
-            <span class="search-item-ref">${part.reference}</span>
-            <span class="search-item-name">${part.name}</span>
+            <span class="search-item-ref">${pRef}</span>
+            <span class="search-item-name">${pName}</span>
           </div>
-          <span class="search-item-sheet">${part.sheet.split(':')[0]}</span>
+          <span class="search-item-sheet">${pSheet}</span>
         `;
         item.addEventListener('click', () => {
           focusAndHighlightPart(part.reference);
@@ -885,20 +1182,27 @@ function bindSchematicDrawer() {
   }, { passive: false });
 
   // Open / Close Drawer
-  function openDrawer() {
-    drawer.classList.add('open');
-    toggleBtn.classList.add('open');
+  openSchematicDrawer = () => {
+    if (drawer) drawer.classList.add('open');
+    if (toggleBtn) toggleBtn.classList.add('open');
     renderPartDirectory();
-  }
-  function closeDrawer() {
-    drawer.classList.remove('open');
-    toggleBtn.classList.remove('open');
-  }
+  };
+
+  closeSchematicDrawer = () => {
+    if (drawer) drawer.classList.remove('open');
+    if (toggleBtn) toggleBtn.classList.remove('open');
+  };
 
   toggleBtn?.addEventListener('click', () => {
-    drawer.classList.contains('open') ? closeDrawer() : openDrawer();
+    drawer.classList.contains('open') ? setAppMode(state === 'exploded' ? 'explode' : 'assemble') : setAppMode('schematic');
   });
-  closeBtn?.addEventListener('click', closeDrawer);
+
+  closeBtn?.addEventListener('click', () => {
+    closeSchematicDrawer();
+    if (currentAppMode === 'schematic') {
+      setAppMode(state === 'exploded' ? 'explode' : 'assemble', true);
+    }
+  });
 
   $('cardClose')?.addEventListener('click', () => {
     hideComponentDetail();
@@ -914,13 +1218,24 @@ function bindSchematicDrawer() {
     const sheetFilter = $('partSheetFilter')?.value || 'all';
 
     const parts = dataManager.parts.filter((p) => {
-      const matchesText = (
-        p.reference.toLowerCase().includes(filterText) ||
-        (p.name && p.name.toLowerCase().includes(filterText)) ||
-        (p.function && p.function.toLowerCase().includes(filterText))
+      // Strictly exclude any component not mapped to a 3D mesh on the board
+      const compId = p.id || dataManager.getCompIdForRef(p.reference);
+      if (!compId || !componentMap.has(compId)) return false;
+
+      const pRef = (p.reference || '').toLowerCase();
+      const pName = (p.name || '').toLowerCase();
+      const pVal = (p.value || '').toLowerCase();
+      const pFunc = (p.function || '').toLowerCase();
+      const pSheet = (p.sheet || '').toLowerCase();
+
+      const matchesText = !filterText || (
+        pRef.includes(filterText) ||
+        pName.includes(filterText) ||
+        pVal.includes(filterText) ||
+        pFunc.includes(filterText)
       );
 
-      const matchesSheet = sheetFilter === 'all' || p.sheet.toLowerCase().includes(sheetFilter.toLowerCase());
+      const matchesSheet = sheetFilter === 'all' || pSheet.includes(sheetFilter.toLowerCase());
       return matchesText && matchesSheet;
     });
 
@@ -935,18 +1250,23 @@ function bindSchematicDrawer() {
       card.className = 'part-card';
       card.setAttribute('data-ref', p.reference);
 
+      const pRef = p.reference || p.id || 'PART';
+      const pName = p.name || p.value || pRef;
+      const pSheet = (p.sheet || 'Sheet 1').split(':')[0];
+      const pDetail = p.function || p.category || '';
+
       card.innerHTML = `
         <div class="part-card-top">
-          <span class="part-chip orange">${p.reference}</span>
-          <span class="part-name">${p.name}</span>
-          <span class="part-sheet-badge">${p.sheet.split(':')[0]}</span>
+          <span class="part-chip orange">${pRef}</span>
+          <span class="part-name">${pName}</span>
+          <span class="part-sheet-badge">${pSheet}</span>
           <span class="part-action-hint">Locate ➔</span>
         </div>
-        <div class="part-detail">${p.function}</div>
+        <div class="part-detail">${pDetail}</div>
       `;
 
       card.addEventListener('click', () => {
-        focusAndHighlightPart(p.reference);
+        focusAndHighlightPart(p.reference, p.id);
       });
 
       list.appendChild(card);
@@ -1006,10 +1326,14 @@ function populatePartMapModalUI(preselectCompId = null, preselectRef = null) {
 
   if (refSelect) {
     refSelect.innerHTML = '<option value="">-- Choose Schematic Reference --</option>';
-    dataManager.parts.forEach((p) => {
+    const schematicParts = dataManager.parts.filter(p => (p.status && p.status.includes('VERIFIED')) || !p.reference.includes('-'));
+    schematicParts.forEach((p) => {
       const opt = document.createElement('option');
       opt.value = p.reference;
-      opt.textContent = `${p.reference} — ${p.name} (${p.sheet.split(':')[0]})`;
+      const pRef = p.reference || p.id;
+      const pName = p.name || p.value || pRef;
+      const pSheet = (p.sheet || 'Sheet 1').split(':')[0];
+      opt.textContent = `${pRef} — ${pName} (${pSheet})`;
       if (preselectRef && p.reference.toLowerCase() === preselectRef.toLowerCase()) {
         opt.selected = true;
       }
@@ -1146,7 +1470,7 @@ function triggerExplode() {
   if (state === 'exploding' || state === 'exploded') return;
   state = 'exploding';
   setHUD('EXPLODING VIEW…', 'exploding');
-  setButtonActive('explode');
+  updateModeButtonUI('explode');
   requestRender();
 }
 
@@ -1154,35 +1478,67 @@ function triggerAssemble() {
   if (state === 'assembling' || state === 'assembled') return;
   state = 'assembling';
   setHUD('ASSEMBLING TO ORIGIN…', 'assembling');
-  setButtonActive('assemble');
+  updateModeButtonUI('assemble');
   requestRender();
 }
 
 function bindControls() {
-  $('bExplode')?.addEventListener('click', triggerExplode);
-  $('bAssemble')?.addEventListener('click', triggerAssemble);
+  // ─── Top-Right Mode Switcher Controls ───
+  $('topRightModeBtn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleTopRightModeMenu();
+  });
 
-  // Trace Mode Toggle Button
-  $('bTrace')?.addEventListener('click', () => {
-    if (traceMode) {
-      const isActive = traceMode.toggle();
-      $('bTrace').classList.toggle('active', isActive);
-      requestRender();
+  // Close top-right mode menu on outside click
+  document.addEventListener('click', (e) => {
+    const wrap = $('topRightModeWrap');
+    if (wrap && !wrap.contains(e.target)) {
+      closeTopRightModeMenu();
     }
   });
 
-  window.addEventListener('trace-panel-closed', () => {
-    $('bTrace')?.classList.remove('active');
+  // Legacy fallback button listeners if present
+  $('bExplode')?.addEventListener('click', () => setAppMode('explode'));
+  $('bAssemble')?.addEventListener('click', () => setAppMode('assemble'));
+  $('bAssemblyGuide')?.addEventListener('click', () => setAppMode(assemblyGuide?.isActive ? 'assemble' : 'assemblyGuide'));
+  $('bTrace')?.addEventListener('click', () => setAppMode(traceMode?.isActive ? 'assemble' : 'trace'));
+
+  window.addEventListener('assembly-guide-activated', () => {
+    document.body.classList.add('guide-mode-active');
+    assemblyPanel?.show();
+    closeSchematicDrawer();
+    updateModeButtonUI('assemblyGuide');
     requestRender();
   });
 
-  window.addEventListener('trace-mode-deactivated', () => {
-    $('bTrace')?.classList.remove('active');
+  window.addEventListener('assembly-guide-deactivated', () => {
+    document.body.classList.remove('guide-mode-active');
+    if (currentAppMode === 'assemblyGuide') {
+      setAppMode(state === 'exploded' ? 'explode' : 'assemble', true);
+    } else if (currentAppMode === 'assemble') {
+      assemblyPanel?.showAssembledPartsList();
+    } else {
+      assemblyPanel?.hide();
+    }
     requestRender();
   });
 
   window.addEventListener('trace-mode-activated', () => {
-    $('bTrace')?.classList.add('active');
+    updateModeButtonUI('trace');
+    requestRender();
+  });
+
+  window.addEventListener('trace-panel-closed', () => {
+    if (currentAppMode === 'trace') {
+      setAppMode(state === 'exploded' ? 'explode' : 'assemble', true);
+    }
+    requestRender();
+  });
+
+  window.addEventListener('trace-mode-deactivated', () => {
+    if (currentAppMode === 'trace') {
+      setAppMode(state === 'exploded' ? 'explode' : 'assemble', true);
+    }
     requestRender();
   });
 
@@ -1243,18 +1599,51 @@ function bindControls() {
   $('btnResetView')?.addEventListener('click', resetCameraView);
 
   window.addEventListener('keydown', (e) => {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')) return;
+
     if (e.code === 'Space') {
-      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')) return;
       e.preventDefault();
-      (state === 'assembled' || state === 'assembling') ? triggerExplode() : triggerAssemble();
+      if (assemblyGuide && assemblyGuide.isActive) {
+        // Spacebar steps through the assembly sequence instead of a single jump
+        if (assemblyGuide.currentStep < assemblyGuide.totalSteps) {
+          assemblyGuide.nextStep();
+        } else {
+          assemblyGuide.goToStep(1, true);
+        }
+      } else {
+        (state === 'assembled' || state === 'assembling') ? setAppMode('explode') : setAppMode('assemble');
+      }
+    }
+    if (e.code === 'ArrowRight' && assemblyGuide && assemblyGuide.isActive) {
+      e.preventDefault();
+      if (assemblyGuide.activeDemoPartId) {
+        assemblyPanel?.nextPart();
+      } else {
+        assemblyGuide.nextStep();
+      }
+      return;
+    }
+    if (e.code === 'ArrowLeft' && assemblyGuide && assemblyGuide.isActive) {
+      e.preventDefault();
+      if (assemblyGuide.activeDemoPartId) {
+        assemblyPanel?.prevPart();
+      } else {
+        assemblyGuide.prevStep();
+      }
+      return;
     }
     if (e.code === 'Escape') {
+      closeTopRightModeMenu();
       closePartMapModal();
       $('shortcutsModal').style.display = 'none';
       hideComponentDetail();
       clearActiveHighlights();
-      if (traceMode && traceMode.isActive) {
-        traceMode.disable();
+      if (assemblyGuide && assemblyGuide.isActive && assemblyGuide.activeDemoPartId) {
+        assemblyGuide.stopPartSolderDemo();
+        return;
+      }
+      if (currentAppMode === 'trace' || currentAppMode === 'assemblyGuide' || currentAppMode === 'schematic') {
+        setAppMode(state === 'exploded' ? 'explode' : 'assemble');
       }
     }
   });
@@ -1288,6 +1677,12 @@ function bindControls() {
       }
 
       if (clickedCompId) {
+        // In Assembly Guide mode only: start in-place part solder demo without moving camera or shifting board
+        if (assemblyGuide && assemblyGuide.isActive) {
+          assemblyGuide.startPartSolderDemo(clickedCompId);
+          return;
+        }
+
         // If Part Mapping Modal is open, set as selected mesh for mapping
         if (isPartMapModalOpen) {
           selectedMapCompId = clickedCompId;
@@ -1369,7 +1764,7 @@ function renderFrame() {
       if (currentT >= T_EXPLODE) {
         state = 'exploded';
         setHUD('EXPLODED VIEW', 'exploded');
-        setButtonActive('explode');
+        if (currentAppMode === 'explode') updateModeButtonUI('explode');
       } else {
         needsNextFrame = true;
       }
@@ -1379,23 +1774,34 @@ function renderFrame() {
       if (currentT <= 0) {
         state = 'assembled';
         setHUD('ASSEMBLED VIEW', 'assembled');
-        setButtonActive('assemble');
+        if (currentAppMode === 'assemble') updateModeButtonUI('assemble');
       } else {
         needsNextFrame = true;
       }
     }
   }
 
-  // 4. OrbitControls Damping: controls.update() returns true while damping/rotating!
+  // 4. Assembly Guide & Solder Demo Animation Engine
+  if (assemblyGuide && (assemblyGuide.isActive || (assemblyGuide.solderDemo && (assemblyGuide.solderDemo.isActive || assemblyGuide.solderDemo.isCompleted)))) {
+    const guideNeedsFrame = assemblyGuide.update(dt);
+    if (guideNeedsFrame) {
+      needsNextFrame = true;
+    }
+  }
+
+  // 5. OrbitControls Damping: controls.update() returns true while damping/rotating!
   const controlsMoving = controls.update();
   if (controlsMoving) {
     needsNextFrame = true;
   }
 
-  // 5. Active Pointer Drawing in Trace Mode
+  // 6. Active Pointer Drawing in Trace Mode
   if (traceMode && traceMode.isActive && traceMode.drawingEngine && traceMode.drawingEngine.isDrawing) {
     needsNextFrame = true;
   }
+
+  // 7. Update lighting for current camera angle (bottom lights when viewed from underneath)
+  updateLightingForCamera(camera.position);
 
   // Render Scene
   renderer.render(scene, camera);

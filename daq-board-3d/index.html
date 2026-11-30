@@ -15,14 +15,15 @@
   <!-- 3D WebGL Canvas -->
   <canvas id="scene" aria-label="Interactive 3D DAQ PCB Board"></canvas>
 
+  <!-- ── APPLICATION INTERFACE WRAPPER (Reveals only after 3D model loads) ── -->
+  <div id="appUI" class="app-ui">
+
   <!-- ── TOP BAR (Clean Light Studio Header) ──────────────────── -->
   <header class="topbar">
     <div class="topbar-left">
       <div class="product-badge">
         <span class="product-name">20Kg_DAQ_V1</span>
-        <span class="product-rev">Rev 1.4</span>
       </div>
-      <div class="board-spec-badge">85 × 140 mm · 4-Layer FR4 · STM32F407</div>
     </div>
 
     <!-- Quick Part Search Bar -->
@@ -41,7 +42,7 @@
         <span class="cam-presets-label">View:</span>
         <button class="btn-cam-preset" data-cam="top" title="Perpendicular Top View (Ortho)">Top</button>
         <button class="btn-cam-preset" data-cam="bottom" title="Perpendicular Bottom View">Bottom</button>
-        <button class="btn-cam-preset" data-cam="iso" title="Isometric 3D View">Iso</button>
+        <button class="btn-cam-preset active" data-cam="iso" title="Isometric 3D View">Iso</button>
         <button class="btn-cam-preset" data-cam="front" title="Front Edge Elevation">Front</button>
       </div>
 
@@ -72,13 +73,23 @@
     </div>
   </header>
 
-  <!-- ── STATUS HUD (Top-Left) ───────────────────────────────── -->
-  <div class="hud-status" id="hudStatus">
-    <div class="status-indicator">
-      <span class="status-dot assembled" id="statusDot"></span>
-      <span class="status-text" id="statusText">ASSEMBLED VIEW</span>
-    </div>
-    <div class="model-meta">253 HARDWARE COMPONENTS · 4-LAYER TG170 FR4 · 85×140 mm</div>
+  <!-- ── TOP-RIGHT MODE SWITCHER (Directly Below REUDE Logo) ────── -->
+  <div class="top-right-mode-wrap" id="topRightModeWrap">
+    <button class="top-right-mode-btn" id="topRightModeBtn" type="button" aria-haspopup="true" aria-expanded="false" title="Switch View &amp; Tool Modes">
+      <span class="mode-btn-icon" id="modeBtnIcon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/>
+        </svg>
+      </span>
+      <div class="mode-btn-text-col">
+        <span class="mode-btn-caption">VIEW MODE</span>
+        <span class="mode-btn-label" id="modeBtnLabel">Assembled View</span>
+      </div>
+      <svg class="mode-btn-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </button>
+    <div class="top-right-mode-menu" id="topRightModeMenu" role="menu" style="display:none;"></div>
   </div>
 
   <!-- ── PART INSPECTOR DETAIL CARD (Appears on 3D Selection) ── -->
@@ -111,42 +122,7 @@
     </div>
   </div>
 
-  <!-- ── VIEW CONTROLLER PILL (Bottom-Center) ────────────────── -->
-  <nav class="view-controller" aria-label="Assembly View Controls">
-    <button id="bExplode" class="btn-controller" type="button" title="Explode assembly layers [Space]">
-      <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
-      </svg>
-      <span class="label">EXPLODED VIEW</span>
-    </button>
-    <div class="btn-divider"></div>
-    <button id="bAssemble" class="btn-controller active" type="button" title="Assemble to original position [Space]">
-      <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/>
-      </svg>
-      <span class="label">ASSEMBLED VIEW</span>
-    </button>
-    <div class="btn-divider"></div>
-    <button id="bTrace" class="btn-controller" type="button" title="Toggle PCB Reverse-Engineering Trace Mode">
-      <!-- Clean PCB Trace Route Icon (Replaces Dollar Sign Icon) -->
-      <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="3 17 8 12 13 12 17 7 21 7"/>
-        <circle cx="3" cy="17" r="1.5" fill="currentColor"/>
-        <circle cx="21" cy="7" r="1.5" fill="currentColor"/>
-      </svg>
-      <span class="label">TRACE MODE</span>
-    </button>
-  </nav>
 
-  <!-- ── SCHEMATIC TOGGLE BUTTON (Bottom-Right) ──────────────── -->
-  <button class="btn-schematic-toggle" id="btnSchematic" type="button" title="Open 4-Sheet KiCad Schematic & Component Directory">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="2" y="2" width="8" height="8" rx="1.5"/><rect x="14" y="2" width="8" height="8" rx="1.5"/>
-      <rect x="2" y="14" width="8" height="8" rx="1.5"/><path d="M14 18h8M18 14v8"/>
-    </svg>
-    <span>SCHEMATIC &amp; DIRECTORY</span>
-    <span class="schematic-pill">4 SHEETS</span>
-  </button>
 
   <!-- ── 4-SHEET SCHEMATIC & COMPONENT INSPECTOR DRAWER (Right Side) ── -->
   <aside class="schematic-drawer" id="schematicDrawer" aria-label="Schematic and Component Breakdown">
@@ -346,24 +322,17 @@
   <!-- ── FLOATING TOAST NOTIFICATIONS CONTAINER ─────────────── -->
   <div class="toast-container" id="toastContainer"></div>
 
-  <!-- ── LOADING SCREEN (Clean Studio Theme) ────────────────── -->
+  </div> <!-- /#appUI -->
+
+  <!-- ── LOADING SCREEN: MINIMAL ── -->
   <div id="loading">
-    <img src="/logo.png" alt="Reude Technologies" class="loading-logo" onerror="this.style.display='none'">
-    <div class="loading-spinner"></div>
-    <div class="loading-title">INITIALIZING 3D PRESENTATION</div>
-    <div class="loading-bar-wrap">
-      <div id="loadBar" class="loading-bar"></div>
+    <div class="loading-center-box">
+      <div class="loading-bar-wrap">
+        <div id="loadBar" class="loading-bar"></div>
+      </div>
+      <div id="loadText" class="loading-text">Loading model</div>
+      <button id="loadingRetry" class="loading-retry-simple" style="display:none" type="button" onclick="location.reload()">Retry</button>
     </div>
-    <div class="loading-meta-row">
-      <span id="loadPercent" class="loading-percent">0%</span>
-      <span id="loadText" class="loading-sub">Loading DAQ board geometry…</span>
-    </div>
-    <button id="loadingRetry" class="loading-retry" style="display:none" onclick="location.reload()">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
-      </svg>
-      <span>Retry</span>
-    </button>
   </div>
 
 </div>

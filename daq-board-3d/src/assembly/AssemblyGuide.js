@@ -1,0 +1,797 @@
+/**
+ * AssemblyGuide.js
+ * 
+ * Clean 3D Assembly Engine for the 20Kg DAQ Board (Rev 1.4).
+ * - Board stays locked at center (0, 0, 0); panning disabled during guide mode.
+ * - Start empty: bare board on open, parts appear only with their step.
+ * - Fixed 1.5 s animation duration; autoplay delay 0.5 s.
+ * - Smooth fly-in with orange landing pulse; backward navigation flies parts out and hides them.
+ * - No ghosting, no camera fly-to on part click (in-place pulse only).
+ */
+
+import * as THREE from 'three';
+import { ISO_CAMERA_CONFIG } from '../main.js';
+import { SolderDemoManager } from './SolderDemoManager.js';
+
+export class AssemblyGuide {
+  constructor({
+    scene,
+    camera,
+    controls,
+    componentMap,
+    pcb,
+    dataManager,
+    requestRender,
+    animateCameraTo,
+    setHUD,
+    setButtonActive
+  }) {
+    this.scene = scene;
+    this.camera = camera;
+    this.controls = controls;
+    this.componentMap = componentMap;
+    this.pcb = pcb;
+    this.dataManager = dataManager;
+    this.requestRender = requestRender;
+    this.animateCameraTo = animateCameraTo;
+    this.setHUD = setHUD;
+    this.setButtonActive = setButtonActive;
+
+    this.isActive = false;
+    this.currentStep = 0; // 0 = bare board (empty), 1..9 = assembly steps
+    this.totalSteps = 9;
+
+    // Fixed timing per requirement:
+    // "Each step's animation lasts exactly 1.5 seconds (parts staggered inside that time). Autoplay waits about 0.5 s after each step before the next one."
+    this.STEP_DURATION = 1.5;
+    this.AUTOPLAY_WAIT = 0.5;
+
+    this.isPlaying = false;
+    this.playTimer = null;
+
+    // Component transform cache:
+    // compId -> { compId, obj, basePos, baseRot, explodedPos, explodedRot, meshRecords }
+    this.compCache = new Map();
+    this.isInitialized = false;
+
+    // Active animating components:
+    // Array of { compId, cacheItem, obj, startPos, endPos, elapsed, delay, duration, landingFlashed, isFlyIn }
+    this.animatingParts = [];
+    this.flashingMeshes = [];
+
+    // Callbacks for step changes
+    this.onStepChangeCallbacks = new Set();
+
+    // Camera animation state for per-step angles
+    this.cameraAnimating = false;
+    this.cameraAnimElapsed = 0;
+    this.cameraAnimDuration = 0.9; // 900 ms ease-in-out
+    this.camStartAzimuth = 0;
+    this.camStartElevation = 0;
+    this.camStartDistance = 4.0;
+    this.camEndAzimuth = 0;
+    this.camEndElevation = 0;
+    this.camEndDistance = 4.0;
+    this.camDeltaAzimuth = 0;
+    this.isElevationCrossing = false;
+
+    // Solder Demo Engine for in-place component demo
+    this.solderDemo = new SolderDemoManager({
+      scene: this.scene,
+      requestRender: this.requestRender,
+      onStepProgress: (stepIdx, total) => {
+        window.dispatchEvent(new CustomEvent('assembly-solder-step-progress', {
+          detail: { stepIdx, total }
+        }));
+      },
+      onComplete: () => {
+        window.dispatchEvent(new CustomEvent('assembly-solder-complete'));
+        // Do not auto-resume autoplay while user is inspecting the solder card
+      }
+    });
+    this.activeDemoPartId = null;
+    this.wasPlayingBeforeDemo = false;
+  }
+
+  init() {
+    if (this.isInitialized || !this.componentMap || this.componentMap.size === 0) return;
+    this.totalSteps = this.dataManager.assemblyData?.steps?.length || 9;
+
+    // Cancel automatic camera animation if user starts manually orbiting
+    this.controls?.addEventListener('start', () => {
+      if (this.isActive && this.cameraAnimating) {
+        this.cameraAnimating = false;
+      }
+    });
+
+    let zmid = 0;
+    let cx = 0;
+    let cy = 0;
+    if (this.pcb) {
+      const pcbBox = new THREE.Box3().setFromObject(this.pcb);
+      zmid = (pcbBox.min.z + pcbBox.max.z) / 2;
+      cx = (pcbBox.min.x + pcbBox.max.x) / 2;
+      cy = (pcbBox.min.y + pcbBox.max.y) / 2;
+      // Ensure the PCB body is ALWAYS visible
+      this.pcb.visible = true;
+      this.pcb.traverse((child) => { child.visible = true; });
+    }
+
+    this.componentMap.forEach((obj, compId) => {
+      // CLASSIFICATION GUARD: Never put the PCB body/layers into parts cache!
+      if (compId === 'PCB' || compId.toLowerCase().includes('pcb') || obj.userData?.isPCB) {
+        return;
+      }
+
+      const basePos = obj.position.clone();
+      const baseRot = obj.quaternion.clone();
+
+      const worldPos = new THREE.Vector3();
+      obj.getWorldPosition(worldPos);
+
+      const partMeta = this.dataManager.getPartByCompId(compId);
+      const isBottom = partMeta ? partMeta.side === 'bottom' : (worldPos.z < zmid || worldPos.y < zmid);
+
+      const liftDist = isBottom ? -0.065 : 0.075;
+      const spreadX = (worldPos.x - cx) * 0.15;
+      const spreadY = (worldPos.y - cy) * 0.15;
+
+      const explodedPos = basePos.clone();
+      explodedPos.z += liftDist;
+      explodedPos.x += spreadX;
+      explodedPos.y += spreadY;
+
+      const meshRecords = [];
+      obj.traverse((child) => {
+        if (child.isMesh && child.material) {
+          const mats = Array.isArray(child.material) ? child.material : [child.material];
+          mats.forEach((m) => {
+            meshRecords.push({
+              mesh: child,
+              material: m,
+              origTransparent: m.transparent,
+              origOpacity: m.opacity,
+              origDepthWrite: m.depthWrite,
+              origEmissive: m.emissive ? m.emissive.clone() : new THREE.Color(0x000000),
+              origEmissiveIntensity: m.emissiveIntensity || 0
+            });
+          });
+        }
+      });
+
+      this.compCache.set(compId, {
+        compId,
+        obj,
+        side: isBottom ? 'bottom' : 'top',
+        basePos,
+        baseRot,
+        explodedPos,
+        explodedRot: baseRot.clone(),
+        meshRecords
+      });
+    });
+
+    this.isInitialized = true;
+  }
+
+  activate() {
+    if (!this.isInitialized) {
+      this.init();
+    }
+
+    this.isActive = true;
+
+    // 1. Save previous camera state for clean restoration on close
+    if (this.camera && this.controls) {
+      this.prevCameraPos = this.camera.position.clone();
+      this.prevControlsTarget = this.controls.target.clone();
+      this.prevControlsEnablePan = this.controls.enablePan;
+    }
+
+    // 2. Lock camera target to exact board center (0,0,0) & disable panning
+    if (this.controls) {
+      this.controls.enablePan = false;
+      this.controls.target.copy(ISO_CAMERA_CONFIG.target);
+      this.controls.minDistance = 1.0;
+      this.controls.maxDistance = 6.0;
+    }
+
+    // Set camera immediately to Step 1 preset (Bottom-side view from underneath)
+    const preset1 = this.getStepCameraPreset(1);
+    const pos1 = this.positionFromSpherical(preset1.azimuth, preset1.elevation, preset1.distance);
+    if (this.camera) {
+      this.camera.position.copy(pos1);
+      this.camera.lookAt(0, 0, 0);
+      this.camera.updateProjectionMatrix();
+    }
+
+    // 3. Ensure the bare green PCB board is ALWAYS fully visible
+    if (this.pcb) {
+      this.pcb.visible = true;
+      this.pcb.traverse((child) => { child.visible = true; });
+    }
+
+    // 4. Start completely empty: NO parts visible (not even for one frame)
+    this.compCache.forEach(({ obj, basePos, baseRot }) => {
+      obj.position.copy(basePos);
+      obj.quaternion.copy(baseRot);
+      obj.visible = false;
+    });
+
+    this.animatingParts = [];
+    this.clearAllFlashes();
+
+    // 5. Reset to Step 1 with bare board
+    this.currentStep = 1;
+    this.notifyStepChange();
+
+    // 6. Autoplay starts after about 0.8s: step 1 parts fly in
+    this.pause();
+    this.isPlaying = true;
+    this.playTimer = setTimeout(() => {
+      if (!this.isActive || !this.isPlaying) return;
+      this.goToStep(1, true);
+    }, 800);
+
+    window.dispatchEvent(new CustomEvent('assembly-guide-activated'));
+    this.requestRender();
+  }
+
+  deactivate() {
+    this.pause();
+    this.stopPartSolderDemo();
+    this.isActive = false;
+    this.cameraAnimating = false;
+    this.animatingParts = [];
+    this.clearAllFlashes();
+
+    // Restore OrbitControls panning
+    if (this.controls) {
+      this.controls.enablePan = this.prevControlsEnablePan !== undefined ? this.prevControlsEnablePan : true;
+      this.controls.minDistance = 0.35;
+      this.controls.maxDistance = 16;
+    }
+
+    // Restore previous camera view
+    if (this.prevCameraPos && this.prevControlsTarget) {
+      this.animateCameraTo(this.prevControlsTarget, this.prevCameraPos);
+    }
+
+    // Restore full assembled view (all parts visible on pads)
+    this.compCache.forEach(({ obj, basePos, baseRot, meshRecords }) => {
+      obj.position.copy(basePos);
+      obj.quaternion.copy(baseRot);
+      obj.visible = true;
+
+      meshRecords.forEach((rec) => {
+        const m = rec.material;
+        m.transparent = rec.origTransparent;
+        m.opacity = rec.origOpacity;
+        m.depthWrite = rec.origDepthWrite;
+        if (m.emissive) m.emissive.copy(rec.origEmissive);
+        m.emissiveIntensity = rec.origEmissiveIntensity;
+      });
+    });
+
+    // Ensure PCB is visible
+    if (this.pcb) {
+      this.pcb.visible = true;
+      this.pcb.traverse((child) => { child.visible = true; });
+    }
+
+    window.dispatchEvent(new CustomEvent('assembly-guide-deactivated'));
+    this.requestRender();
+  }
+
+  toggle() {
+    if (this.isActive) {
+      this.deactivate();
+      return false;
+    } else {
+      this.activate();
+      return true;
+    }
+  }
+
+  onStepChange(fn) {
+    this.onStepChangeCallbacks.add(fn);
+    return () => this.onStepChangeCallbacks.delete(fn);
+  }
+
+  notifyStepChange() {
+    this.onStepChangeCallbacks.forEach((fn) => fn(this.currentStep, this.getStepData(this.currentStep)));
+  }
+
+  getStepData(stepNum) {
+    if (!this.dataManager.assemblyData || !this.dataManager.assemblyData.steps) return null;
+    return this.dataManager.assemblyData.steps.find((s) => s.step === stepNum) || null;
+  }
+
+  // ─── Camera Angles & Spherical Interpolation ────────────────────────────────
+  getStepCameraPreset(stepNum) {
+    const stepData = this.getStepData(stepNum);
+    if (stepData && stepData.camera_preset) {
+      return stepData.camera_preset;
+    }
+    if (stepNum === 1) {
+      return { azimuth: 40.0, elevation: -60.0, distance: 3.85, transition_ms: 900, label: 'Bottom 3/4 View' };
+    }
+    return { azimuth: 42.8, elevation: 27.5, distance: 4.23, transition_ms: 900, label: 'Isometric View' };
+  }
+
+  sphericalFromPosition(pos) {
+    const r = Math.max(pos.length(), 0.001);
+    const elevation = Math.asin(Math.max(-1, Math.min(1, pos.y / r))) * (180 / Math.PI);
+    const azimuth = Math.atan2(pos.x, pos.z) * (180 / Math.PI);
+    return { azimuth, elevation, distance: r };
+  }
+
+  positionFromSpherical(azimuthDeg, elevationDeg, distance) {
+    const theta = azimuthDeg * (Math.PI / 180);
+    const phi = elevationDeg * (Math.PI / 180);
+    const rCosPhi = distance * Math.cos(phi);
+    return new THREE.Vector3(
+      rCosPhi * Math.sin(theta),
+      distance * Math.sin(phi),
+      rCosPhi * Math.cos(theta)
+    );
+  }
+
+  animateCameraToPreset(preset) {
+    if (!this.camera || !preset) return;
+    const currentSpherical = this.sphericalFromPosition(this.camera.position);
+
+    this.camStartAzimuth = currentSpherical.azimuth;
+    this.camStartElevation = currentSpherical.elevation;
+    this.camStartDistance = currentSpherical.distance;
+
+    this.camEndAzimuth = preset.azimuth;
+    this.camEndElevation = preset.elevation;
+    this.camEndDistance = preset.distance;
+
+    let delta = this.camEndAzimuth - this.camStartAzimuth;
+    while (delta > 180) delta -= 360;
+    while (delta < -180) delta += 360;
+    this.camDeltaAzimuth = delta;
+
+    this.isElevationCrossing = (this.camStartElevation * this.camEndElevation < 0);
+    this.cameraAnimDuration = (preset.transition_ms || 900) / 1000;
+    this.cameraAnimElapsed = 0;
+    this.cameraAnimating = true;
+
+    this.requestRender();
+  }
+
+  resetToCurrentStepCamera() {
+    const preset = this.getStepCameraPreset(this.currentStep);
+    this.animateCameraToPreset(preset);
+  }
+
+  // ─── Step Navigation & Animation ───────────────────────────────────────────
+  goToStep(targetStep, animate = true) {
+    if (!this.isInitialized) this.init();
+
+    if (this.playTimer) {
+      clearTimeout(this.playTimer);
+      this.playTimer = null;
+    }
+
+    const prevStep = this.currentStep;
+    const clampedStep = Math.max(1, Math.min(this.totalSteps, targetStep));
+    this.currentStep = clampedStep;
+
+    const stepData = this.getStepData(this.currentStep);
+    const preset = this.getStepCameraPreset(this.currentStep);
+
+    // Apply per-step camera angle
+    if (animate) {
+      this.animateCameraToPreset(preset);
+    } else {
+      const pos = this.positionFromSpherical(preset.azimuth, preset.elevation, preset.distance);
+      this.camera.position.copy(pos);
+      this.camera.lookAt(0, 0, 0);
+      this.controls?.target.set(0, 0, 0);
+    }
+
+    // Ensure PCB is ALWAYS visible
+    if (this.pcb) {
+      this.pcb.visible = true;
+      this.pcb.traverse((child) => { child.visible = true; });
+    }
+
+    this.animatingParts = [];
+    this.clearAllFlashes();
+
+    const steps = this.dataManager.assemblyData?.steps || [];
+    const priorIds = new Set();
+    const currentIds = new Set();
+    const laterIds = new Set();
+
+    steps.forEach((s) => {
+      const ids = s.part_ids || [];
+      if (s.step < this.currentStep) {
+        ids.forEach((id) => priorIds.add(id));
+      } else if (s.step === this.currentStep) {
+        ids.forEach((id) => currentIds.add(id));
+      } else {
+        ids.forEach((id) => laterIds.add(id));
+      }
+    });
+
+    const isMovingForward = clampedStep > prevStep || clampedStep === 1;
+    const isSingleStepBack = clampedStep === prevStep - 1;
+
+    // 1. Prior parts: immediately placed solid on pads
+    priorIds.forEach((id) => {
+      const item = this.compCache.get(id);
+      if (item) {
+        item.obj.position.copy(item.basePos);
+        item.obj.quaternion.copy(item.baseRot);
+        item.obj.visible = true;
+      }
+    });
+
+    // 2. Later parts: completely hidden
+    laterIds.forEach((id) => {
+      const item = this.compCache.get(id);
+      if (item) {
+        item.obj.visible = false;
+      }
+    });
+
+    // 3. Current step parts:
+    if (animate && isMovingForward) {
+      // Fly in from exploded position to pad
+      const count = currentIds.size || 1;
+      let idx = 0;
+
+      currentIds.forEach((id) => {
+        const item = this.compCache.get(id);
+        if (!item) return;
+
+        item.obj.position.copy(item.explodedPos);
+        item.obj.quaternion.copy(item.baseRot);
+        item.obj.visible = true;
+
+        // Total step duration is 1.5s; camera starts moving first over 900ms, parts stagger in
+        const baseDelay = 0.20;
+        const maxStagger = count > 50 ? 0.65 : (count > 20 ? 0.40 : 0.25);
+        const delay = baseDelay + (idx / Math.max(count, 1)) * maxStagger;
+        const duration = Math.max(0.45, this.STEP_DURATION - delay);
+        idx++;
+
+        this.animatingParts.push({
+          compId: id,
+          cacheItem: item,
+          obj: item.obj,
+          startPos: item.explodedPos.clone(),
+          endPos: item.basePos.clone(),
+          elapsed: 0,
+          delay,
+          duration,
+          landingFlashed: false,
+          isFlyIn: true
+        });
+      });
+    } else if (animate && isSingleStepBack) {
+      // Going 1 step backward: prevStep parts fly back out to exploded position and hide
+      const prevStepParts = this.getStepData(prevStep)?.part_ids || [];
+      const count = prevStepParts.length || 1;
+      let idx = 0;
+
+      prevStepParts.forEach((id) => {
+        const item = this.compCache.get(id);
+        if (!item) return;
+
+        item.obj.position.copy(item.basePos);
+        item.obj.visible = true;
+
+        const maxStagger = count > 50 ? 0.65 : (count > 20 ? 0.40 : 0.25);
+        const delay = (idx / Math.max(count, 1)) * maxStagger;
+        const duration = this.STEP_DURATION - delay;
+        idx++;
+
+        this.animatingParts.push({
+          compId: id,
+          cacheItem: item,
+          obj: item.obj,
+          startPos: item.basePos.clone(),
+          endPos: item.explodedPos.clone(),
+          elapsed: 0,
+          delay,
+          duration,
+          landingFlashed: true,
+          isFlyIn: false // Flies out then hides
+        });
+      });
+
+      // Current step parts stay solid on pads
+      currentIds.forEach((id) => {
+        const item = this.compCache.get(id);
+        if (item) {
+          item.obj.position.copy(item.basePos);
+          item.obj.visible = true;
+        }
+      });
+    } else {
+      // Instant placement
+      currentIds.forEach((id) => {
+        const item = this.compCache.get(id);
+        if (item) {
+          item.obj.position.copy(item.basePos);
+          item.obj.quaternion.copy(item.baseRot);
+          item.obj.visible = true;
+        }
+      });
+    }
+
+    this.notifyStepChange();
+    this.requestRender();
+
+    // If autoplaying, schedule next step after 1.5s animation + 0.5s pause = 2.0s
+    if (this.isPlaying) {
+      const totalWait = (this.STEP_DURATION + this.AUTOPLAY_WAIT) * 1000;
+      this.playTimer = setTimeout(() => {
+        if (!this.isPlaying || !this.isActive) return;
+        if (this.currentStep < this.totalSteps) {
+          this.goToStep(this.currentStep + 1, true);
+        } else {
+          this.pause(); // All steps finished
+        }
+      }, totalWait);
+    }
+  }
+
+  nextStep() {
+    if (this.currentStep < this.totalSteps) {
+      this.goToStep(this.currentStep + 1, true);
+    }
+  }
+
+  prevStep() {
+    if (this.currentStep > 1) {
+      this.goToStep(this.currentStep - 1, true);
+    }
+  }
+
+  play() {
+    if (this.isPlaying) return;
+    this.isPlaying = true;
+
+    if (this.currentStep >= this.totalSteps) {
+      this.goToStep(1, true);
+    } else {
+      this.scheduleAutoplay();
+    }
+  }
+
+  pause() {
+    this.isPlaying = false;
+    if (this.playTimer) {
+      clearTimeout(this.playTimer);
+      this.playTimer = null;
+    }
+  }
+
+  togglePlay() {
+    if (this.isPlaying) {
+      this.pause();
+      return false;
+    } else {
+      this.play();
+      return true;
+    }
+  }
+
+  scheduleAutoplay() {
+    if (!this.isPlaying) return;
+    if (this.playTimer) clearTimeout(this.playTimer);
+
+    const totalStepTime = (this.STEP_DURATION + this.AUTOPLAY_WAIT) * 1000;
+    this.playTimer = setTimeout(() => {
+      if (!this.isPlaying || !this.isActive) return;
+      if (this.currentStep < this.totalSteps) {
+        this.nextStep();
+      } else {
+        this.pause();
+      }
+    }, totalStepTime);
+  }
+
+  // ─── Highlight Pulse & Solder Demo on Component Click ───────────────────────
+  pulsePart(compId) {
+    if (!compId) return;
+    const item = this.compCache.get(compId);
+    if (!item) return;
+
+    // Make sure it's visible
+    item.obj.visible = true;
+
+    this.triggerLandingFlash(item, 0.6);
+    this.requestRender();
+  }
+
+  startPartSolderDemo(compId) {
+    if (!compId) return;
+    const item = this.compCache.get(compId);
+    if (!item) return;
+
+    // Ensure component is visible
+    item.obj.visible = true;
+
+    // Pause autoplay if active
+    if (this.isPlaying) {
+      this.wasPlayingBeforeDemo = true;
+      this.pause();
+    }
+
+    const partMeta = this.dataManager.getPartByCompId(compId);
+    this.activeDemoPartId = compId;
+    this.solderDemo.startDemo(compId, item.obj, partMeta);
+
+    // Occlusion check relative to current camera
+    let isOccluded = false;
+    let isPartBottom = false;
+    if (this.camera) {
+      const currentSpherical = this.sphericalFromPosition(this.camera.position);
+      isPartBottom = partMeta ? partMeta.side === 'bottom' : (item.side === 'bottom');
+      isOccluded = (isPartBottom && currentSpherical.elevation > -5) || (!isPartBottom && currentSpherical.elevation < 5);
+    }
+
+    window.dispatchEvent(new CustomEvent('assembly-solder-demo-started', {
+      detail: {
+        compId,
+        partMeta,
+        isOccluded,
+        isBottom: isPartBottom,
+        targetPreset: isPartBottom ? this.getStepCameraPreset(1) : this.getStepCameraPreset(2)
+      }
+    }));
+  }
+
+  stopPartSolderDemo() {
+    if (this.solderDemo && this.solderDemo.isActive) {
+      this.solderDemo.stopDemo();
+    }
+    this.activeDemoPartId = null;
+    window.dispatchEvent(new CustomEvent('assembly-solder-demo-stopped'));
+    if (this.wasPlayingBeforeDemo) {
+      this.wasPlayingBeforeDemo = false;
+      this.play();
+    }
+  }
+
+  replayPartSolderDemo() {
+    if (this.solderDemo) {
+      this.solderDemo.replay();
+    }
+  }
+
+  triggerLandingFlash(cacheItem, duration = 0.45) {
+    const { meshRecords } = cacheItem;
+    meshRecords.forEach((rec) => {
+      const m = rec.material;
+      if (m && m.emissive) {
+        m.emissive.setHex(0xf97316); // Orange pulse
+        m.emissiveIntensity = 0.95;
+
+        this.flashingMeshes.push({
+          material: m,
+          elapsed: 0,
+          duration,
+          origEmissive: rec.origEmissive,
+          origIntensity: rec.origEmissiveIntensity
+        });
+      }
+    });
+  }
+
+  clearAllFlashes() {
+    this.flashingMeshes.forEach(({ material, origEmissive, origIntensity }) => {
+      if (material && material.emissive) {
+        material.emissive.copy(origEmissive);
+        material.emissiveIntensity = origIntensity;
+      }
+    });
+    this.flashingMeshes = [];
+  }
+
+  // ─── Render Frame Animation Update ─────────────────────────────────────────
+  update(dt) {
+    let needsRender = false;
+
+    // 0a. Solder demo animation
+    if (this.solderDemo && this.solderDemo.isActive) {
+      needsRender = this.solderDemo.update(dt) || needsRender;
+    }
+
+    // 0b. Smooth spherical camera angle transition (900 ms ease-in-out)
+    if (this.cameraAnimating) {
+      needsRender = true;
+      this.cameraAnimElapsed += dt;
+      const p = Math.min(this.cameraAnimElapsed / this.cameraAnimDuration, 1.0);
+      // Ease in-out cubic
+      const easeP = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+
+      const currentAzimuth = this.camStartAzimuth + this.camDeltaAzimuth * easeP;
+      const currentElevation = this.camStartElevation + (this.camEndElevation - this.camStartElevation) * easeP;
+      let currentDist = this.camStartDistance + (this.camEndDistance - this.camStartDistance) * easeP;
+
+      // If crossing the board plane (negative to positive or vice-versa), outward arc ensures no clipping
+      if (this.isElevationCrossing) {
+        currentDist += 0.45 * Math.sin(Math.PI * easeP);
+      }
+
+      const pos = this.positionFromSpherical(currentAzimuth, currentElevation, currentDist);
+      this.camera.position.copy(pos);
+      this.camera.lookAt(0, 0, 0);
+      if (this.controls) {
+        this.controls.target.set(0, 0, 0);
+      }
+
+      if (p >= 1.0) {
+        this.cameraAnimating = false;
+      }
+    }
+
+    // 1. Moving parts (fly-in / fly-out over exactly 1.5s)
+    if (this.animatingParts.length > 0) {
+      needsRender = true;
+
+      for (let i = this.animatingParts.length - 1; i >= 0; i--) {
+        const item = this.animatingParts[i];
+        item.elapsed += dt;
+
+        if (item.elapsed < item.delay) {
+          continue;
+        }
+
+        const activeT = Math.min((item.elapsed - item.delay) / item.duration, 1.0);
+        // Smooth ease-out cubic
+        const easeT = 1 - Math.pow(1 - activeT, 3);
+
+        item.obj.position.lerpVectors(item.startPos, item.endPos, easeT);
+
+        // Flash pulse when landing on pad
+        if (activeT >= 0.95 && !item.landingFlashed && item.isFlyIn) {
+          item.landingFlashed = true;
+          this.triggerLandingFlash(item.cacheItem);
+        }
+
+        if (activeT >= 1.0) {
+          item.obj.position.copy(item.endPos);
+          if (!item.isFlyIn) {
+            item.obj.visible = false; // Hide on fly-out finish
+          }
+          this.animatingParts.splice(i, 1);
+        }
+      }
+    }
+
+    // 2. Flashing pulse fade-out
+    if (this.flashingMeshes.length > 0) {
+      needsRender = true;
+
+      for (let i = this.flashingMeshes.length - 1; i >= 0; i--) {
+        const flash = this.flashingMeshes[i];
+        flash.elapsed += dt;
+        const p = Math.min(flash.elapsed / flash.duration, 1.0);
+
+        const currentIntensity = (1.0 - p) * 0.95;
+        flash.material.emissiveIntensity = THREE.MathUtils.lerp(
+          currentIntensity,
+          flash.origIntensity,
+          p
+        );
+
+        if (p >= 1.0) {
+          flash.material.emissive.copy(flash.origEmissive);
+          flash.material.emissiveIntensity = flash.origIntensity;
+          this.flashingMeshes.splice(i, 1);
+        }
+      }
+    }
+
+    return needsRender;
+  }
+}

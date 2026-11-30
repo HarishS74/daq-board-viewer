@@ -10,18 +10,24 @@ export class DataManager {
   constructor() {
     this.parts = [];
     this.netlist = { rails: [], signalGroups: [] };
+    this.assemblyData = { metadata: {}, steps: [] };
     this.partMap = {}; // compId (e.g. C159) -> ref (e.g. U1)
     this.defaultPartMap = {};
+    this.solderGuides = {};
+    this.processProfile = {};
     this.isLoaded = false;
     this.listeners = new Set();
   }
 
   async init() {
     try {
-      const [partsRes, netlistRes, mapRes] = await Promise.all([
+      const [partsRes, netlistRes, mapRes, stepsRes, guidesRes, profileRes] = await Promise.all([
         fetch('/data/parts.json'),
         fetch('/data/netlist.json'),
-        fetch('/data/part-map.json')
+        fetch('/data/part-map.json'),
+        fetch('/data/assembly-steps.json'),
+        fetch('/data/solder-guides.json').catch(() => null),
+        fetch('/data/process-profile.json').catch(() => null)
       ]);
 
       if (partsRes.ok) this.parts = await partsRes.json();
@@ -29,6 +35,23 @@ export class DataManager {
       if (mapRes.ok) {
         const mapData = await mapRes.json();
         this.defaultPartMap = mapData.mappings || {};
+      }
+      if (stepsRes.ok) {
+        this.assemblyData = await stepsRes.json();
+      }
+      if (guidesRes && guidesRes.ok) {
+        try {
+          this.solderGuides = await guidesRes.json();
+        } catch {
+          this.solderGuides = {};
+        }
+      }
+      if (profileRes && profileRes.ok) {
+        try {
+          this.processProfile = await profileRes.json();
+        } catch {
+          this.processProfile = {};
+        }
       }
 
       // Load user mappings from localStorage if present, else use default
@@ -155,6 +178,11 @@ export class DataManager {
     const ref = this.getRefForCompId(compId);
     if (!ref) return null;
     return this.getPartByRef(ref);
+  }
+
+  getPartByCompId(compId) {
+    if (!compId) return null;
+    return this.parts.find((p) => p.id === compId) || null;
   }
 
   getNetsForRef(ref) {
@@ -297,6 +325,53 @@ export class DataManager {
     a.download = `Thrust_Bed_DAQ_Parts_List_${Date.now()}.csv`;
     a.click();
     URL.revokeObjectURL(url);
+  }
+
+  getSolderGuideForPart(partMeta) {
+    if (!partMeta) return null;
+    const cat = partMeta.category || '';
+    const fp = (partMeta.footprint || '').toUpperCase();
+    const mt = (partMeta.mount_type || '').toLowerCase();
+    const cats = this.solderGuides?.categories || {};
+
+    let guideKey = 'smd_chip_passives';
+
+    if (mt === 'through_hole') {
+      if (fp.includes('XT60') || fp.includes('RJ45') || fp.includes('BUZZER') || fp.includes('BARREL') || cat === 'Buzzer') {
+        guideKey = 'th_large';
+      } else {
+        guideKey = 'th_small';
+      }
+    } else {
+      // Surface mount
+      if (fp.includes('LQFP') || fp.includes('QFP') || fp.includes('QFN')) {
+        guideKey = 'fine_pitch_ic';
+      } else if (cat === 'Connectors' || fp.includes('PH-SM4') || fp.includes('USB')) {
+        guideKey = 'smd_connector';
+      } else if (cat === 'Oscillators' || fp.includes('CRYSTAL') || fp.includes('3225') || fp.includes('LED')) {
+        guideKey = 'test_points_leds_crystals';
+      } else if (
+        fp.includes('SOT') ||
+        fp.includes('SOIC') ||
+        fp.includes('SOP') ||
+        fp.includes('SOD') ||
+        fp.includes('MSOP') ||
+        cat === 'Transistors' ||
+        cat === 'Diodes' ||
+        cat === 'Integrated Circuits'
+      ) {
+        guideKey = 'smd_small_pin_ic';
+      } else {
+        guideKey = 'smd_chip_passives';
+      }
+    }
+
+    const guide = cats[guideKey] || cats['smd_chip_passives'] || null;
+    return {
+      categoryKey: guideKey,
+      guide,
+      processProfile: this.processProfile || {}
+    };
   }
 }
 

@@ -1,0 +1,358 @@
+{
+  "categories": {
+    "smd_chip_passives": {
+      "id": "smd_chip_passives",
+      "name": "SMD Chip Passives (0402 / 0603 / 0805 / 1206)",
+      "description": "Two-terminal chip resistors and ceramic capacitors soldered onto surface-mount pads.",
+      "tools": "Fine-point soldering iron, ESD curved tweezers, rosin-core solder wire, liquid flux pen",
+      "before_start": [
+        "Clean pads with isopropyl alcohol (IPA) and inspect for oxidation.",
+        "Passives are non-polarized: orientation along length does not affect operation.",
+        "Pre-tin one anchor pad with a thin, uniform layer of solder."
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Apply Flux",
+          "description": "Apply a drop of liquid flux across both PCB land pads.",
+          "target_pads": [1, 2]
+        },
+        {
+          "step": 2,
+          "title": "Tack Anchor Pad",
+          "description": "Reflow the pre-tinned anchor pad and slide component into place with tweezers.",
+          "target_pads": [1]
+        },
+        {
+          "step": 3,
+          "title": "Solidify & Check",
+          "description": "Remove iron while maintaining tweezers pressure until solder solidifies.",
+          "target_pads": [1]
+        },
+        {
+          "step": 4,
+          "title": "Solder Terminal 2",
+          "description": "Apply flux to opposite pad, heat pad and terminal simultaneously, and feed solder wire.",
+          "target_pads": [2]
+        },
+        {
+          "step": 5,
+          "title": "Balance Fillet",
+          "description": "Briefly reheat the initial anchor pad with fresh solder to ensure balanced fillets on both sides.",
+          "target_pads": [1]
+        }
+      ],
+      "inspect": [
+        "Smooth, concave solder fillets climbing at least 25% of terminal height.",
+        "Component sits flat on PCB without tombstoning or angular skew.",
+        "No solder bridges or stray solder balls."
+      ]
+    },
+    "smd_small_pin_ic": {
+      "id": "smd_small_pin_ic",
+      "name": "SMD Small-Pin ICs & Transistors (SOT / SOIC / SOP / SOD)",
+      "description": "Small-outline packages with gull-wing or flat leads, diodes, transistors, and operational amplifiers.",
+      "tools": "Temperature-controlled iron, precision tweezers, fine solder wire, tacky flux",
+      "before_start": [
+        "Locate Pin 1 notch, bevel, or dot on package and align with PCB silkscreen dot.",
+        "For diodes and Zeners, verify cathode band orientation against PCB silkscreen.",
+        "Clean copper land pattern and apply a light coat of tacky flux."
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Tin Corner Pad",
+          "description": "Tin corner Pin 1 pad with minimal solder dome.",
+          "target_pads": [1]
+        },
+        {
+          "step": 2,
+          "title": "Align Package",
+          "description": "Align all IC pins precisely over land pattern under magnification.",
+          "target_pads": [1, 2]
+        },
+        {
+          "step": 3,
+          "title": "Tack Pin 1",
+          "description": "Reflow Pin 1 pad to tack the component in place; re-verify pin registration.",
+          "target_pads": [1]
+        },
+        {
+          "step": 4,
+          "title": "Tack Opposite Pin",
+          "description": "Tack opposite diagonal pin to lock package orientation firmly.",
+          "target_pads": [2]
+        },
+        {
+          "step": 5,
+          "title": "Solder Remaining Leads",
+          "description": "Solder remaining pins sequentially from Pin 1 row across to opposite row.",
+          "target_pads": [1, 2, 3]
+        },
+        {
+          "step": 6,
+          "title": "Flow & Refine",
+          "description": "Touch iron tip to each joint for clean wetting and meniscus formation.",
+          "target_pads": [1, 2, 3]
+        }
+      ],
+      "inspect": [
+        "Pin 1 dot and polarity match PCB silkscreen markings exactly.",
+        "Every lead shows full heel and side wetting with shiny concave fillets.",
+        "Zero bridging between adjacent leads; no coplanarity gaps."
+      ]
+    },
+    "fine_pitch_ic": {
+      "id": "fine_pitch_ic",
+      "name": "Fine-Pitch ICs (LQFP / QFP / QFN)",
+      "description": "High pin-count quad flat packages with 0.5mm pitch leads, including MCU and Ethernet controllers.",
+      "tools": "Mini-hoof or bevel iron tip, microscope / loupe, solder wick, tacky flux, fine solder",
+      "before_start": [
+        "Verify Pin 1 index dot on corner and PCB footprint chamfer.",
+        "Inspect leads under microscope for bends or coplanarity deviation.",
+        "Flood all four perimeter pad rows with liquid or gel flux."
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Position & Align",
+          "description": "Carefully align all 4 pad rows simultaneously over PCB pads.",
+          "target_pads": [1]
+        },
+        {
+          "step": 2,
+          "title": "Tack Opposite Corners",
+          "description": "Tack two opposite corner pins with a tiny bead of solder.",
+          "target_pads": [1, 2]
+        },
+        {
+          "step": 3,
+          "title": "Verify Alignment",
+          "description": "Inspect alignment on all four sides under magnification before proceeding.",
+          "target_pads": [1, 2]
+        },
+        {
+          "step": 4,
+          "title": "Apply Tacky Flux",
+          "description": "Apply ample tacky flux along lead banks to promote capillary flow.",
+          "target_pads": [1, 2, 3, 4]
+        },
+        {
+          "step": 5,
+          "title": "Drag Solder",
+          "description": "Perform drag soldering across each bank of leads in a smooth motion.",
+          "target_pads": [1, 2, 3, 4]
+        },
+        {
+          "step": 6,
+          "title": "Clear Bridges",
+          "description": "Clear any bridge with flux and clean solder wick swept outward away from package.",
+          "target_pads": [1, 2, 3, 4]
+        }
+      ],
+      "inspect": [
+        "Pin 1 matches silkscreen dot; package centered within 0.05 mm.",
+        "All leads show bright, continuous fillets without bridging.",
+        "Zero flux residue trapping conductive dendrites; ultrasonic or IPA wash."
+      ]
+    },
+    "smd_connector": {
+      "id": "smd_connector",
+      "name": "SMD Connectors (JST PH SMD / USB-C / Headers)",
+      "description": "Surface-mount wire-to-board connectors with mounting tabs and fine signal contacts.",
+      "tools": "Chisel iron tip, flat tweezers, 0.8mm solder wire, flux",
+      "before_start": [
+        "Check connector housing for warped pins or debris inside socket.",
+        "Verify mating slot direction faces board edge according to silkscreen.",
+        "Pre-tin both mechanical anchor tabs for structural retention."
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Seat Connector",
+          "description": "Seat connector onto pads with housing keying oriented toward board edge.",
+          "target_pads": [1]
+        },
+        {
+          "step": 2,
+          "title": "Tack Anchor Tab",
+          "description": "Tack one ground/shield mounting tab to hold connector flat against PCB.",
+          "target_pads": [1]
+        },
+        {
+          "step": 3,
+          "title": "Solder Opposite Tab",
+          "description": "Solder opposite mechanical tab, pressing firmly to eliminate vertical gap.",
+          "target_pads": [2]
+        },
+        {
+          "step": 4,
+          "title": "Solder Signal Pins",
+          "description": "Solder signal pins one by one, allowing dwell time for pad heating.",
+          "target_pads": [1, 2, 3]
+        },
+        {
+          "step": 5,
+          "title": "Reinforce Tabs",
+          "description": "Reheat both mounting tabs with sufficient solder for robust strain relief.",
+          "target_pads": [1, 2]
+        }
+      ],
+      "inspect": [
+        "Connector housing sits flush against PCB with no gap or tilt.",
+        "Substantial solder fillets on both side mounting tabs to withstand insertion cycles.",
+        "Signal pin fillets show 100% wetting without solder wicking into contacts."
+      ]
+    },
+    "th_small": {
+      "id": "th_small",
+      "name": "Through-Hole Small Parts (Pin Headers, Sockets, Test Points)",
+      "description": "Small-pitch vertical and horizontal through-hole pins, sockets, and jumper terminals.",
+      "tools": "Chisel or conical iron tip, solder wire with flux core, flush cutters",
+      "before_start": [
+        "Insert component pins fully into plated through-holes (PTH).",
+        "Secure on reverse side with high-temp polyimide tape or bend leads slightly.",
+        "Ensure board is supported evenly in a PCB vise or holder."
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Heat Lead & Pad",
+          "description": "Apply iron tip simultaneously to lead and annular ring pad.",
+          "target_pads": [1]
+        },
+        {
+          "step": 2,
+          "title": "Feed Solder",
+          "description": "Feed solder wire into the joint opposite the tip until barrel fills.",
+          "target_pads": [1]
+        },
+        {
+          "step": 3,
+          "title": "Maintain Dwell",
+          "description": "Maintain heat for 1-2 seconds to allow capillary flow up barrel to top side.",
+          "target_pads": [1]
+        },
+        {
+          "step": 4,
+          "title": "Sweep & Cool",
+          "description": "Remove solder wire, then remove iron tip in a smooth upward sweep.",
+          "target_pads": [1]
+        },
+        {
+          "step": 5,
+          "title": "Trim Lead",
+          "description": "Trim excess lead just above solder fillet with flush cutters.",
+          "target_pads": [1]
+        }
+      ],
+      "inspect": [
+        "Solder filled 100% of barrel with positive top-side wetting ring.",
+        "Smooth shiny concave fillet on bottom side with lead visible in center.",
+        "Pins vertical and perpendicular to board plane."
+      ]
+    },
+    "th_large": {
+      "id": "th_large",
+      "name": "Large & Heavy Through-Hole (XT60PW, RJ45, Barrel Jack, Buzzer)",
+      "description": "High-current power terminals, shielded network jacks, and acoustic indicators with large copper heat sinking.",
+      "tools": "Heavy chisel tip iron (wide thermal mass), thick solder wire, flux",
+      "before_start": [
+        "Verify polarity: XT60PW (+/- markings), Buzzer (+ terminal), DC Jack (Center pin).",
+        "Pre-heat high-mass copper ground plane if needed to prevent cold joints.",
+        "Ensure connector sits fully pressed down against top PCB surface."
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Seat & Clamp",
+          "description": "Seat connector completely flat against board and clamp or tape in position.",
+          "target_pads": [1]
+        },
+        {
+          "step": 2,
+          "title": "Heat High-Mass Pin",
+          "description": "Apply wide chisel tip to high-mass power pin and surrounding copper plane.",
+          "target_pads": [1]
+        },
+        {
+          "step": 3,
+          "title": "Feed Solder Continuously",
+          "description": "Feed solder into joint continuously until heavy barrel is completely filled.",
+          "target_pads": [1]
+        },
+        {
+          "step": 4,
+          "title": "Verify Top-Side Flow",
+          "description": "Allow sufficient thermal dwell to draw solder through to the component side.",
+          "target_pads": [1]
+        },
+        {
+          "step": 5,
+          "title": "Solder Ground Shield",
+          "description": "Move to adjacent power pin and ground tabs, ensuring symmetrical thermal loading.",
+          "target_pads": [2]
+        },
+        {
+          "step": 6,
+          "title": "Undisturbed Cool",
+          "description": "Allow joint to cool undisturbed for 10 seconds to avoid crystalline fracture.",
+          "target_pads": [1, 2]
+        }
+      ],
+      "inspect": [
+        "Full 360-degree top and bottom barrel fill with zero voids.",
+        "Smooth, mirror-like joint surface indicating no movement during cooling.",
+        "No thermal discoloration or deformation of plastic insulator housing."
+      ]
+    },
+    "test_points_leds_crystals": {
+      "id": "test_points_leds_crystals",
+      "name": "Oscillators, SMD LEDs & Crystals",
+      "description": "Frequency reference crystals, status indicator diodes, and test points.",
+      "tools": "Fine conical or bevel tip, anti-static tweezers, fine solder wire",
+      "before_start": [
+        "For LEDs: verify cathode mark (green notch / T-bar) matches silkscreen cathode bar.",
+        "For 4-pin crystals: orient ground pads and active frequency pins per footprint.",
+        "Avoid excessive mechanical pressure on delicate ceramic packages."
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "title": "Tin Pad 1",
+          "description": "Tin Pad 1 lightly with solder.",
+          "target_pads": [1]
+        },
+        {
+          "step": 2,
+          "title": "Seat Component",
+          "description": "Place crystal or LED into position with tweezers and reflow Pad 1.",
+          "target_pads": [1]
+        },
+        {
+          "step": 3,
+          "title": "Verify Flatness",
+          "description": "Check seating flatness and verify optical orientation.",
+          "target_pads": [1]
+        },
+        {
+          "step": 4,
+          "title": "Solder Opposite Pads",
+          "description": "Solder remaining diagonal and opposite pads with brief thermal contact.",
+          "target_pads": [2]
+        },
+        {
+          "step": 5,
+          "title": "Final Inspection",
+          "description": "Inspect for hermetic pad coverage and proper wetting.",
+          "target_pads": [1, 2]
+        }
+      ],
+      "inspect": [
+        "LED cathode aligns with board silkscreen marking.",
+        "Crystal sits flat with all 4 corner pads showing even wetting.",
+        "Zero overheating marks on LED lens or ceramic resonator body."
+      ]
+    }
+  }
+}

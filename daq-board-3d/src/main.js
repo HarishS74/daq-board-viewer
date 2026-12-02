@@ -12,6 +12,14 @@ import { dataManager } from './dataManager.js';
 // ─── DOM Helpers ─────────────────────────────────────────────────────────────
 const $ = (id) => document.getElementById(id);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+function escHtml(str) {
+  if (str == null) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
 
 // ─── App State ───────────────────────────────────────────────────────────────
 let mixer = null;
@@ -831,12 +839,18 @@ function clearActiveHighlights() {
 }
 
 export function focusAndHighlightPart(ref, explicitCompId = null) {
-  const part = dataManager.getPartByRef(ref);
-  const compId = explicitCompId || (part ? (part.id || dataManager.getCompIdForRef(ref)) : dataManager.getCompIdForRef(ref));
+  const cleanRef = (ref || '').trim();
+  const part = (explicitCompId ? dataManager.getPartByCompId(explicitCompId) : null)
+    || (cleanRef ? dataManager.getPartByRef(cleanRef) : null);
+  const compId = explicitCompId || (part ? (part.id || dataManager.getCompIdForRef(cleanRef)) : dataManager.getCompIdForRef(cleanRef));
 
   clearActiveHighlights();
 
-  $$(`.part-card[data-ref="${ref}"]`).forEach((c) => c.classList.add('active'));
+  if (cleanRef) {
+    $$(`.part-card[data-ref="${cleanRef}"]`).forEach((c) => c.classList.add('active'));
+  } else if (compId) {
+    $$(`.part-card[data-comp-id="${compId}"]`).forEach((c) => c.classList.add('active'));
+  }
 
   if (!compId || !componentMap.has(compId)) {
     // Show detail in card even if 3D mapping is not yet established
@@ -886,10 +900,22 @@ function showComponentDetail(part, compId) {
   const card = $('compDetailCard');
   if (!card) return;
 
-  const ref = part ? part.reference : (dataManager.getRefForCompId(compId) || 'UNMAPPED');
-  const title = part ? (part.name || part.value || (compId ? `CAD Node ${compId}` : 'Unmapped Part')) : (compId ? `CAD Node ${compId}` : 'Unmapped Part');
-  const cat = part ? (part.sheet || '3D Geometry') : '3D Geometry';
-  const desc = part ? (part.function || (part.footprint ? `${part.footprint} (${part.category || 'Component'})` : 'This component does not have a confirmed schematic designator yet.')) : 'This component does not have a confirmed schematic designator yet.';
+  const ref = (part?.reference || (compId ? dataManager.getRefForCompId(compId) : '') || '').trim();
+  const titleParts = [];
+  if (part?.value) titleParts.push(part.value);
+  if (part?.mpn && part.mpn !== part.value) titleParts.push(part.mpn);
+  if (part?.manufacturer) titleParts.push(part.manufacturer);
+  const title = titleParts.join(' · ');
+
+  const catParts = [];
+  if (part?.sheet) catParts.push(part.sheet);
+  if (part?.footprint) catParts.push(part.footprint);
+  const cat = catParts.join(' · ');
+
+  const descParts = [];
+  if (part?.description) descParts.push(part.description);
+  if (part?.function && part.function !== part.description) descParts.push(part.function);
+  const desc = descParts.join(' — ');
 
   $('cardBadge').textContent = ref;
   $('cardTitle').textContent = title;
@@ -900,19 +926,29 @@ function showComponentDetail(part, compId) {
   const netsWrap = $('cardNets');
   if (netsWrap) {
     netsWrap.innerHTML = '';
-    const nets = dataManager.getNetsForRef(ref);
+    const nets = ref ? dataManager.getNetsForRef(ref) : [];
     if (nets.length > 0) {
       nets.forEach((n) => {
         const pill = document.createElement('span');
         pill.className = 'net-badge-pill';
         pill.innerHTML = `
           <span class="net-badge-dot" style="background:${n.color}"></span>
-          <span>${n.net}</span>
+          <span>${escHtml(n.net)}</span>
+        `;
+        netsWrap.appendChild(pill);
+      });
+    } else if (Array.isArray(part?.nets) && part.nets.length > 0) {
+      part.nets.forEach((netName) => {
+        const pill = document.createElement('span');
+        pill.className = 'net-badge-pill';
+        pill.innerHTML = `
+          <span class="net-badge-dot" style="background:#3b82f6"></span>
+          <span>${escHtml(netName)}</span>
         `;
         netsWrap.appendChild(pill);
       });
     } else {
-      netsWrap.innerHTML = '<span style="font-size:10px; color:var(--text-muted);">None listed in netlist</span>';
+      netsWrap.innerHTML = '<span style="font-size:10px; color:var(--text-muted);"></span>';
     }
   }
 
@@ -997,16 +1033,11 @@ function bindPartSearch() {
       const compId = p.id || dataManager.getCompIdForRef(p.reference);
       if (!compId || !componentMap.has(compId)) return false;
 
-      const pRef = (p.reference || '').toLowerCase();
-      const pName = (p.name || '').toLowerCase();
-      const pVal = (p.value || '').toLowerCase();
-      const pFunc = (p.function || '').toLowerCase();
-      return (
-        pRef.includes(q) ||
-        pName.includes(q) ||
-        pVal.includes(q) ||
-        pFunc.includes(q)
-      );
+      const haystack = [
+        p.reference, p.value, p.mpn, p.manufacturer,
+        p.description, p.function, p.footprint
+      ].filter(Boolean).join(' ').toLowerCase();
+      return haystack.includes(q);
     }).slice(0, 8);
 
     dropdown.innerHTML = '';
@@ -1016,20 +1047,20 @@ function bindPartSearch() {
       matches.forEach((part) => {
         const item = document.createElement('div');
         item.className = 'search-item';
-        const pRef = part.reference || part.id;
-        const pName = part.name || part.value || pRef;
-        const pSheet = (part.sheet || 'Sheet 1').split(':')[0];
+        const pRef = part.reference || '';
+        const pName = [part.value || part.mpn || '', part.footprint].filter(Boolean).join(' · ');
+        const pSheet = part.sheet ? part.sheet.split(':')[0] : '';
         item.innerHTML = `
           <div class="search-item-left">
-            <span class="search-item-ref">${pRef}</span>
-            <span class="search-item-name">${pName}</span>
+            <span class="search-item-ref">${escHtml(pRef)}</span>
+            <span class="search-item-name">${escHtml(pName)}</span>
           </div>
-          <span class="search-item-sheet">${pSheet}</span>
+          <span class="search-item-sheet">${escHtml(pSheet)}</span>
         `;
         item.addEventListener('click', () => {
-          focusAndHighlightPart(part.reference);
+          focusAndHighlightPart(part.reference, part.id);
           dropdown.style.display = 'none';
-          searchInput.value = part.reference;
+          searchInput.value = part.reference || part.value || '';
         });
         dropdown.appendChild(item);
       });
@@ -1054,82 +1085,65 @@ function bindPartSearch() {
   });
 }
 
-// ─── 4-Sheet KiCad Schematic Drawer & Pan/Zoom Engine ─────────────────────────
+// ─── 4-Sheet KiCad Schematic Drawer & Lazy PDF.js Viewer ──────────────────────
 function bindSchematicDrawer() {
   const toggleBtn = $('btnSchematic');
   const drawer = $('schematicDrawer');
   const closeBtn = $('drawerClose');
 
-  const sheets = {
-    '1': {
-      title: 'Sheet 1: Root / MCU + Connectors + LDOs',
-      src: '/schematics/sheet1_mcu.jpg'
-    },
-    '2': {
-      title: 'Sheet 2: Sensors / HX711 x3 + TLV9062 Op-Amps',
-      src: '/schematics/sheet2_sensors.png'
-    },
-    '3': {
-      title: 'Sheet 3: Ethernet (W5500) + CAN (TJA1051T)',
-      src: '/schematics/sheet3_ethernet_can.png'
-    },
-    '4': {
-      title: 'Sheet 4: Buck Converter (LM76003 12V->5V)',
-      src: '/schematics/sheet4_buck_converter.png'
-    }
-  };
-
   let currentSheetId = '1';
+  let pdfViewer = null;
+  let pdfViewerPromise = null;
 
-  // Zoom & Pan state
-  let zoom = 1.0;
-  let panX = 0;
-  let panY = 0;
-  let isPanning = false;
-  let startX = 0;
-  let startY = 0;
-
-  const stageEl = $('schematicStage');
   const viewportEl = $('schematicViewport');
-  const imgEl = $('schematicImg');
   const titleEl = $('schematicSheetTitle');
   const zoomText = $('zoomLevelText');
+  const loadingBarEl = $('schematicPdfProgress');
 
-  function updateTransform() {
-    if (stageEl) {
-      stageEl.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
+  async function ensurePdfViewer() {
+    if (pdfViewer) return pdfViewer;
+    if (!pdfViewerPromise) {
+      pdfViewerPromise = import('./schematic/PdfSchematicViewer.js').then(({ PdfSchematicViewer }) => {
+        pdfViewer = new PdfSchematicViewer({
+          viewportEl,
+          toolbarTitleEl: titleEl,
+          zoomTextEl: zoomText,
+          loadingBarEl,
+          onLocatePart: (ref) => {
+            focusAndHighlightPart(ref);
+          },
+          onSheetTitlesLoaded: (titles) => {
+            Object.entries(titles).forEach(([pageNum, label]) => {
+              const tab = document.querySelector(`.schematic-tab[data-sheet="${pageNum}"]`);
+              if (tab && label) {
+                tab.title = label;
+              }
+            });
+          },
+          showToast
+        });
+        return pdfViewer;
+      });
     }
-    if (zoomText) {
-      zoomText.textContent = `${Math.round(zoom * 100)}%`;
-    }
+    return pdfViewerPromise;
   }
 
-  function resetZoomPan() {
-    zoom = 1.0;
-    panX = 0;
-    panY = 0;
-    updateTransform();
-  }
-
-  function switchSheet(sheetId) {
-    const s = sheets[sheetId];
-    if (!s) return;
-    currentSheetId = sheetId;
-
-    if (titleEl) titleEl.textContent = s.title;
-    if (imgEl) imgEl.src = s.src;
+  async function switchSheet(sheetId) {
+    currentSheetId = String(sheetId || '1');
 
     $$('.schematic-tab').forEach((tab) => {
-      tab.classList.toggle('active', tab.getAttribute('data-sheet') === sheetId);
+      tab.classList.toggle('active', tab.getAttribute('data-sheet') === currentSheetId);
     });
 
     const sheetFilter = $('partSheetFilter');
     if (sheetFilter) {
-      sheetFilter.value = `Sheet ${sheetId}`;
+      sheetFilter.value = `Sheet ${currentSheetId}`;
       renderPartDirectory();
     }
 
-    resetZoomPan();
+    if (pdfViewer) {
+      await pdfViewer.showPage(Number(currentSheetId));
+    }
   }
 
   // Bind Sheet Tabs
@@ -1140,52 +1154,16 @@ function bindSchematicDrawer() {
     });
   });
 
-  // Zoom Buttons
-  $('btnZoomIn')?.addEventListener('click', () => {
-    zoom = Math.min(4.0, zoom + 0.25);
-    updateTransform();
-  });
-  $('btnZoomOut')?.addEventListener('click', () => {
-    zoom = Math.max(0.4, zoom - 0.25);
-    updateTransform();
-  });
-  $('btnZoomReset')?.addEventListener('click', resetZoomPan);
-
-  // Pan Events (Drag to pan)
-  viewportEl?.addEventListener('mousedown', (e) => {
-    isPanning = true;
-    startX = e.clientX - panX;
-    startY = e.clientY - panY;
-    viewportEl.classList.add('grabbing');
-  });
-
-  window.addEventListener('mousemove', (e) => {
-    if (!isPanning) return;
-    panX = e.clientX - startX;
-    panY = e.clientY - startY;
-    updateTransform();
-  });
-
-  window.addEventListener('mouseup', () => {
-    if (isPanning) {
-      isPanning = false;
-      viewportEl?.classList.remove('grabbing');
-    }
-  });
-
-  // Wheel to Zoom
-  viewportEl?.addEventListener('wheel', (e) => {
-    e.preventDefault();
-    const factor = e.deltaY < 0 ? 1.15 : 0.85;
-    zoom = Math.max(0.4, Math.min(4.0, zoom * factor));
-    updateTransform();
-  }, { passive: false });
-
-  // Open / Close Drawer
-  openSchematicDrawer = () => {
+  // Open / Close Drawer (PDF.js is lazy-loaded only when the panel opens)
+  openSchematicDrawer = async () => {
     if (drawer) drawer.classList.add('open');
     if (toggleBtn) toggleBtn.classList.add('open');
     renderPartDirectory();
+
+    const viewer = await ensurePdfViewer();
+    if (viewer) {
+      await viewer.showPage(Number(currentSheetId));
+    }
   };
 
   closeSchematicDrawer = () => {
@@ -1222,19 +1200,13 @@ function bindSchematicDrawer() {
       const compId = p.id || dataManager.getCompIdForRef(p.reference);
       if (!compId || !componentMap.has(compId)) return false;
 
-      const pRef = (p.reference || '').toLowerCase();
-      const pName = (p.name || '').toLowerCase();
-      const pVal = (p.value || '').toLowerCase();
-      const pFunc = (p.function || '').toLowerCase();
+      const haystack = [
+        p.reference, p.value, p.mpn, p.manufacturer,
+        p.description, p.function, p.footprint
+      ].filter(Boolean).join(' ').toLowerCase();
       const pSheet = (p.sheet || '').toLowerCase();
 
-      const matchesText = !filterText || (
-        pRef.includes(filterText) ||
-        pName.includes(filterText) ||
-        pVal.includes(filterText) ||
-        pFunc.includes(filterText)
-      );
-
+      const matchesText = !filterText || haystack.includes(filterText);
       const matchesSheet = sheetFilter === 'all' || pSheet.includes(sheetFilter.toLowerCase());
       return matchesText && matchesSheet;
     });
@@ -1248,21 +1220,22 @@ function bindSchematicDrawer() {
     parts.forEach((p) => {
       const card = document.createElement('div');
       card.className = 'part-card';
-      card.setAttribute('data-ref', p.reference);
+      if (p.reference) card.setAttribute('data-ref', p.reference);
+      if (p.id) card.setAttribute('data-comp-id', p.id);
 
-      const pRef = p.reference || p.id || 'PART';
-      const pName = p.name || p.value || pRef;
-      const pSheet = (p.sheet || 'Sheet 1').split(':')[0];
-      const pDetail = p.function || p.category || '';
+      const pRef = p.reference || '';
+      const pName = [p.value || p.mpn || '', p.footprint].filter(Boolean).join(' · ');
+      const pSheet = p.sheet ? p.sheet.split(':')[0] : '';
+      const pDetail = p.description || p.function || '';
 
       card.innerHTML = `
         <div class="part-card-top">
-          <span class="part-chip orange">${pRef}</span>
-          <span class="part-name">${pName}</span>
-          <span class="part-sheet-badge">${pSheet}</span>
+          <span class="part-chip orange">${escHtml(pRef)}</span>
+          <span class="part-name">${escHtml(pName)}</span>
+          <span class="part-sheet-badge">${escHtml(pSheet)}</span>
           <span class="part-action-hint">Locate ➔</span>
         </div>
-        <div class="part-detail">${pDetail}</div>
+        <div class="part-detail">${escHtml(pDetail)}</div>
       `;
 
       card.addEventListener('click', () => {

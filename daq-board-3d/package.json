@@ -10,6 +10,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.9",
+    "pdfjs-dist": "^6.5.438",
     "three": "^0.170.0"
   },
   "devDependencies": {

@@ -165,25 +165,24 @@
         <div class="schematic-toolbar">
           <span class="schematic-sheet-title" id="schematicSheetTitle">Sheet 1: Root / MCU + Connectors</span>
           <div class="schematic-zoom-controls">
-            <button class="btn-zoom-ctrl" id="btnZoomOut" type="button" title="Zoom Out (−)">−</button>
             <span class="zoom-level-text" id="zoomLevelText">100%</span>
-            <button class="btn-zoom-ctrl" id="btnZoomIn" type="button" title="Zoom In (+)">+</button>
-            <button class="btn-zoom-ctrl reset" id="btnZoomReset" type="button" title="Fit to Viewport">Fit</button>
           </div>
         </div>
 
-        <!-- Zoomable & Pannable Viewport -->
-        <div class="schematic-viewport" id="schematicViewport" title="Drag to pan · Scroll to zoom">
-          <div class="schematic-stage" id="schematicStage">
-            <img src="/schematics/sheet1_mcu.jpg" alt="Thrust Bed DAQ Schematic Sheet" class="schematic-img" id="schematicImg">
-          </div>
+        <!-- Thin PDF Loading Bar -->
+        <div class="pdf-loading-bar" id="schematicPdfProgress" style="display: none;">
+          <div class="pdf-loading-fill"></div>
+        </div>
+
+        <!-- Zoomable & Pannable PDF Viewport -->
+        <div class="schematic-viewport" id="schematicViewport" title="Drag to pan · Scroll or pinch to zoom · Double-click to zoom in">
         </div>
 
         <div class="schematic-hint">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
           </svg>
-          <span>Drag to pan · Scroll to zoom · Click components below to glide camera in 3D</span>
+          <span>Drag to pan · Scroll/pinch to zoom · Double-click to zoom · Click labels or list to locate in 3D</span>
         </div>
       </div>
 

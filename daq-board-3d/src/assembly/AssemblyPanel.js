@@ -20,6 +20,15 @@
  *      * Buttons: Back to list [Esc], Replay, Prev part, Next part [Arrow keys]
  */
 
+function escHtml(str) {
+  if (str == null) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 export class AssemblyPanel {
   constructor({
     guide,
@@ -37,9 +46,11 @@ export class AssemblyPanel {
     this.isTableCollapsed = false;
 
     this.currentMode = 'list'; // 'list' | 'card'
+    this.currentStepNum = 0;
     this.currentStepParts = [];
     this.currentPartIndex = -1;
     this.currentCardCompId = null;
+    this.currentCardPartMeta = null;
     this.pendingCamPreset = null;
 
     this.init();
@@ -52,6 +63,7 @@ export class AssemblyPanel {
 
     // Listen to guide step changes
     this.guide.onStepChange((step, stepData) => {
+      this.currentStepNum = step;
       this.currentStepParts = stepData?.parts || [];
       // If solder card was open, close it back to table view
       if (this.currentMode === 'card') {
@@ -181,6 +193,19 @@ export class AssemblyPanel {
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
             <span>Print Checklist</span>
           </button>
+          <div class="ag-export-menu-divider"></div>
+          <button id="agExportGuidePdfBtn" class="ag-export-menu-item" type="button">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9.5 15.5 12 18l2.5-2.5"/></svg>
+            <span>Assembly guide (PDF)</span>
+          </button>
+          <button id="agExportStepPdfBtn" class="ag-export-menu-item" type="button">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9.5 15.5 12 18l2.5-2.5"/></svg>
+            <span>Current step (PDF)</span>
+          </button>
+          <button id="agExportBomPdfBtn" class="ag-export-menu-item" type="button">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9.5 15.5 12 18l2.5-2.5"/></svg>
+            <span>Parts list / BOM (PDF)</span>
+          </button>
         </div>
       </div>
     `;
@@ -193,6 +218,10 @@ export class AssemblyPanel {
 
     const exportTrigger = document.getElementById('agExportTriggerBtn');
     const exportMenu = document.getElementById('agExportMenu');
+    const closeExportMenu = () => {
+      if (exportMenu) exportMenu.style.display = 'none';
+      exportTrigger?.setAttribute('aria-expanded', 'false');
+    };
     exportTrigger?.addEventListener('click', (e) => {
       e.stopPropagation();
       const isVisible = exportMenu.style.display === 'block';
@@ -201,15 +230,50 @@ export class AssemblyPanel {
     });
 
     document.getElementById('agExportCSVBtn')?.addEventListener('click', () => {
-      exportMenu.style.display = 'none';
-      exportTrigger.setAttribute('aria-expanded', 'false');
+      closeExportMenu();
       this.exportCSV();
     });
 
     document.getElementById('agPrintChecklistBtn')?.addEventListener('click', () => {
-      exportMenu.style.display = 'none';
-      exportTrigger.setAttribute('aria-expanded', 'false');
+      closeExportMenu();
       this.printChecklist();
+    });
+
+    document.getElementById('agExportGuidePdfBtn')?.addEventListener('click', async () => {
+      closeExportMenu();
+      try {
+        const { exportAssemblyGuidePDF } = await import('../pdf/PdfExportService.js');
+        await exportAssemblyGuidePDF(this.dataManager);
+        if (this.showToast) this.showToast('Downloaded Assembly guide PDF', 'success');
+      } catch (err) {
+        console.error('Assembly guide PDF export error:', err);
+        if (this.showToast) this.showToast('PDF export failed', 'error');
+      }
+    });
+
+    document.getElementById('agExportStepPdfBtn')?.addEventListener('click', async () => {
+      closeExportMenu();
+      try {
+        const { exportCurrentStepPDF } = await import('../pdf/PdfExportService.js');
+        const stepNum = this.guide?.currentStep ?? this.currentStepNum ?? 0;
+        await exportCurrentStepPDF(this.dataManager, stepNum);
+        if (this.showToast) this.showToast(`Downloaded Step ${stepNum} PDF`, 'success');
+      } catch (err) {
+        console.error('Current step PDF export error:', err);
+        if (this.showToast) this.showToast('PDF export failed', 'error');
+      }
+    });
+
+    document.getElementById('agExportBomPdfBtn')?.addEventListener('click', async () => {
+      closeExportMenu();
+      try {
+        const { exportBOMPartsListPDF } = await import('../pdf/PdfExportService.js');
+        await exportBOMPartsListPDF(this.dataManager);
+        if (this.showToast) this.showToast('Downloaded Parts list / BOM PDF', 'success');
+      } catch (err) {
+        console.error('BOM PDF export error:', err);
+        if (this.showToast) this.showToast('PDF export failed', 'error');
+      }
     });
 
     // Close export menu on outside click
@@ -423,6 +487,10 @@ export class AssemblyPanel {
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
             <span>Replay</span>
           </button>
+          <button id="agCardDownloadPdfBtn" class="ag-btn-card-pdf" type="button" title="Download 1-page Solder Guide PDF">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9.5 15.5 12 18l2.5-2.5"/></svg>
+            <span>Download PDF</span>
+          </button>
           <div class="ag-card-nav-btns">
             <button id="agCardPrevPartBtn" class="ag-btn-card-nav" type="button" title="Previous Part [Left Arrow]">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
@@ -453,6 +521,21 @@ export class AssemblyPanel {
 
     document.getElementById('agCardReplayBtn')?.addEventListener('click', () => {
       this.guide.replayPartSolderDemo();
+    });
+
+    document.getElementById('agCardDownloadPdfBtn')?.addEventListener('click', async () => {
+      const partMeta = this.currentCardPartMeta || this.dataManager.getPartByCompId(this.currentCardCompId);
+      if (!partMeta) return;
+      try {
+        const { exportPartSolderGuidePDF } = await import('../pdf/PdfExportService.js');
+        await exportPartSolderGuidePDF(this.dataManager, partMeta);
+        if (this.showToast) {
+          this.showToast(`Downloaded solder guide PDF${partMeta.reference ? ` (${partMeta.reference})` : ''}`, 'success');
+        }
+      } catch (err) {
+        console.error('Part solder guide PDF error:', err);
+        if (this.showToast) this.showToast('PDF export failed', 'error');
+      }
     });
 
     document.getElementById('agCardPrevPartBtn')?.addEventListener('click', () => {
@@ -502,11 +585,15 @@ export class AssemblyPanel {
 
     let rowsHtml = '';
     this.currentStepParts.forEach((p, idx) => {
+      const refText = escHtml(p.reference || '');
+      const valText = escHtml(p.value || p.mpn || '');
+      const fpText = escHtml(p.footprint || '');
+      const rowTip = p.reference ? `Click to view solder demo for ${p.reference}` : 'Click to view solder demo';
       rowsHtml += `
-        <tr class="ag-table-row" data-comp-id="${p.id}" data-index="${idx}" title="Click to view solder demo for ${p.reference}">
-          <td class="ag-col-ref" title="${p.reference}"><strong>${p.reference}</strong></td>
-          <td class="ag-col-val" title="${p.value}">${p.value}</td>
-          <td class="ag-col-type" title="${p.type || p.category}">${p.type || p.category}</td>
+        <tr class="ag-table-row" data-comp-id="${escHtml(p.id)}" data-index="${idx}" title="${escHtml(rowTip)}">
+          <td class="ag-col-ref" title="${refText}"><strong>${refText}</strong></td>
+          <td class="ag-col-val" title="${valText}">${valText}</td>
+          <td class="ag-col-type" title="${fpText}">${fpText}</td>
         </tr>
       `;
     });
@@ -548,11 +635,15 @@ export class AssemblyPanel {
 
     let rowsHtml = '';
     this.currentStepParts.forEach((p, idx) => {
+      const refText = escHtml(p.reference || '');
+      const valText = escHtml(p.value || p.mpn || '');
+      const fpText = escHtml(p.footprint || '');
+      const rowTip = p.reference ? `Click to locate ${p.reference}` : 'Click to locate part';
       rowsHtml += `
-        <tr class="ag-table-row" data-comp-id="${p.id}" data-index="${idx}" title="Click to view solder demo for ${p.reference}">
-          <td class="ag-col-ref" title="${p.reference}"><strong>${p.reference}</strong></td>
-          <td class="ag-col-val" title="${p.value}">${p.value}</td>
-          <td class="ag-col-type" title="${p.type || p.category}">${p.type || p.category}</td>
+        <tr class="ag-table-row" data-comp-id="${escHtml(p.id)}" data-index="${idx}" title="${escHtml(rowTip)}">
+          <td class="ag-col-ref" title="${refText}"><strong>${refText}</strong></td>
+          <td class="ag-col-val" title="${valText}">${valText}</td>
+          <td class="ag-col-type" title="${fpText}">${fpText}</td>
         </tr>
       `;
     });
@@ -593,6 +684,7 @@ export class AssemblyPanel {
     if (!partMeta) {
       partMeta = this.dataManager.getPartByCompId(compId) || {};
     }
+    this.currentCardPartMeta = partMeta;
 
     // Find index in currentStepParts
     if (this.currentStepParts && this.currentStepParts.length > 0) {
@@ -600,10 +692,16 @@ export class AssemblyPanel {
       if (idx !== -1) this.currentPartIndex = idx;
     }
 
+    // Populate Guide Content & Pad Geometry first so badge shows real pad count and pitch
+    const guideData = this.dataManager.getSolderGuideForPart(partMeta);
+    const guide = guideData?.guide;
+    const padInfo = guideData?.padInfo;
+
     // Update Header Badges
     const isBottom = partMeta.side === 'bottom';
     const isTH = partMeta.mount_type === 'through_hole';
-    const pinCount = this.calculatePinCount(partMeta);
+    const pinCount = padInfo?.pad_count ?? this.calculatePinCount(partMeta);
+    const pitchLabel = padInfo?.pitch_mm ? `, ${padInfo.pitch_mm} mm pitch` : '';
 
     const sideBadge = document.getElementById('agCardSideBadge');
     const mountBadge = document.getElementById('agCardMountBadge');
@@ -614,10 +712,15 @@ export class AssemblyPanel {
 
     if (sideBadge) sideBadge.textContent = isBottom ? 'Bottom Side' : 'Top Side';
     if (mountBadge) mountBadge.textContent = isTH ? 'Through-Hole' : 'SMD';
-    if (pinsBadge) pinsBadge.textContent = `${pinCount} ${pinCount === 1 ? 'Pin' : 'Pins'}`;
-    if (refEl) refEl.textContent = partMeta.reference || compId;
+    if (pinsBadge) pinsBadge.textContent = `${pinCount} ${pinCount === 1 ? 'pad' : 'pads'}${pitchLabel}`;
+    if (refEl) refEl.textContent = partMeta.reference || '';
     if (fpEl) fpEl.textContent = partMeta.footprint || '';
-    if (valEl) valEl.textContent = partMeta.value || '';
+    if (valEl) {
+      const valMain = partMeta.value || partMeta.mpn || '';
+      const descText = partMeta.description && partMeta.description !== valMain ? partMeta.description : '';
+      valEl.textContent = [valMain, descText].filter(Boolean).join(' · ');
+      valEl.title = [partMeta.value, partMeta.mpn, partMeta.manufacturer, partMeta.description].filter(Boolean).join(' | ');
+    }
 
     // Occlusion Banner
     const banner = document.getElementById('agCardOcclusionBanner');
@@ -635,25 +738,21 @@ export class AssemblyPanel {
       }
     }
 
-    // Populate Guide Content
-    const guideData = this.dataManager.getSolderGuideForPart(partMeta);
-    const guide = guideData?.guide;
-
     // 1. Before You Start
     const beforeList = document.getElementById('agCardBeforeStart');
     if (beforeList && guide?.before_start) {
-      beforeList.innerHTML = guide.before_start.map((item) => `<li>${item}</li>`).join('');
+      beforeList.innerHTML = guide.before_start.map((item) => `<li>${escHtml(item)}</li>`).join('');
     }
 
     // 2. Steps
     const stepsList = document.getElementById('agCardSteps');
     if (stepsList && guide?.steps) {
       stepsList.innerHTML = guide.steps.map((st, i) => `
-        <div class="ag-solder-step-item ${i === 0 ? 'active' : ''}" data-step-num="${st.step}">
-          <div class="ag-step-num-badge">${st.step}</div>
+        <div class="ag-solder-step-item ${i === 0 ? 'active' : ''}" data-step-num="${escHtml(st.step)}">
+          <div class="ag-step-num-badge">${escHtml(st.step)}</div>
           <div class="ag-step-content">
-            <span class="ag-step-title">${st.title}</span>
-            <span class="ag-step-desc">${st.description}</span>
+            <span class="ag-step-title">${escHtml(st.title)}</span>
+            <span class="ag-step-desc">${escHtml(st.description)}</span>
           </div>
         </div>
       `).join('');
@@ -781,21 +880,24 @@ export class AssemblyPanel {
 
   exportCSV() {
     const steps = this.dataManager.assemblyData?.steps || [];
-    const headers = ['Step', 'Step Label', 'Step Title', 'Side', 'Process', 'Reference', 'Value', 'Type', 'Footprint'];
+    const headers = ['Step', 'Step Label', 'Step Title', 'Side', 'Process', 'Reference', 'Value', 'MPN', 'Manufacturer', 'Footprint', 'Description'];
+    const csvCell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
     const rows = [];
 
     steps.forEach((s) => {
       (s.parts || []).forEach((p) => {
         rows.push([
           s.step,
-          `"${s.label}"`,
-          `"${s.title}"`,
+          csvCell(s.label),
+          csvCell(s.title),
           s.side,
           s.process,
-          `"${p.reference}"`,
-          `"${p.value}"`,
-          `"${p.type}"`,
-          `"${p.footprint}"`
+          csvCell(p.reference),
+          csvCell(p.value),
+          csvCell(p.mpn),
+          csvCell(p.manufacturer),
+          csvCell(p.footprint),
+          csvCell(p.description)
         ]);
       });
     });

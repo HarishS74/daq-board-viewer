@@ -62,7 +62,7 @@ export class AssemblyGuide {
     // Callbacks for step changes
     this.onStepChangeCallbacks = new Set();
 
-    // Camera animation state for per-step angles
+    // Camera animation state for per-step angles and per-part close-up focus
     this.cameraAnimating = false;
     this.cameraAnimElapsed = 0;
     this.cameraAnimDuration = 0.9; // 900 ms ease-in-out
@@ -74,10 +74,14 @@ export class AssemblyGuide {
     this.camEndDistance = 4.0;
     this.camDeltaAzimuth = 0;
     this.isElevationCrossing = false;
+    this.camStartTarget = new THREE.Vector3(0, 0, 0);
+    this.camEndTarget = new THREE.Vector3(0, 0, 0);
+    this._tmpTarget = new THREE.Vector3();
 
     // Solder Demo Engine for in-place component demo
     this.solderDemo = new SolderDemoManager({
       scene: this.scene,
+      dataManager: this.dataManager,
       requestRender: this.requestRender,
       onStepProgress: (stepIdx, total) => {
         window.dispatchEvent(new CustomEvent('assembly-solder-step-progress', {
@@ -239,7 +243,7 @@ export class AssemblyGuide {
 
   deactivate() {
     this.pause();
-    this.stopPartSolderDemo();
+    this.stopPartSolderDemo(false);
     this.isActive = false;
     this.cameraAnimating = false;
     this.animatingParts = [];
@@ -337,9 +341,13 @@ export class AssemblyGuide {
     );
   }
 
-  animateCameraToPreset(preset) {
+  animateCameraToPreset(preset, targetPoint = null) {
     if (!this.camera || !preset) return;
-    const currentSpherical = this.sphericalFromPosition(this.camera.position);
+    this.camStartTarget.copy(this.controls ? this.controls.target : ISO_CAMERA_CONFIG.target);
+    this.camEndTarget.copy(targetPoint || ISO_CAMERA_CONFIG.target);
+
+    const startOffset = this.camera.position.clone().sub(this.camStartTarget);
+    const currentSpherical = this.sphericalFromPosition(startOffset);
 
     this.camStartAzimuth = currentSpherical.azimuth;
     this.camStartElevation = currentSpherical.elevation;
@@ -363,13 +371,63 @@ export class AssemblyGuide {
   }
 
   resetToCurrentStepCamera() {
+    if (this.controls) {
+      this.controls.minDistance = 1.0;
+    }
     const preset = this.getStepCameraPreset(this.currentStep);
-    this.animateCameraToPreset(preset);
+    this.animateCameraToPreset(preset, ISO_CAMERA_CONFIG.target);
+  }
+
+  focusCameraOnPart(compId, item, partMeta) {
+    if (!this.camera || !item?.obj) return;
+
+    item.obj.updateMatrixWorld(true);
+    const focusBox = new THREE.Box3().setFromObject(item.obj);
+    if (this.solderDemo && Array.isArray(this.solderDemo.pads)) {
+      this.solderDemo.pads.forEach((pad) => {
+        if (pad?.worldPos) focusBox.expandByPoint(pad.worldPos);
+      });
+    }
+
+    const targetCenter = new THREE.Vector3();
+    focusBox.getCenter(targetCenter);
+    const boxSize = new THREE.Vector3();
+    focusBox.getSize(boxSize);
+
+    const partSpan = Math.max(boxSize.x, boxSize.z, boxSize.y, 0.02);
+    const focusBackside = this.solderDemo
+      ? !!this.solderDemo.solderFromBottom
+      : ((partMeta?.mount_type === 'through_hole') || (partMeta ? partMeta.side === 'bottom' : item.side === 'bottom'));
+
+    const curTarget = this.controls ? this.controls.target : ISO_CAMERA_CONFIG.target;
+    const curSph = this.sphericalFromPosition(this.camera.position.clone().sub(curTarget));
+    const targetAzimuth = Math.abs(curSph.elevation) > 80 ? 40.0 : curSph.azimuth;
+    const targetElevation = focusBackside ? -52.0 : 50.0;
+    const targetDistance = Math.min(1.15, Math.max(0.36, partSpan * 3.4));
+
+    if (this.controls) {
+      this.controls.minDistance = 0.18;
+    }
+
+    this.animateCameraToPreset({
+      azimuth: targetAzimuth,
+      elevation: targetElevation,
+      distance: targetDistance,
+      transition_ms: 650
+    }, targetCenter);
   }
 
   // ─── Step Navigation & Animation ───────────────────────────────────────────
   goToStep(targetStep, animate = true) {
     if (!this.isInitialized) this.init();
+
+    if (this.solderDemo && this.solderDemo.isActive) {
+      this.solderDemo.stopDemo();
+      this.activeDemoPartId = null;
+    }
+    if (this.controls) {
+      this.controls.minDistance = 1.0;
+    }
 
     if (this.playTimer) {
       clearTimeout(this.playTimer);
@@ -616,8 +674,11 @@ export class AssemblyGuide {
     const item = this.compCache.get(compId);
     if (!item) return;
 
-    // Ensure component is visible
+    // Ensure component is seated at base transform and visible
+    item.obj.position.copy(item.basePos);
+    item.obj.quaternion.copy(item.baseRot);
     item.obj.visible = true;
+    item.obj.updateMatrixWorld(true);
 
     // Pause autoplay if active
     if (this.isPlaying) {
@@ -629,31 +690,32 @@ export class AssemblyGuide {
     this.activeDemoPartId = compId;
     this.solderDemo.startDemo(compId, item.obj, partMeta);
 
-    // Occlusion check relative to current camera
-    let isOccluded = false;
-    let isPartBottom = false;
-    if (this.camera) {
-      const currentSpherical = this.sphericalFromPosition(this.camera.position);
-      isPartBottom = partMeta ? partMeta.side === 'bottom' : (item.side === 'bottom');
-      isOccluded = (isPartBottom && currentSpherical.elevation > -5) || (!isPartBottom && currentSpherical.elevation < 5);
-    }
+    // Zoom camera smoothly onto the clicked part, flipping to backside when soldering from bottom/opposite side
+    this.focusCameraOnPart(compId, item, partMeta);
+
+    const isPartBottom = this.solderDemo
+      ? !!this.solderDemo.solderFromBottom
+      : ((partMeta?.mount_type === 'through_hole') || (partMeta ? partMeta.side === 'bottom' : (item.side === 'bottom')));
 
     window.dispatchEvent(new CustomEvent('assembly-solder-demo-started', {
       detail: {
         compId,
         partMeta,
-        isOccluded,
+        isOccluded: false,
         isBottom: isPartBottom,
         targetPreset: isPartBottom ? this.getStepCameraPreset(1) : this.getStepCameraPreset(2)
       }
     }));
   }
 
-  stopPartSolderDemo() {
+  stopPartSolderDemo(restoreCamera = true) {
     if (this.solderDemo && this.solderDemo.isActive) {
       this.solderDemo.stopDemo();
     }
     this.activeDemoPartId = null;
+    if (restoreCamera && this.isActive) {
+      this.resetToCurrentStepCamera();
+    }
     window.dispatchEvent(new CustomEvent('assembly-solder-demo-stopped'));
     if (this.wasPlayingBeforeDemo) {
       this.wasPlayingBeforeDemo = false;
@@ -722,11 +784,12 @@ export class AssemblyGuide {
         currentDist += 0.45 * Math.sin(Math.PI * easeP);
       }
 
-      const pos = this.positionFromSpherical(currentAzimuth, currentElevation, currentDist);
+      this._tmpTarget.lerpVectors(this.camStartTarget, this.camEndTarget, easeP);
+      const pos = this._tmpTarget.clone().add(this.positionFromSpherical(currentAzimuth, currentElevation, currentDist));
       this.camera.position.copy(pos);
-      this.camera.lookAt(0, 0, 0);
+      this.camera.lookAt(this._tmpTarget);
       if (this.controls) {
-        this.controls.target.set(0, 0, 0);
+        this.controls.target.copy(this._tmpTarget);
       }
 
       if (p >= 1.0) {

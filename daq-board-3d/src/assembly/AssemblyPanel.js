@@ -391,9 +391,9 @@ export class AssemblyPanel {
           <table class="ag-parts-table">
             <thead>
               <tr>
-                <th style="width: 35%;">Reference</th>
+                <th style="width: 28%;">Reference</th>
                 <th style="width: 40%;">Value</th>
-                <th style="width: 25%;">Type</th>
+                <th style="width: 32%;">Type</th>
               </tr>
             </thead>
             <tbody id="agTableBody">
@@ -423,6 +423,7 @@ export class AssemblyPanel {
             <span class="ag-card-footprint" id="agCardFp">0603</span>
           </div>
           <div class="ag-card-value" id="agCardValue">0603 SMD Capacitor</div>
+          <div class="ag-card-solder-from" id="agCardSolderFrom">Solder from: Top side</div>
         </div>
 
         <!-- Camera Occlusion Alert Banner -->
@@ -467,6 +468,15 @@ export class AssemblyPanel {
             <div class="ag-card-tools-text" id="agCardTools">
               <!-- Populated dynamically -->
             </div>
+          </div>
+
+          <!-- Connector Pinout (only shown when part.pin_names is present) -->
+          <div class="ag-card-section" id="agCardPinsSection" style="display: none;">
+            <div class="ag-section-header">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              <span>Pinout</span>
+            </div>
+            <ul class="ag-card-list" id="agCardPinsList"></ul>
           </div>
 
           <!-- Quality Inspection -->
@@ -528,7 +538,9 @@ export class AssemblyPanel {
       if (!partMeta) return;
       try {
         const { exportPartSolderGuidePDF } = await import('../pdf/PdfExportService.js');
-        await exportPartSolderGuidePDF(this.dataManager, partMeta);
+        await exportPartSolderGuidePDF(this.dataManager, partMeta, {
+          captureSnapshot: window.captureDAQ3DSnapshot
+        });
         if (this.showToast) {
           this.showToast(`Downloaded solder guide PDF${partMeta.reference ? ` (${partMeta.reference})` : ''}`, 'success');
         }
@@ -585,15 +597,19 @@ export class AssemblyPanel {
 
     let rowsHtml = '';
     this.currentStepParts.forEach((p, idx) => {
-      const refText = escHtml(p.reference || '');
-      const valText = escHtml(p.value || p.mpn || '');
-      const fpText = escHtml(p.footprint || '');
-      const rowTip = p.reference ? `Click to view solder demo for ${p.reference}` : 'Click to view solder demo';
+      const refRaw = p.reference || '-';
+      const valRaw = p.value || p.mpn || '-';
+      const typeRaw = p.type || p.footprint || '-';
+      const refText = escHtml(refRaw);
+      const valText = escHtml(valRaw);
+      const typeText = escHtml(typeRaw);
+      const fullTip = p.display_name || [refRaw, valRaw, p.footprint, p.description].filter(Boolean).join(' · ');
+      const rowTip = p.reference ? `Click to view solder demo for ${p.reference} — ${fullTip}` : 'Click to view solder demo';
       rowsHtml += `
         <tr class="ag-table-row" data-comp-id="${escHtml(p.id)}" data-index="${idx}" title="${escHtml(rowTip)}">
-          <td class="ag-col-ref" title="${refText}"><strong>${refText}</strong></td>
+          <td class="ag-col-ref" title="${escHtml(fullTip)}"><strong>${refText}</strong></td>
           <td class="ag-col-val" title="${valText}">${valText}</td>
-          <td class="ag-col-type" title="${fpText}">${fpText}</td>
+          <td class="ag-col-type" title="${escHtml(p.footprint || typeRaw)}">${typeText}</td>
         </tr>
       `;
     });
@@ -635,15 +651,19 @@ export class AssemblyPanel {
 
     let rowsHtml = '';
     this.currentStepParts.forEach((p, idx) => {
-      const refText = escHtml(p.reference || '');
-      const valText = escHtml(p.value || p.mpn || '');
-      const fpText = escHtml(p.footprint || '');
-      const rowTip = p.reference ? `Click to locate ${p.reference}` : 'Click to locate part';
+      const refRaw = p.reference || '-';
+      const valRaw = p.value || p.mpn || '-';
+      const typeRaw = p.type || p.footprint || '-';
+      const refText = escHtml(refRaw);
+      const valText = escHtml(valRaw);
+      const typeText = escHtml(typeRaw);
+      const fullTip = p.display_name || [refRaw, valRaw, p.footprint, p.description].filter(Boolean).join(' · ');
+      const rowTip = p.reference ? `Click to locate ${p.reference} — ${fullTip}` : 'Click to locate part';
       rowsHtml += `
         <tr class="ag-table-row" data-comp-id="${escHtml(p.id)}" data-index="${idx}" title="${escHtml(rowTip)}">
-          <td class="ag-col-ref" title="${refText}"><strong>${refText}</strong></td>
+          <td class="ag-col-ref" title="${escHtml(fullTip)}"><strong>${refText}</strong></td>
           <td class="ag-col-val" title="${valText}">${valText}</td>
-          <td class="ag-col-type" title="${fpText}">${fpText}</td>
+          <td class="ag-col-type" title="${escHtml(p.footprint || typeRaw)}">${typeText}</td>
         </tr>
       `;
     });
@@ -713,13 +733,33 @@ export class AssemblyPanel {
     if (sideBadge) sideBadge.textContent = isBottom ? 'Bottom Side' : 'Top Side';
     if (mountBadge) mountBadge.textContent = isTH ? 'Through-Hole' : 'SMD';
     if (pinsBadge) pinsBadge.textContent = `${pinCount} ${pinCount === 1 ? 'pad' : 'pads'}${pitchLabel}`;
-    if (refEl) refEl.textContent = partMeta.reference || '';
-    if (fpEl) fpEl.textContent = partMeta.footprint || '';
+    if (refEl) refEl.textContent = partMeta.reference || '-';
+    if (fpEl) fpEl.textContent = partMeta.footprint || partMeta.type || '-';
     if (valEl) {
       const valMain = partMeta.value || partMeta.mpn || '';
       const descText = partMeta.description && partMeta.description !== valMain ? partMeta.description : '';
-      valEl.textContent = [valMain, descText].filter(Boolean).join(' · ');
+      valEl.textContent = partMeta.display_name || [valMain, descText].filter(Boolean).join(' · ') || '-';
       valEl.title = [partMeta.value, partMeta.mpn, partMeta.manufacturer, partMeta.description].filter(Boolean).join(' | ');
+    }
+
+    const solderFromEl = document.getElementById('agCardSolderFrom');
+    if (solderFromEl) {
+      const solderBottom = isTH || isBottom || !!padInfo?.solder_from_opposite_side;
+      solderFromEl.textContent = solderBottom
+        ? (isTH ? 'Solder from: Bottom side (inserted from Top)' : 'Solder from: Bottom side')
+        : 'Solder from: Top side';
+    }
+
+    const pinsSection = document.getElementById('agCardPinsSection');
+    const pinsList = document.getElementById('agCardPinsList');
+    if (pinsSection && pinsList) {
+      if (Array.isArray(partMeta.pin_names) && partMeta.pin_names.length > 0) {
+        pinsList.innerHTML = partMeta.pin_names.map((pin) => `<li>${escHtml(pin)}</li>`).join('');
+        pinsSection.style.display = 'block';
+      } else {
+        pinsList.innerHTML = '';
+        pinsSection.style.display = 'none';
+      }
     }
 
     // Occlusion Banner
@@ -767,7 +807,7 @@ export class AssemblyPanel {
     // 4. Quality Inspection
     const inspectList = document.getElementById('agCardInspect');
     if (inspectList && guide?.inspect) {
-      inspectList.innerHTML = guide.inspect.map((item) => `<li>${item}</li>`).join('');
+      inspectList.innerHTML = guide.inspect.map((item) => `<li>${escHtml(item)}</li>`).join('');
     }
 
     // Update Prev / Next Buttons

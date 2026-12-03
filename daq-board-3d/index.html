@@ -268,11 +268,19 @@
           </label>
         </div>
 
+        <!-- Bottom-side non-blocking hint (shown only when selecting a bottom-side part from above) -->
+        <div class="pm-bottom-hint" id="pmBottomHint" hidden>
+          <span>This part is on the bottom side</span>
+          <button class="pm-mini-btn" id="pmViewBottomBtn" type="button">View bottom</button>
+        </div>
+
         <!-- Stats Bar -->
         <div class="pm-stats-bar" id="pmStatsBar">
-          <span class="pm-stat-item" id="pmMappedStat">Mapped: 0 / 45</span>
-          <span class="pm-stat-item" id="pmUnmappedStat">Unmapped: 45</span>
+          <span class="pm-stat-item" id="pmMappedStat">Mapped: 0 / 253</span>
+          <span class="pm-stat-item" id="pmUnmappedStat">Unmapped: 253</span>
         </div>
+
+        <div class="pm-unmapped-queue" id="pmUnmappedQueue"></div>
 
         <!-- File Persistence Row -->
         <div class="pm-file-actions">

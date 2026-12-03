@@ -16,17 +16,20 @@ import * as THREE from 'three';
 const WORLD_UNITS_PER_MM = 0.01; // stage.scale = 10, GLB units = meters (1mm = 0.001m -> 0.01 world)
 
 export class SolderDemoManager {
-  constructor({ scene, dataManager, requestRender, onStepProgress, onComplete }) {
+  constructor({ scene, dataManager, requestRender, onStepProgress, onPhaseChange, onComplete }) {
     this.scene = scene;
     this.dataManager = dataManager;
     this.requestRender = requestRender;
     this.onStepProgress = onStepProgress;
+    this.onPhaseChange = onPhaseChange;
     this.onComplete = onComplete;
 
     this.isActive = false;
     this.isCompleted = false;
     this.elapsed = 0;
     this.duration = 7.0;
+    this._currentPhase = 0;
+    this._isThroughHole = false;
 
     this.currentCompId = null;
     this.currentPartMeta = null;
@@ -101,6 +104,7 @@ export class SolderDemoManager {
     this.isActive = true;
     this.isCompleted = false;
     this.elapsed = 0;
+    this._currentPhase = 1;
     this.currentCompId = compId;
     this.currentPartMeta = partMeta;
     this.currentObj = obj;
@@ -110,11 +114,12 @@ export class SolderDemoManager {
     this.origMaterials.clear();
     obj.traverse((child) => {
       if (child.isMesh && child.material) {
-        const m = child.material;
-        this.origMaterials.set(child, {
-          emissive: m.emissive ? m.emissive.clone() : new THREE.Color(0),
-          emissiveIntensity: m.emissiveIntensity !== undefined ? m.emissiveIntensity : 0
-        });
+        const mats = Array.isArray(child.material) ? child.material : [child.material];
+        this.origMaterials.set(child, mats.map((m) => ({
+          mat: m,
+          emissive: m?.emissive ? m.emissive.clone() : new THREE.Color(0),
+          emissiveIntensity: m?.emissiveIntensity !== undefined ? m.emissiveIntensity : 0
+        })));
       }
     });
 
@@ -156,6 +161,7 @@ export class SolderDemoManager {
     const padSide = padInfo?.side || partMeta?.side || 'top';
     const isBottomPad = padSide === 'bottom';
     const isTH = padInfo ? !!padInfo.solder_from_opposite_side : (partMeta?.mount_type === 'through_hole');
+    this._isThroughHole = isTH;
     this.solderFromBottom = isTH ? true : isBottomPad;
 
     // Flip iron tip orientation depending on solder side
@@ -381,6 +387,15 @@ export class SolderDemoManager {
 
     // ─── PHASE 2: Soldering Sequence (1.5s to 5.8s) ──────────────────────────
     if (t > 1.5 && t <= 5.8) {
+      if (this._currentPhase !== 2) {
+        this._currentPhase = 2;
+        this.onPhaseChange?.(2, {
+          compId: this.currentCompId,
+          partMeta: this.currentPartMeta,
+          isThroughHole: this._isThroughHole,
+          solderFromBottom: this.solderFromBottom
+        });
+      }
       const seqPads = this.orderedPads.length > 0 ? this.orderedPads : this.pads;
       const padCount = Math.max(seqPads.length, 1);
       const solderT = t - 1.5;
@@ -433,14 +448,18 @@ export class SolderDemoManager {
 
     // ─── PHASE 3: Inspection & Green Finish Flash (5.8s to 6.6s) ─────────────
     if (t > 5.8 && t <= 6.6) {
+      this._currentPhase = 3;
       this.ironTip.visible = false;
       const flashT = (t - 5.8) / 0.8;
       const flashIntensity = Math.sin(flashT * Math.PI) * 0.9;
 
       this.currentObj.traverse((child) => {
         if (child.isMesh && child.material) {
-          child.material.emissive?.setHex(0x22c55e);
-          child.material.emissiveIntensity = flashIntensity;
+          const mats = Array.isArray(child.material) ? child.material : [child.material];
+          mats.forEach((m) => {
+            m?.emissive?.setHex(0x22c55e);
+            if (m && m.emissiveIntensity !== undefined) m.emissiveIntensity = flashIntensity;
+          });
         }
       });
 
@@ -462,14 +481,17 @@ export class SolderDemoManager {
 
     // ─── PHASE 4: Completion & Hold in Soldered State (>= 6.6s) ──────────────
     if (t > 6.6 && !this.isCompleted) {
+      this._currentPhase = 4;
       this.isCompleted = true;
       this.ironTip.visible = false;
 
-      this.origMaterials.forEach((rec, mesh) => {
-        if (mesh && mesh.material) {
-          if (mesh.material.emissive) mesh.material.emissive.copy(rec.emissive);
-          mesh.material.emissiveIntensity = rec.emissiveIntensity;
-        }
+      this.origMaterials.forEach((recs) => {
+        recs.forEach((rec) => {
+          if (rec?.mat) {
+            if (rec.mat.emissive) rec.mat.emissive.copy(rec.emissive);
+            rec.mat.emissiveIntensity = rec.emissiveIntensity;
+          }
+        });
       });
 
       this.orderedPads.forEach((p) => {
@@ -503,11 +525,13 @@ export class SolderDemoManager {
     if (this.currentObj) {
       this.currentObj.position.copy(this.basePos);
 
-      this.origMaterials.forEach((rec, mesh) => {
-        if (mesh && mesh.material) {
-          if (mesh.material.emissive) mesh.material.emissive.copy(rec.emissive);
-          mesh.material.emissiveIntensity = rec.emissiveIntensity;
-        }
+      this.origMaterials.forEach((recs) => {
+        recs.forEach((rec) => {
+          if (rec?.mat) {
+            if (rec.mat.emissive) rec.mat.emissive.copy(rec.emissive);
+            rec.mat.emissiveIntensity = rec.emissiveIntensity;
+          }
+        });
       });
     }
 
@@ -515,6 +539,7 @@ export class SolderDemoManager {
     this.demoGroup.visible = false;
     this.isActive = false;
     this.isCompleted = false;
+    this._currentPhase = 0;
     this.currentCompId = null;
     this.currentPartMeta = null;
     this.currentPadInfo = null;
@@ -530,5 +555,17 @@ export class SolderDemoManager {
       const meta = this.currentPartMeta;
       this.startDemo(id, obj, meta);
     }
+  }
+
+  dispose() {
+    this.stopDemo();
+    if (this.ironTip) {
+      this.ironTip.traverse((c) => {
+        c.geometry?.dispose?.();
+        if (Array.isArray(c.material)) c.material.forEach((m) => m?.dispose?.());
+        else c.material?.dispose?.();
+      });
+    }
+    this.scene?.remove(this.demoGroup);
   }
 }

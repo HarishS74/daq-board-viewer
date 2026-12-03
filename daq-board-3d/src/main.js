@@ -182,7 +182,8 @@ scene.add(ground);
 
 function updateLightingForCamera(camPos) {
   if (!camPos) return;
-  const isBelow = camPos.y < -0.05;
+  const targetY = controls ? controls.target.y : 0;
+  const isBelow = camPos.y < (targetY - 0.05);
   if (bottomLight.visible !== isBelow) {
     bottomLight.visible = isBelow;
     bottomFillLight.visible = isBelow;
@@ -803,6 +804,13 @@ function animateCameraTo(targetLookAt, targetEye) {
 }
 
 function resetCameraView() {
+  if (camera.near !== 0.1) {
+    camera.near = 0.1;
+    camera.updateProjectionMatrix();
+  }
+  if (controls) {
+    controls.minDistance = 0.8;
+  }
   if (assemblyGuide && assemblyGuide.isActive) {
     assemblyGuide.resetToCurrentStepCamera();
     hideComponentDetail();
@@ -838,7 +846,7 @@ function clearActiveHighlights() {
   requestRender();
 }
 
-export function focusAndHighlightPart(ref, explicitCompId = null) {
+export function focusAndHighlightPart(ref, explicitCompId = null, options = {}) {
   const cleanRef = (ref || '').trim();
   const part = (explicitCompId ? dataManager.getPartByCompId(explicitCompId) : null)
     || (cleanRef ? dataManager.getPartByRef(cleanRef) : null);
@@ -862,9 +870,15 @@ export function focusAndHighlightPart(ref, explicitCompId = null) {
   targetObj.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(targetObj);
   const worldPos = box.getCenter(new THREE.Vector3());
+  const boxSize = box.getSize(new THREE.Vector3());
+
+  const isBottomSide = part?.side
+    ? part.side === 'bottom'
+    : (worldPos.y < -0.004);
 
   if (beaconObject) {
-    beaconObject.position.set(worldPos.x, worldPos.y + 0.005, worldPos.z);
+    const beaconY = isBottomSide ? (box.min.y - 0.008) : (box.max.y + 0.008);
+    beaconObject.position.set(worldPos.x, beaconY, worldPos.z);
     beaconObject.visible = true;
   }
 
@@ -883,9 +897,35 @@ export function focusAndHighlightPart(ref, explicitCompId = null) {
     }
   });
 
-  const offset = new THREE.Vector3(0.45, 0.55, 0.55);
-  const newEye = worldPos.clone().add(offset);
-  animateCameraTo(worldPos, newEye);
+  // Never move or flip the camera when Map Parts modal is active (unless explicitly requested)
+  if (!isPartMapModalOpen || options.forceMoveCamera) {
+    const span = Math.max(boxSize.x, boxSize.y, boxSize.z, 0.025);
+    const dist = Math.min(1.15, Math.max(0.32, span * 3.8));
+    const curTarget = controls ? controls.target : new THREE.Vector3();
+    const curOffset = camera.position.clone().sub(curTarget);
+    let azRad = Math.atan2(curOffset.x, curOffset.z);
+    if (!Number.isFinite(azRad) || Math.hypot(curOffset.x, curOffset.z) < 0.02) {
+      azRad = Math.PI * 0.22;
+    }
+    const elevDeg = Math.max(-82, Math.min(82, isBottomSide ? -50 : 50));
+    const phi = THREE.MathUtils.degToRad(elevDeg);
+    const cosPhi = Math.cos(phi);
+    const offset = new THREE.Vector3(
+      dist * cosPhi * Math.sin(azRad),
+      dist * Math.sin(phi),
+      dist * cosPhi * Math.cos(azRad)
+    );
+    const nextNear = Math.max(0.005, Math.min(0.1, dist * 0.05));
+    if (Math.abs(camera.near - nextNear) > 1e-4) {
+      camera.near = nextNear;
+      camera.updateProjectionMatrix();
+    }
+    if (controls) {
+      controls.minDistance = 0.14;
+    }
+    const newEye = worldPos.clone().add(offset);
+    animateCameraTo(worldPos, newEye);
+  }
 
   showComponentDetail(part, compId);
 
@@ -905,11 +945,13 @@ function showComponentDetail(part, compId) {
   if (part?.value) titleParts.push(part.value);
   if (part?.mpn && part.mpn !== part.value) titleParts.push(part.mpn);
   if (part?.manufacturer) titleParts.push(part.manufacturer);
-  const title = titleParts.join(' · ');
+  const title = part?.display_name || titleParts.join(' · ');
 
   const catParts = [];
+  if (part?.type) catParts.push(part.type);
   if (part?.sheet) catParts.push(part.sheet);
   if (part?.footprint) catParts.push(part.footprint);
+  if (part?.side) catParts.push(part.side === 'bottom' ? 'Bottom' : 'Top');
   const cat = catParts.join(' · ');
 
   const descParts = [];
@@ -922,7 +964,7 @@ function showComponentDetail(part, compId) {
   $('cardCat').textContent = cat;
   $('cardDesc').textContent = desc;
 
-  // Render Connected Nets
+  // Render Connected Nets & Connector Pinout
   const netsWrap = $('cardNets');
   if (netsWrap) {
     netsWrap.innerHTML = '';
@@ -947,8 +989,14 @@ function showComponentDetail(part, compId) {
         `;
         netsWrap.appendChild(pill);
       });
-    } else {
-      netsWrap.innerHTML = '<span style="font-size:10px; color:var(--text-muted);"></span>';
+    }
+    if (Array.isArray(part?.pin_names) && part.pin_names.length > 0) {
+      const pinListEl = document.createElement('div');
+      pinListEl.className = 'card-pin-list';
+      pinListEl.innerHTML = part.pin_names
+        .map((pin) => `<span class="net-badge-pill"><span class="net-badge-dot" style="background:#f97316"></span><span>${escHtml(pin)}</span></span>`)
+        .join('');
+      netsWrap.appendChild(pinListEl);
     }
   }
 
@@ -1223,8 +1271,8 @@ function bindSchematicDrawer() {
       if (p.reference) card.setAttribute('data-ref', p.reference);
       if (p.id) card.setAttribute('data-comp-id', p.id);
 
-      const pRef = p.reference || '';
-      const pName = [p.value || p.mpn || '', p.footprint].filter(Boolean).join(' · ');
+      const pRef = p.reference || '-';
+      const pName = [p.value || p.mpn || '', p.type || '', p.footprint || ''].filter(Boolean).join(' · ');
       const pSheet = p.sheet ? p.sheet.split(':')[0] : '';
       const pDetail = p.description || p.function || '';
 
@@ -1299,12 +1347,14 @@ function populatePartMapModalUI(preselectCompId = null, preselectRef = null) {
 
   if (refSelect) {
     refSelect.innerHTML = '<option value="">-- Choose Schematic Reference --</option>';
-    const schematicParts = dataManager.parts.filter(p => (p.status && p.status.includes('VERIFIED')) || !p.reference.includes('-'));
+    const schematicParts = [...dataManager.parts].sort((a, b) =>
+      String(a.reference || '').localeCompare(String(b.reference || ''), undefined, { numeric: true })
+    );
     schematicParts.forEach((p) => {
       const opt = document.createElement('option');
       opt.value = p.reference;
       const pRef = p.reference || p.id;
-      const pName = p.name || p.value || pRef;
+      const pName = p.value || p.mpn || p.description || pRef;
       const pSheet = (p.sheet || 'Sheet 1').split(':')[0];
       opt.textContent = `${pRef} — ${pName} (${pSheet})`;
       if (preselectRef && p.reference.toLowerCase() === preselectRef.toLowerCase()) {
@@ -1314,10 +1364,40 @@ function populatePartMapModalUI(preselectCompId = null, preselectRef = null) {
     });
   }
 
-  // Update Stats
+  // Non-blocking bottom-side indicator without flipping the camera
+  const bottomHint = $('pmBottomHint');
+  if (bottomHint) {
+    const selPart = selectedMapCompId
+      ? dataManager.getPartByCompId(selectedMapCompId)
+      : (preselectRef ? dataManager.getPartByRef(preselectRef) : null);
+    const isBottom = selPart?.side === 'bottom';
+    const cameraAbove = camera && controls ? (camera.position.y >= controls.target.y) : true;
+    bottomHint.hidden = !(isBottom && cameraAbove);
+  }
+
+  // Update Stats & Unmapped Queue
   const stats = dataManager.getMappingStats();
   if ($('pmMappedStat')) $('pmMappedStat').textContent = `Mapped: ${stats.mapped} / ${stats.total}`;
   if ($('pmUnmappedStat')) $('pmUnmappedStat').textContent = `Unmapped: ${stats.unmapped.length}`;
+
+  const queueEl = $('pmUnmappedQueue');
+  if (queueEl) {
+    if (stats.unmapped.length === 0) {
+      queueEl.innerHTML = `<div class="pm-queue-ok">All ${stats.total} components are mapped 1-to-1.</div>`;
+    } else {
+      const itemsHtml = stats.unmapped.slice(0, 24).map((u) =>
+        `<button type="button" class="pm-queue-pill" data-ref="${escHtml(u.reference)}" data-comp-id="${escHtml(u.id || '')}">${escHtml(u.reference)}</button>`
+      ).join('');
+      queueEl.innerHTML = `<div class="pm-queue-label">Unmapped queue (${stats.unmapped.length}):</div><div class="pm-queue-pills">${itemsHtml}</div>`;
+      queueEl.querySelectorAll('.pm-queue-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cid = btn.getAttribute('data-comp-id') || null;
+          const r = btn.getAttribute('data-ref') || null;
+          populatePartMapModalUI(cid, r);
+        });
+      });
+    }
+  }
 }
 
 function bindPartMappingModal() {
@@ -1383,6 +1463,17 @@ function bindPartMappingModal() {
       populatePartMapModalUI();
       showToast('Part mappings reset to defaults', 'info');
     }
+  });
+
+  // Explicit "View bottom" button inside Map Parts modal (never auto-flips)
+  $('pmViewBottomBtn')?.addEventListener('click', () => {
+    const refVal = $('pmRefSelect')?.value || null;
+    if (selectedMapCompId || refVal) {
+      focusAndHighlightPart(refVal, selectedMapCompId, { forceMoveCamera: true });
+    } else {
+      animateCameraTo(ISO_CAMERA_CONFIG.target, new THREE.Vector3(0.45, -1.65, 0.45));
+    }
+    if ($('pmBottomHint')) $('pmBottomHint').hidden = true;
   });
 }
 
@@ -1784,6 +1875,35 @@ function renderFrame() {
     requestRender();
   }
 }
+
+// 3D Snapshot helper for Per-Part PDF export
+window.captureDAQ3DSnapshot = function captureDAQ3DSnapshot() {
+  try {
+    if (!renderer || !scene || !camera) return null;
+    renderer.render(scene, camera);
+    const dataUrl = renderer.domElement.toDataURL('image/png');
+    return dataUrl && dataUrl.startsWith('data:image/') ? dataUrl : null;
+  } catch (e) {
+    return null;
+  }
+};
+
+window.addEventListener('beforeunload', () => {
+  try {
+    assemblyGuide?.dispose?.();
+    traceMode?.dispose?.();
+    scene.traverse((obj) => {
+      if (obj.isMesh) {
+        obj.geometry?.dispose?.();
+        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+        mats.forEach((m) => m?.dispose?.());
+      }
+    });
+    renderer?.dispose?.();
+  } catch (_err) {
+    // Ignore cleanup errors during unload
+  }
+});
 
 // Initial draw and boot
 requestRender();

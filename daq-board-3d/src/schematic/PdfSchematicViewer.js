@@ -473,7 +473,7 @@ export class PdfSchematicViewer {
     if (!this.viewportEl) return;
 
     // Drag to pan
-    this.viewportEl.addEventListener('mousedown', (e) => {
+    this._onMouseDown = (e) => {
       if (e.button !== 0) return;
       this.isDragging = true;
       this.dragMoved = false;
@@ -483,9 +483,10 @@ export class PdfSchematicViewer {
       this.panStartX = st.panX;
       this.panStartY = st.panY;
       this.viewportEl.classList.add('grabbing');
-    });
+    };
+    this.viewportEl.addEventListener('mousedown', this._onMouseDown);
 
-    window.addEventListener('mousemove', (e) => {
+    this._onMouseMove = (e) => {
       if (!this.isDragging) return;
       const dx = e.clientX - this.dragStartX;
       const dy = e.clientY - this.dragStartY;
@@ -494,13 +495,15 @@ export class PdfSchematicViewer {
       st.panX = this.panStartX + dx;
       st.panY = this.panStartY + dy;
       this._applyStageTransform();
-    });
+    };
+    window.addEventListener('mousemove', this._onMouseMove);
 
-    window.addEventListener('mouseup', () => {
+    this._onMouseUp = () => {
       if (!this.isDragging) return;
       this.isDragging = false;
       this.viewportEl.classList.remove('grabbing');
-    });
+    };
+    window.addEventListener('mouseup', this._onMouseUp);
 
     // Click on text-layer reference designator -> locate part in 3D
     this.viewportEl.addEventListener('click', (e) => {
@@ -583,5 +586,18 @@ export class PdfSchematicViewer {
         this.isDragging = false;
       }
     }, { passive: true });
+  }
+
+  destroy() {
+    if (this._rerenderTimer) {
+      clearTimeout(this._rerenderTimer);
+      this._rerenderTimer = null;
+    }
+    if (this._onMouseMove) window.removeEventListener('mousemove', this._onMouseMove);
+    if (this._onMouseUp) window.removeEventListener('mouseup', this._onMouseUp);
+    if (this.viewportEl && this._onMouseDown) {
+      this.viewportEl.removeEventListener('mousedown', this._onMouseDown);
+    }
+    this.pageCache?.clear?.();
   }
 }

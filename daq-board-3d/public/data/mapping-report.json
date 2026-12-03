@@ -20,1836 +20,1179 @@
     "NABL calibration "
   ],
   "bom_sheet": "DAQ board BOM",
+  "sources_note": "Used Atomberg - TBD-20KG-R1.xlsx (DAQ board BOM), 4 schematic sheets (DAQ_desgin.xlsx / DAQ_schematic.pdf), 20Kg_DAQ_V1 1.STEP, DAQ_board.glb, and netlist.json (.kicad_pcb and .kicad_sch are not present in repo).",
   "bom_columns_mapped": {
     "A (Item ID)": "Internal BOM line ID (PCB-001..PCB-105)",
-    "B (PCB designation)": "Expected reference designator \u2014 EMPTY in all 105 rows",
+    "B (PCB designation)": "Expected reference designator (empty in uploaded workbook; resolved from schematics + PCB layout)",
     "C (Component)": "description",
     "D (Value)": "value",
-    "E (Package Name)": "KiCad footprint string (mapped to readable footprint)",
-    "F (Manufacturer)": "manufacturer (supplemented from Procurement Tracker where unambiguous)",
-    "G (Manufacturer Part #)": "mpn (supplemented from Procurement Tracker where unambiguous)",
+    "E (Package Name)": "footprint",
+    "F (Manufacturer)": "manufacturer (supplemented from BOM supplier URLs & MPN column)",
+    "G (Manufacturer Part #)": "mpn",
     "J (QTY)": "quantity"
   },
   "ambiguous_columns": [
-    "B (PCB designation): empty in all rows",
+    "B (PCB designation): empty in all 105 BOM rows",
     "H (Supplier): mixes vendor names (Mouser, Sunrom Electroncis) with Robu product URLs",
     "P (Substitution Part): occasionally holds primary Robu product URLs (PCB-094, PCB-100)",
     "C (Component): sometimes holds package/dielectric (e.g. X7R, SOT-23, Do-214) rather than description"
   ],
+  "step_to_glb_calibration": {
+    "anchor_count": 14,
+    "scale": 1.0,
+    "rotation_2d": [
+      [
+        0.999979,
+        0.006529
+      ],
+      [
+        -0.006529,
+        0.999979
+      ]
+    ],
+    "translation_xy_mm": [
+      1.0555,
+      172.194
+    ],
+    "anchor_xy_residual_mean_mm": 0.5727,
+    "anchor_xy_residual_max_mm": 3.7487,
+    "all_253_step_glb_xy_mean_mm": 0.6496,
+    "all_253_step_glb_xy_max_mm": 6.65
+  },
   "summary": {
     "total_glb_parts": 253,
-    "resolved_real_references": 46,
-    "newly_resolved_from_fallback": 11,
-    "corrected_wrong_mappings": 16,
-    "unresolved_remaining": 207,
+    "mapped_parts": 253,
+    "unmapped_parts": 0,
+    "by_type": {
+      "Buzzer": 1,
+      "Capacitor": 90,
+      "Connector": 26,
+      "Crystal": 2,
+      "Diode": 6,
+      "Ferrite Bead": 3,
+      "Fuse": 1,
+      "IC": 10,
+      "Inductor": 1,
+      "LED": 5,
+      "MOSFET": 1,
+      "Power IC": 4,
+      "Resistor": 99,
+      "Transistor": 4
+    },
+    "above_error_threshold_count": 183,
     "all_parts_marked_approximate_pads": 253,
     "pad_alignment_good": 253,
     "pad_alignment_poor": 0
   },
-  "newly_resolved_from_fallback": [
-    {
-      "id": "C057",
-      "old_reference": "L1",
-      "new_reference": "L1"
-    },
-    {
-      "id": "C058",
-      "old_reference": "D4",
-      "new_reference": "D4"
-    },
-    {
-      "id": "C070",
-      "old_reference": "J18",
-      "new_reference": "J18"
-    },
-    {
-      "id": "C108",
-      "old_reference": "C76",
-      "new_reference": "C76"
-    },
-    {
-      "id": "C123",
-      "old_reference": "D2",
-      "new_reference": "D2"
-    },
-    {
-      "id": "C133",
-      "old_reference": "J17",
-      "new_reference": "J17"
-    },
-    {
-      "id": "C149",
-      "old_reference": "C1",
-      "new_reference": "C1"
-    },
-    {
-      "id": "C187",
-      "old_reference": "Q3",
-      "new_reference": "Q3"
-    },
-    {
-      "id": "C224",
-      "old_reference": "D1",
-      "new_reference": "D1"
-    },
-    {
-      "id": "C238",
-      "old_reference": "D8",
-      "new_reference": "D8"
-    },
-    {
-      "id": "C250",
-      "old_reference": "J12",
-      "new_reference": "J12"
-    }
-  ],
-  "corrected_wrong_mappings": [
+  "above_threshold_parts": [
     {
       "id": "C001",
-      "old_reference": "J2",
-      "new_reference": "J9"
+      "reference": "J9",
+      "xy_error_mm": 0.347,
+      "threshold_mm": 0.3
     },
     {
       "id": "C002",
-      "old_reference": "J3",
-      "new_reference": "J10"
+      "reference": "J10",
+      "xy_error_mm": 0.428,
+      "threshold_mm": 0.3
+    },
+    {
+      "id": "C003",
+      "reference": "J25",
+      "xy_error_mm": 0.846,
+      "threshold_mm": 0.3
     },
     {
       "id": "C004",
-      "old_reference": "J10",
-      "new_reference": "J19"
+      "reference": "J19",
+      "xy_error_mm": 0.557,
+      "threshold_mm": 0.3
     },
     {
       "id": "C005",
-      "old_reference": "J5",
-      "new_reference": "J15"
+      "reference": "J14",
+      "xy_error_mm": 0.827,
+      "threshold_mm": 0.3
     },
     {
       "id": "C006",
-      "old_reference": "U5",
-      "new_reference": "U11"
+      "reference": "U11",
+      "xy_error_mm": 0.596,
+      "threshold_mm": 0.3
     },
     {
       "id": "C007",
-      "old_reference": "U2",
-      "new_reference": "U13"
+      "reference": "U13",
+      "xy_error_mm": 0.531,
+      "threshold_mm": 0.3
     },
     {
       "id": "C008",
-      "old_reference": "J9",
-      "new_reference": "J16"
+      "reference": "J16",
+      "xy_error_mm": 0.816,
+      "threshold_mm": 0.3
+    },
+    {
+      "id": "C009",
+      "reference": "J8",
+      "xy_error_mm": 6.65,
+      "threshold_mm": 0.3
     },
     {
       "id": "C010",
-      "old_reference": "J11",
-      "new_reference": "J14"
+      "reference": "J15",
+      "xy_error_mm": 0.817,
+      "threshold_mm": 0.3
+    },
+    {
+      "id": "C011",
+      "reference": "J6",
+      "xy_error_mm": 3.61,
+      "threshold_mm": 0.3
     },
     {
       "id": "C012",
-      "old_reference": "U9",
-      "new_reference": "U5"
-    },
-    {
-      "id": "C014",
-      "old_reference": "J15",
-      "new_reference": "J28"
-    },
-    {
-      "id": "C016",
-      "old_reference": "Y2",
-      "new_reference": "Y1"
-    },
-    {
-      "id": "C044",
-      "old_reference": "Q3",
-      "new_reference": "Q5"
-    },
-    {
-      "id": "C088",
-      "old_reference": "Q5",
-      "new_reference": "U2"
-    },
-    {
-      "id": "C090",
-      "old_reference": "Y1",
-      "new_reference": "Y2"
-    },
-    {
-      "id": "C137",
-      "old_reference": "J12",
-      "new_reference": "J21"
-    },
-    {
-      "id": "C251",
-      "old_reference": "D5",
-      "new_reference": "D6"
-    }
-  ],
-  "bom_vs_kicad_step_conflicts": [
-    {
-      "type": "BOM vs Schematic/Old Data (MCU Variant)",
-      "reference": "U1",
-      "bom_value": "STM32F407VGTx / MPN STM32F407VGT6TR",
-      "other_source": "Schematic Sheet 1 says STM32F407VETx; old parts.json said STM32F407VET6",
-      "resolution": "Kept BOM value (STM32F407VGTx, MPN STM32F407VGT6TR) for display"
-    },
-    {
-      "type": "BOM Value vs BOM MPN (CAN Transceiver)",
-      "reference": "U12",
-      "bom_value": "TJA1051T-3",
-      "other_source": "BOM Col F/G lists Microchip MCP2562-E/SN; BOM PCB-105 also lists TI TCAN1044VDRQ1",
-      "resolution": "Kept BOM Value TJA1051T-3 with BOM Col F/G MPN MCP2562-E/SN"
-    },
-    {
-      "type": "BOM vs STEP/GLB (JST Connector Series & Pitch)",
-      "reference": "J9, J10, J12, J14-J16, J18, J19, J28 (+ ambiguous J11/J13/J23-J27)",
-      "bom_value": "DAQ board BOM Col E lists JST_GH (1.25mm pitch)",
-      "other_source": "Procurement Tracker PR-084..088 and STEP/GLB 3D models use S*B-PH-SM4-TB (JST PH 2.0mm pitch)",
-      "resolution": "Used actual STEP/GLB 2.0mm PH geometry for pads & noted conflict"
-    },
-    {
-      "type": "BOM vs STEP/GLB (XT60 Gender)",
-      "reference": "J8",
-      "bom_value": "XT60PW-M (Male)",
-      "other_source": "STEP/GLB mesh is XT60PW-F (Female)",
-      "resolution": "Kept BOM Value XT60PW-M for display"
-    },
-    {
-      "type": "BOM Value vs Robu URL (PCB-005 4.7uF vs 4.7nF)",
-      "reference": "C_0603 group",
-      "bom_value": "4.7uF",
-      "other_source": "BOM Col H URL points to tcc0603x7r472k251ct (4.7nF); Procurement PR-072 has 0603X475K160NT (4.7uF)",
-      "resolution": "Kept BOM Value 4.7uF; left MPN empty due to conflict"
-    },
-    {
-      "type": "BOM Value vs Robu URL (PCB-067 0402 vs 0603)",
-      "reference": "HX711 20k resistors",
-      "bom_value": "20k (R_0402)",
-      "other_source": "BOM Col H URL has rt0603brd0720kl (0603); Procurement PR-075 & GLB have RT0402BRD0720KL (0402)",
-      "resolution": "Used 0402 footprint from BOM Col E & GLB, MPN RT0402BRD0720KL"
-    },
-    {
-      "type": "BOM Value vs Robu URL (PCB-077, PCB-081, PCB-084)",
-      "reference": "R_0603 group",
-      "bom_value": "60R / 5K / 700R",
-      "other_source": "BOM URLs point to 60.4R / 5.1K / 620R",
-      "resolution": "Kept BOM Value 60R / 5K / 700R; left ambiguous MPNs empty for 5K/700R"
-    },
-    {
-      "type": "BOM/Schematic vs GLB Quantity Mismatches",
-      "reference": "D_SOD-882, C_1206, BZT52C15_RHG (D5)",
-      "bom_value": "PESD3V3S1UL QTY=1; C_1206 QTY=6; BZT52C15_RHG QTY=1",
-      "other_source": "GLB has 3 D_SOD-882 (C238, C243, C245), 7 C_1206 (incl C155), and 0 SOD-123 (D5 missing from STEP/GLB)",
-      "resolution": "Mapped C238->D8; left C243, C245, C155 flagged in report"
-    },
-    {
-      "type": "Existing build_assembly_data.py Side Classification Bug (C070, C093)",
-      "reference": "J18 (C070), C093",
-      "bom_value": "Top side in GLB (z=[1.49, 7.10] mm)",
-      "other_source": "Existing parts.json / assembly-steps.json put C070 and C093 in Step 1 (bottom) because build_assembly_data.py ignored GLB node rotations",
-      "resolution": "Preserved step order per scope rule; placed pads on actual GLB top surface in pads.json and flagged in report"
-    },
-    {
-      "type": "Missing KiCad Designator Column & Missing .kicad_pcb",
-      "reference": "180+ passives / 14 multi-instance connectors/LEDs",
-      "bom_value": "DAQ board BOM Col B (PCB designation) is completely empty",
-      "other_source": ".kicad_pcb and .kicad_sch files are not present in project or uploads",
-      "resolution": "Left unresolvable references/values empty instead of inventing values"
-    }
-  ],
-  "unresolved_parts": [
-    {
-      "id": "C003",
-      "display_reference": "J25-J27",
-      "raw_fp": "S4B-PH-SM4-TB--3DModel-STEP-56544",
-      "side": "top",
-      "reason": "Multiple identical-footprint parts; exact reference requires .kicad_pcb",
-      "candidate_references": [
-        "J25",
-        "J26",
-        "J27"
-      ]
+      "reference": "U5",
+      "xy_error_mm": 0.518,
+      "threshold_mm": 0.3
     },
     {
       "id": "C013",
-      "display_reference": "J25-J27",
-      "raw_fp": "S4B-PH-SM4-TB--3DModel-STEP-56544",
-      "side": "bottom",
-      "reason": "Multiple identical-footprint parts; exact reference requires .kicad_pcb",
-      "candidate_references": [
-        "J25",
-        "J26",
-        "J27"
-      ]
+      "reference": "J27",
+      "xy_error_mm": 0.428,
+      "threshold_mm": 0.3
+    },
+    {
+      "id": "C014",
+      "reference": "J28",
+      "xy_error_mm": 0.664,
+      "threshold_mm": 0.3
     },
     {
       "id": "C015",
-      "display_reference": "J25-J27",
-      "raw_fp": "S4B-PH-SM4-TB--3DModel-STEP-56544",
-      "side": "bottom",
-      "reason": "Multiple identical-footprint parts; exact reference requires .kicad_pcb",
-      "candidate_references": [
-        "J25",
-        "J26",
-        "J27"
-      ]
+      "reference": "J26",
+      "xy_error_mm": 0.846,
+      "threshold_mm": 0.3
     },
     {
-      "id": "C017",
-      "display_reference": "R (C017)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "id": "C016",
+      "reference": "Y1",
+      "xy_error_mm": 0.54,
+      "threshold_mm": 0.3
     },
     {
       "id": "C018",
-      "display_reference": "R (C018)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C019",
-      "display_reference": "C (C019)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C020",
-      "display_reference": "C (C020)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R86",
+      "xy_error_mm": 0.614,
+      "threshold_mm": 0.3
     },
     {
       "id": "C021",
-      "display_reference": "R (C021)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C022",
-      "display_reference": "C (C022)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R28",
+      "xy_error_mm": 0.473,
+      "threshold_mm": 0.3
     },
     {
       "id": "C023",
-      "display_reference": "R (C023)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R13",
+      "xy_error_mm": 0.689,
+      "threshold_mm": 0.3
     },
     {
       "id": "C024",
-      "display_reference": "R (C024)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R38",
+      "xy_error_mm": 0.359,
+      "threshold_mm": 0.3
     },
     {
       "id": "C025",
-      "display_reference": "C (C025)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C19",
+      "xy_error_mm": 0.481,
+      "threshold_mm": 0.3
+    },
+    {
+      "id": "C026",
+      "reference": "Q1",
+      "xy_error_mm": 0.764,
+      "threshold_mm": 0.3
     },
     {
       "id": "C027",
-      "display_reference": "R (C027)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R26",
+      "xy_error_mm": 0.696,
+      "threshold_mm": 0.3
     },
     {
       "id": "C028",
-      "display_reference": "R (C028)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R78",
+      "xy_error_mm": 0.746,
+      "threshold_mm": 0.3
+    },
+    {
+      "id": "C029",
+      "reference": "Q2",
+      "xy_error_mm": 0.745,
+      "threshold_mm": 0.3
     },
     {
       "id": "C030",
-      "display_reference": "R (C030)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R90",
+      "xy_error_mm": 0.759,
+      "threshold_mm": 0.3
     },
     {
       "id": "C031",
-      "display_reference": "R (C031)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C032",
-      "display_reference": "D7/D9/D14",
-      "raw_fp": "LED_0805_2012Metric",
-      "side": "top",
-      "reason": "Multiple identical-footprint parts; exact reference requires .kicad_pcb",
-      "candidate_references": [
-        "D7",
-        "D9",
-        "D14"
-      ]
+      "reference": "FB1",
+      "xy_error_mm": 0.602,
+      "threshold_mm": 0.3
     },
     {
       "id": "C033",
-      "display_reference": "C (C033)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C034",
-      "display_reference": "R (C034)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C31",
+      "xy_error_mm": 0.708,
+      "threshold_mm": 0.3
     },
     {
       "id": "C036",
-      "display_reference": "R (C036)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C037",
-      "display_reference": "C78-C80",
-      "raw_fp": "C_1206_3216Metric",
-      "side": "top",
-      "reason": "Multiple identical-footprint parts; exact reference requires .kicad_pcb",
-      "candidate_references": [
-        "C78",
-        "C79",
-        "C80"
-      ]
-    },
-    {
-      "id": "C038",
-      "display_reference": "R (C038)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "F1",
+      "xy_error_mm": 0.738,
+      "threshold_mm": 0.3
     },
     {
       "id": "C039",
-      "display_reference": "C (C039)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C81",
+      "xy_error_mm": 0.434,
+      "threshold_mm": 0.3
     },
     {
       "id": "C040",
-      "display_reference": "R (C040)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R63",
+      "xy_error_mm": 0.426,
+      "threshold_mm": 0.3
     },
     {
       "id": "C041",
-      "display_reference": "C (C041)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C64",
+      "xy_error_mm": 0.343,
+      "threshold_mm": 0.3
     },
     {
       "id": "C042",
-      "display_reference": "R (C042)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R3",
+      "xy_error_mm": 0.594,
+      "threshold_mm": 0.3
+    },
+    {
+      "id": "C043",
+      "reference": "U12",
+      "xy_error_mm": 0.383,
+      "threshold_mm": 0.3
     },
     {
       "id": "C045",
-      "display_reference": "C (C045)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C046",
-      "display_reference": "C (C046)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C11",
+      "xy_error_mm": 0.478,
+      "threshold_mm": 0.3
     },
     {
       "id": "C047",
-      "display_reference": "C (C047)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C048",
-      "display_reference": "R (C048)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C23",
+      "xy_error_mm": 0.682,
+      "threshold_mm": 0.3
     },
     {
       "id": "C049",
-      "display_reference": "R (C049)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R46",
+      "xy_error_mm": 0.337,
+      "threshold_mm": 0.3
     },
     {
       "id": "C050",
-      "display_reference": "R (C050)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R80",
+      "xy_error_mm": 0.659,
+      "threshold_mm": 0.3
     },
     {
       "id": "C051",
-      "display_reference": "C (C051)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C29",
+      "xy_error_mm": 0.75,
+      "threshold_mm": 0.3
     },
     {
       "id": "C052",
-      "display_reference": "R (C052)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R53",
+      "xy_error_mm": 0.451,
+      "threshold_mm": 0.3
     },
     {
       "id": "C053",
-      "display_reference": "R (C053)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "FB3",
+      "xy_error_mm": 0.649,
+      "threshold_mm": 0.3
     },
     {
       "id": "C054",
-      "display_reference": "C (C054)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C14",
+      "xy_error_mm": 0.552,
+      "threshold_mm": 0.3
+    },
+    {
+      "id": "C055",
+      "reference": "U4",
+      "xy_error_mm": 0.713,
+      "threshold_mm": 0.3
     },
     {
       "id": "C056",
-      "display_reference": "R (C056)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R64",
+      "xy_error_mm": 0.416,
+      "threshold_mm": 0.3
     },
     {
-      "id": "C059",
-      "display_reference": "R (C059)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "id": "C058",
+      "reference": "D4",
+      "xy_error_mm": 0.6,
+      "threshold_mm": 0.3
     },
     {
       "id": "C060",
-      "display_reference": "J2-J5",
-      "raw_fp": "PinHeader_1x01_P2.54mm_Vertical",
-      "side": "top",
-      "reason": "Multiple identical-footprint parts; exact reference requires .kicad_pcb",
-      "candidate_references": [
-        "J2",
-        "J3",
-        "J4",
-        "J5"
-      ]
-    },
-    {
-      "id": "C061",
-      "display_reference": "C72-C74",
-      "raw_fp": "C_1206_3216Metric",
-      "side": "top",
-      "reason": "Multiple identical-footprint parts; exact reference requires .kicad_pcb",
-      "candidate_references": [
-        "C72",
-        "C73",
-        "C74"
-      ]
+      "reference": "J5",
+      "xy_error_mm": 0.749,
+      "threshold_mm": 0.3
     },
     {
       "id": "C062",
-      "display_reference": "R (C062)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C063",
-      "display_reference": "R (C063)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R18",
+      "xy_error_mm": 0.667,
+      "threshold_mm": 0.3
     },
     {
       "id": "C064",
-      "display_reference": "R20/R21",
-      "raw_fp": "R_0402_1005Metric",
-      "side": "top",
-      "reason": "Multiple identical-footprint parts; exact reference requires .kicad_pcb",
-      "candidate_references": [
-        "R20",
-        "R21"
-      ]
+      "reference": "R20",
+      "xy_error_mm": 0.752,
+      "threshold_mm": 0.3
     },
     {
       "id": "C065",
-      "display_reference": "R (C065)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R32",
+      "xy_error_mm": 0.363,
+      "threshold_mm": 0.3
     },
     {
-      "id": "C066",
-      "display_reference": "D7/D9/D14",
-      "raw_fp": "LED_0805_2012Metric",
-      "side": "top",
-      "reason": "Multiple identical-footprint parts; exact reference requires .kicad_pcb",
-      "candidate_references": [
-        "D7",
-        "D9",
-        "D14"
-      ]
-    },
-    {
-      "id": "C068",
-      "display_reference": "R (C068)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C069",
-      "display_reference": "R (C069)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "id": "C070",
+      "reference": "J18",
+      "xy_error_mm": 3.749,
+      "threshold_mm": 0.3
     },
     {
       "id": "C071",
-      "display_reference": "R (C071)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R33",
+      "xy_error_mm": 0.363,
+      "threshold_mm": 0.3
     },
     {
       "id": "C072",
-      "display_reference": "R (C072)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R31",
+      "xy_error_mm": 0.364,
+      "threshold_mm": 0.3
     },
     {
       "id": "C073",
-      "display_reference": "C (C073)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C60",
+      "xy_error_mm": 0.319,
+      "threshold_mm": 0.3
     },
     {
       "id": "C074",
-      "display_reference": "R (C074)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R47",
+      "xy_error_mm": 0.329,
+      "threshold_mm": 0.3
     },
     {
       "id": "C075",
-      "display_reference": "R10/R11",
-      "raw_fp": "R_0402_1005Metric",
-      "side": "top",
-      "reason": "Multiple identical-footprint parts; exact reference requires .kicad_pcb",
-      "candidate_references": [
-        "R10",
-        "R11"
-      ]
+      "reference": "R10",
+      "xy_error_mm": 0.766,
+      "threshold_mm": 0.3
     },
     {
       "id": "C076",
-      "display_reference": "R (C076)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C077",
-      "display_reference": "R (C077)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R35",
+      "xy_error_mm": 0.338,
+      "threshold_mm": 0.3
     },
     {
       "id": "C078",
-      "display_reference": "C (C078)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C15",
+      "xy_error_mm": 0.503,
+      "threshold_mm": 0.3
     },
     {
       "id": "C079",
-      "display_reference": "R (C079)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R58",
+      "xy_error_mm": 0.404,
+      "threshold_mm": 0.3
     },
     {
       "id": "C080",
-      "display_reference": "C (C080)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C9",
+      "xy_error_mm": 0.493,
+      "threshold_mm": 0.3
     },
     {
       "id": "C081",
-      "display_reference": "R (C081)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R79",
+      "xy_error_mm": 0.526,
+      "threshold_mm": 0.3
+    },
+    {
+      "id": "C082",
+      "reference": "U10",
+      "xy_error_mm": 0.306,
+      "threshold_mm": 0.25
     },
     {
       "id": "C083",
-      "display_reference": "C (C083)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C37",
+      "xy_error_mm": 0.711,
+      "threshold_mm": 0.3
     },
     {
       "id": "C084",
-      "display_reference": "C (C084)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C34",
+      "xy_error_mm": 0.729,
+      "threshold_mm": 0.3
     },
     {
-      "id": "C086",
-      "display_reference": "C (C086)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C087",
-      "display_reference": "R (C087)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "id": "C088",
+      "reference": "U2",
+      "xy_error_mm": 0.562,
+      "threshold_mm": 0.3
     },
     {
       "id": "C089",
-      "display_reference": "R (C089)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R97",
+      "xy_error_mm": 0.465,
+      "threshold_mm": 0.3
     },
     {
-      "id": "C091",
-      "display_reference": "C (C091)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "id": "C090",
+      "reference": "Y2",
+      "xy_error_mm": 0.303,
+      "threshold_mm": 0.3
     },
     {
       "id": "C092",
-      "display_reference": "C (C092)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C18",
+      "xy_error_mm": 0.465,
+      "threshold_mm": 0.3
     },
     {
       "id": "C093",
-      "display_reference": "J11/13/23/24",
-      "raw_fp": "S3B-PH-SM4-TB--3DModel-STEP-269445",
-      "side": "bottom",
-      "reason": "Multiple identical-footprint parts; exact reference requires .kicad_pcb",
-      "candidate_references": [
-        "J11",
-        "J13",
-        "J23",
-        "J24"
-      ]
+      "reference": "J23",
+      "xy_error_mm": 3.584,
+      "threshold_mm": 0.3
     },
     {
-      "id": "C095",
-      "display_reference": "C (C095)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "id": "C094",
+      "reference": "U6",
+      "xy_error_mm": 0.698,
+      "threshold_mm": 0.3
     },
     {
       "id": "C096",
-      "display_reference": "C (C096)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C86",
+      "xy_error_mm": 0.754,
+      "threshold_mm": 0.3
     },
     {
-      "id": "C097",
-      "display_reference": "C (C097)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C098",
-      "display_reference": "C (C098)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C099",
-      "display_reference": "C (C099)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C101",
-      "display_reference": "R (C101)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "id": "C100",
+      "reference": "J1",
+      "xy_error_mm": 0.78,
+      "threshold_mm": 0.125
     },
     {
       "id": "C102",
-      "display_reference": "C (C102)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C39",
+      "xy_error_mm": 0.732,
+      "threshold_mm": 0.3
     },
     {
       "id": "C103",
-      "display_reference": "R16/R17",
-      "raw_fp": "R_0402_1005Metric",
-      "side": "top",
-      "reason": "Multiple identical-footprint parts; exact reference requires .kicad_pcb",
-      "candidate_references": [
-        "R16",
-        "R17"
-      ]
+      "reference": "R16",
+      "xy_error_mm": 0.751,
+      "threshold_mm": 0.3
     },
     {
       "id": "C104",
-      "display_reference": "R (C104)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R14",
+      "xy_error_mm": 0.669,
+      "threshold_mm": 0.3
     },
     {
       "id": "C105",
-      "display_reference": "R (C105)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R12",
+      "xy_error_mm": 0.683,
+      "threshold_mm": 0.3
     },
     {
       "id": "C106",
-      "display_reference": "C (C106)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C107",
-      "display_reference": "C (C107)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C85",
+      "xy_error_mm": 0.732,
+      "threshold_mm": 0.3
     },
     {
       "id": "C109",
-      "display_reference": "R (C109)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R24",
+      "xy_error_mm": 0.61,
+      "threshold_mm": 0.3
     },
     {
       "id": "C110",
-      "display_reference": "C (C110)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C111",
-      "display_reference": "C (C111)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C6",
+      "xy_error_mm": 0.602,
+      "threshold_mm": 0.3
     },
     {
       "id": "C112",
-      "display_reference": "C (C112)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C69",
+      "xy_error_mm": 0.515,
+      "threshold_mm": 0.3
     },
     {
       "id": "C113",
-      "display_reference": "C (C113)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C65",
+      "xy_error_mm": 0.363,
+      "threshold_mm": 0.3
     },
     {
       "id": "C114",
-      "display_reference": "R (C114)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R92",
+      "xy_error_mm": 0.55,
+      "threshold_mm": 0.3
     },
     {
       "id": "C115",
-      "display_reference": "C (C115)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C32",
+      "xy_error_mm": 0.716,
+      "threshold_mm": 0.3
     },
     {
       "id": "C116",
-      "display_reference": "R (C116)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C117",
-      "display_reference": "C (C117)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R82",
+      "xy_error_mm": 0.746,
+      "threshold_mm": 0.3
     },
     {
       "id": "C118",
-      "display_reference": "C (C118)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C119",
-      "display_reference": "R (C119)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C61",
+      "xy_error_mm": 0.309,
+      "threshold_mm": 0.3
     },
     {
       "id": "C120",
-      "display_reference": "R (C120)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R45",
+      "xy_error_mm": 0.311,
+      "threshold_mm": 0.3
     },
     {
       "id": "C121",
-      "display_reference": "J2-J5",
-      "raw_fp": "PinHeader_1x01_P2.54mm_Vertical",
-      "side": "top",
-      "reason": "Multiple identical-footprint parts; exact reference requires .kicad_pcb",
-      "candidate_references": [
-        "J2",
-        "J3",
-        "J4",
-        "J5"
-      ]
-    },
-    {
-      "id": "C122",
-      "display_reference": "C (C122)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "J3",
+      "xy_error_mm": 0.676,
+      "threshold_mm": 0.3
     },
     {
       "id": "C124",
-      "display_reference": "C (C124)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C92",
+      "xy_error_mm": 0.777,
+      "threshold_mm": 0.3
     },
     {
       "id": "C125",
-      "display_reference": "C (C125)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C36",
+      "xy_error_mm": 0.762,
+      "threshold_mm": 0.3
     },
     {
       "id": "C126",
-      "display_reference": "R (C126)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "FB2",
+      "xy_error_mm": 0.347,
+      "threshold_mm": 0.3
     },
     {
       "id": "C127",
-      "display_reference": "C (C127)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C70",
+      "xy_error_mm": 0.502,
+      "threshold_mm": 0.3
     },
     {
       "id": "C128",
-      "display_reference": "R (C128)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R19",
+      "xy_error_mm": 0.666,
+      "threshold_mm": 0.3
     },
     {
       "id": "C129",
-      "display_reference": "R (C129)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R29",
+      "xy_error_mm": 0.477,
+      "threshold_mm": 0.3
     },
     {
       "id": "C130",
-      "display_reference": "R (C130)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C131",
-      "display_reference": "R (C131)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R48",
+      "xy_error_mm": 0.301,
+      "threshold_mm": 0.3
     },
     {
       "id": "C132",
-      "display_reference": "C (C132)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C91",
+      "xy_error_mm": 0.525,
+      "threshold_mm": 0.3
+    },
+    {
+      "id": "C133",
+      "reference": "J17",
+      "xy_error_mm": 5.273,
+      "threshold_mm": 0.3
     },
     {
       "id": "C134",
-      "display_reference": "R (C134)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C135",
-      "display_reference": "C (C135)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R94",
+      "xy_error_mm": 0.435,
+      "threshold_mm": 0.3
     },
     {
       "id": "C136",
-      "display_reference": "R (C136)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R96",
+      "xy_error_mm": 0.442,
+      "threshold_mm": 0.3
     },
     {
-      "id": "C138",
-      "display_reference": "C (C138)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "id": "C137",
+      "reference": "J21",
+      "xy_error_mm": 4.408,
+      "threshold_mm": 0.3
     },
     {
       "id": "C139",
-      "display_reference": "C (C139)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C33",
+      "xy_error_mm": 0.735,
+      "threshold_mm": 0.3
     },
     {
       "id": "C140",
-      "display_reference": "C (C140)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C141",
-      "display_reference": "C (C141)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C142",
-      "display_reference": "D7/D9/D14",
-      "raw_fp": "LED_0805_2012Metric",
-      "side": "top",
-      "reason": "Multiple identical-footprint parts; exact reference requires .kicad_pcb",
-      "candidate_references": [
-        "D7",
-        "D9",
-        "D14"
-      ]
+      "reference": "C38",
+      "xy_error_mm": 0.738,
+      "threshold_mm": 0.3
     },
     {
       "id": "C143",
-      "display_reference": "R (C143)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R84",
+      "xy_error_mm": 0.749,
+      "threshold_mm": 0.3
     },
     {
       "id": "C144",
-      "display_reference": "R10/R11",
-      "raw_fp": "R_0402_1005Metric",
-      "side": "top",
-      "reason": "Multiple identical-footprint parts; exact reference requires .kicad_pcb",
-      "candidate_references": [
-        "R10",
-        "R11"
-      ]
+      "reference": "R11",
+      "xy_error_mm": 0.769,
+      "threshold_mm": 0.3
     },
     {
-      "id": "C145",
-      "display_reference": "R (C145)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C146",
-      "display_reference": "C78-C80",
-      "raw_fp": "C_1206_3216Metric",
-      "side": "top",
-      "reason": "Multiple identical-footprint parts; exact reference requires .kicad_pcb",
-      "candidate_references": [
-        "C78",
-        "C79",
-        "C80"
-      ]
-    },
-    {
-      "id": "C147",
-      "display_reference": "R (C147)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C148",
-      "display_reference": "C (C148)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "id": "C149",
+      "reference": "C1",
+      "xy_error_mm": 0.584,
+      "threshold_mm": 0.3
     },
     {
       "id": "C150",
-      "display_reference": "C (C150)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C151",
-      "display_reference": "R (C151)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C13",
+      "xy_error_mm": 0.581,
+      "threshold_mm": 0.3
     },
     {
       "id": "C152",
-      "display_reference": "C (C152)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C41",
+      "xy_error_mm": 0.761,
+      "threshold_mm": 0.3
     },
     {
       "id": "C153",
-      "display_reference": "R (C153)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R44",
+      "xy_error_mm": 0.75,
+      "threshold_mm": 0.3
+    },
+    {
+      "id": "C154",
+      "reference": "BZ1",
+      "xy_error_mm": 3.631,
+      "threshold_mm": 0.3
     },
     {
       "id": "C155",
-      "display_reference": "C1206 (C155)",
-      "raw_fp": "C_1206_3216Metric",
-      "side": "top",
-      "reason": "Multiple identical-footprint parts; exact reference requires .kicad_pcb",
-      "candidate_references": []
+      "reference": "C88",
+      "xy_error_mm": 0.433,
+      "threshold_mm": 0.3
     },
     {
       "id": "C156",
-      "display_reference": "R20/R21",
-      "raw_fp": "R_0402_1005Metric",
-      "side": "top",
-      "reason": "Multiple identical-footprint parts; exact reference requires .kicad_pcb",
-      "candidate_references": [
-        "R20",
-        "R21"
-      ]
+      "reference": "R21",
+      "xy_error_mm": 0.751,
+      "threshold_mm": 0.3
     },
     {
       "id": "C158",
-      "display_reference": "C (C158)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C68",
+      "xy_error_mm": 0.397,
+      "threshold_mm": 0.3
+    },
+    {
+      "id": "C159",
+      "reference": "U1",
+      "xy_error_mm": 0.528,
+      "threshold_mm": 0.25
     },
     {
       "id": "C161",
-      "display_reference": "R (C161)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C162",
-      "display_reference": "R (C162)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R51",
+      "xy_error_mm": 0.352,
+      "threshold_mm": 0.3
     },
     {
       "id": "C163",
-      "display_reference": "R (C163)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R36",
+      "xy_error_mm": 0.428,
+      "threshold_mm": 0.3
     },
     {
       "id": "C164",
-      "display_reference": "R (C164)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C165",
-      "display_reference": "C (C165)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R23",
+      "xy_error_mm": 0.542,
+      "threshold_mm": 0.3
     },
     {
       "id": "C166",
-      "display_reference": "R (C166)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R27",
+      "xy_error_mm": 0.599,
+      "threshold_mm": 0.3
     },
     {
       "id": "C167",
-      "display_reference": "R (C167)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R25",
+      "xy_error_mm": 0.606,
+      "threshold_mm": 0.3
     },
     {
       "id": "C168",
-      "display_reference": "C (C168)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C12",
+      "xy_error_mm": 0.571,
+      "threshold_mm": 0.3
     },
     {
       "id": "C169",
-      "display_reference": "C (C169)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C16",
+      "xy_error_mm": 0.45,
+      "threshold_mm": 0.3
     },
     {
       "id": "C170",
-      "display_reference": "C (C170)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C67",
+      "xy_error_mm": 0.362,
+      "threshold_mm": 0.3
     },
     {
       "id": "C171",
-      "display_reference": "R (C171)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R91",
+      "xy_error_mm": 0.56,
+      "threshold_mm": 0.3
     },
     {
       "id": "C172",
-      "display_reference": "C (C172)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C173",
-      "display_reference": "R (C173)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C47",
+      "xy_error_mm": 0.577,
+      "threshold_mm": 0.3
     },
     {
       "id": "C174",
-      "display_reference": "J2-J5",
-      "raw_fp": "PinHeader_1x01_P2.54mm_Vertical",
-      "side": "top",
-      "reason": "Multiple identical-footprint parts; exact reference requires .kicad_pcb",
-      "candidate_references": [
-        "J2",
-        "J3",
-        "J4",
-        "J5"
-      ]
-    },
-    {
-      "id": "C175",
-      "display_reference": "C (C175)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "J2",
+      "xy_error_mm": 0.701,
+      "threshold_mm": 0.3
     },
     {
       "id": "C176",
-      "display_reference": "C (C176)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C20",
+      "xy_error_mm": 0.555,
+      "threshold_mm": 0.3
     },
     {
       "id": "C177",
-      "display_reference": "R (C177)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R34",
+      "xy_error_mm": 0.363,
+      "threshold_mm": 0.3
     },
     {
       "id": "C178",
-      "display_reference": "R (C178)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R89",
+      "xy_error_mm": 0.601,
+      "threshold_mm": 0.3
     },
     {
       "id": "C179",
-      "display_reference": "R (C179)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R77",
+      "xy_error_mm": 0.602,
+      "threshold_mm": 0.3
     },
     {
       "id": "C180",
-      "display_reference": "R (C180)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R75",
+      "xy_error_mm": 0.602,
+      "threshold_mm": 0.3
     },
     {
       "id": "C181",
-      "display_reference": "R16/R17",
-      "raw_fp": "R_0402_1005Metric",
-      "side": "top",
-      "reason": "Multiple identical-footprint parts; exact reference requires .kicad_pcb",
-      "candidate_references": [
-        "R16",
-        "R17"
-      ]
+      "reference": "R17",
+      "xy_error_mm": 0.752,
+      "threshold_mm": 0.3
     },
     {
       "id": "C182",
-      "display_reference": "C (C182)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C183",
-      "display_reference": "R (C183)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C35",
+      "xy_error_mm": 0.689,
+      "threshold_mm": 0.3
     },
     {
       "id": "C184",
-      "display_reference": "C (C184)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C10",
+      "xy_error_mm": 0.483,
+      "threshold_mm": 0.3
     },
     {
       "id": "C185",
-      "display_reference": "R (C185)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R52",
+      "xy_error_mm": 0.445,
+      "threshold_mm": 0.3
     },
     {
       "id": "C186",
-      "display_reference": "R (C186)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R49",
+      "xy_error_mm": 0.357,
+      "threshold_mm": 0.3
+    },
+    {
+      "id": "C187",
+      "reference": "Q3",
+      "xy_error_mm": 0.741,
+      "threshold_mm": 0.3
     },
     {
       "id": "C188",
-      "display_reference": "R (C188)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R37",
+      "xy_error_mm": 0.441,
+      "threshold_mm": 0.3
     },
     {
-      "id": "C189",
-      "display_reference": "C (C189)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C191",
-      "display_reference": "C (C191)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "id": "C190",
+      "reference": "J7",
+      "xy_error_mm": 6.559,
+      "threshold_mm": 0.3
     },
     {
       "id": "C192",
-      "display_reference": "R (C192)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R95",
+      "xy_error_mm": 0.456,
+      "threshold_mm": 0.3
     },
     {
       "id": "C193",
-      "display_reference": "R (C193)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R105",
+      "xy_error_mm": 0.701,
+      "threshold_mm": 0.3
     },
     {
       "id": "C194",
-      "display_reference": "C (C194)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C40",
+      "xy_error_mm": 0.684,
+      "threshold_mm": 0.3
     },
     {
       "id": "C195",
-      "display_reference": "C (C195)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C59",
+      "xy_error_mm": 0.328,
+      "threshold_mm": 0.3
     },
     {
       "id": "C196",
-      "display_reference": "R (C196)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R76",
+      "xy_error_mm": 0.602,
+      "threshold_mm": 0.3
     },
     {
       "id": "C197",
-      "display_reference": "C (C197)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C42",
+      "xy_error_mm": 0.724,
+      "threshold_mm": 0.3
     },
     {
       "id": "C198",
-      "display_reference": "R (C198)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C199",
-      "display_reference": "C (C199)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R4",
+      "xy_error_mm": 0.538,
+      "threshold_mm": 0.3
     },
     {
       "id": "C200",
-      "display_reference": "R (C200)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C201",
-      "display_reference": "C72-C74",
-      "raw_fp": "C_1206_3216Metric",
-      "side": "top",
-      "reason": "Multiple identical-footprint parts; exact reference requires .kicad_pcb",
-      "candidate_references": [
-        "C72",
-        "C73",
-        "C74"
-      ]
+      "reference": "R30",
+      "xy_error_mm": 0.432,
+      "threshold_mm": 0.3
     },
     {
       "id": "C202",
-      "display_reference": "C (C202)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C21",
+      "xy_error_mm": 0.528,
+      "threshold_mm": 0.3
     },
     {
       "id": "C203",
-      "display_reference": "C (C203)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C7",
+      "xy_error_mm": 0.568,
+      "threshold_mm": 0.3
     },
     {
       "id": "C204",
-      "display_reference": "C (C204)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C90",
+      "xy_error_mm": 0.565,
+      "threshold_mm": 0.3
     },
     {
       "id": "C205",
-      "display_reference": "R (C205)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R15",
+      "xy_error_mm": 0.671,
+      "threshold_mm": 0.3
     },
     {
       "id": "C206",
-      "display_reference": "R (C206)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R61",
+      "xy_error_mm": 0.385,
+      "threshold_mm": 0.3
     },
     {
       "id": "C207",
-      "display_reference": "C (C207)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C49",
+      "xy_error_mm": 0.326,
+      "threshold_mm": 0.3
     },
     {
-      "id": "C208",
-      "display_reference": "C (C208)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C209",
-      "display_reference": "C (C209)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "id": "C210",
+      "reference": "U7",
+      "xy_error_mm": 0.699,
+      "threshold_mm": 0.3
     },
     {
       "id": "C211",
-      "display_reference": "C (C211)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C66",
+      "xy_error_mm": 0.405,
+      "threshold_mm": 0.3
     },
     {
       "id": "C212",
-      "display_reference": "R1/R2",
-      "raw_fp": "R_0402_1005Metric",
-      "side": "top",
-      "reason": "Multiple identical-footprint parts; exact reference requires .kicad_pcb",
-      "candidate_references": [
-        "R1",
-        "R2"
-      ]
+      "reference": "R2",
+      "xy_error_mm": 0.548,
+      "threshold_mm": 0.3
     },
     {
       "id": "C213",
-      "display_reference": "R (C213)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R9",
+      "xy_error_mm": 0.678,
+      "threshold_mm": 0.3
     },
     {
       "id": "C214",
-      "display_reference": "C (C214)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C28",
+      "xy_error_mm": 0.74,
+      "threshold_mm": 0.3
     },
     {
       "id": "C215",
-      "display_reference": "R (C215)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R5",
+      "xy_error_mm": 0.639,
+      "threshold_mm": 0.3
     },
     {
       "id": "C216",
-      "display_reference": "J2-J5",
-      "raw_fp": "PinHeader_1x01_P2.54mm_Vertical",
-      "side": "top",
-      "reason": "Multiple identical-footprint parts; exact reference requires .kicad_pcb",
-      "candidate_references": [
-        "J2",
-        "J3",
-        "J4",
-        "J5"
-      ]
+      "reference": "J4",
+      "xy_error_mm": 0.725,
+      "threshold_mm": 0.3
     },
     {
       "id": "C217",
-      "display_reference": "R (C217)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R6",
+      "xy_error_mm": 0.734,
+      "threshold_mm": 0.3
     },
     {
       "id": "C219",
-      "display_reference": "R (C219)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C220",
-      "display_reference": "C72-C74",
-      "raw_fp": "C_1206_3216Metric",
-      "side": "top",
-      "reason": "Multiple identical-footprint parts; exact reference requires .kicad_pcb",
-      "candidate_references": [
-        "C72",
-        "C73",
-        "C74"
-      ]
-    },
-    {
-      "id": "C221",
-      "display_reference": "R (C221)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C222",
-      "display_reference": "C (C222)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R7",
+      "xy_error_mm": 0.68,
+      "threshold_mm": 0.3
     },
     {
       "id": "C223",
-      "display_reference": "R1/R2",
-      "raw_fp": "R_0402_1005Metric",
-      "side": "top",
-      "reason": "Multiple identical-footprint parts; exact reference requires .kicad_pcb",
-      "candidate_references": [
-        "R1",
-        "R2"
-      ]
+      "reference": "R1",
+      "xy_error_mm": 0.577,
+      "threshold_mm": 0.3
     },
     {
       "id": "C225",
-      "display_reference": "C (C225)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C8",
+      "xy_error_mm": 0.512,
+      "threshold_mm": 0.3
     },
     {
       "id": "C226",
-      "display_reference": "R (C226)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C227",
-      "display_reference": "C78-C80",
-      "raw_fp": "C_1206_3216Metric",
-      "side": "top",
-      "reason": "Multiple identical-footprint parts; exact reference requires .kicad_pcb",
-      "candidate_references": [
-        "C78",
-        "C79",
-        "C80"
-      ]
+      "reference": "R50",
+      "xy_error_mm": 0.339,
+      "threshold_mm": 0.3
     },
     {
       "id": "C228",
-      "display_reference": "R (C228)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R54",
+      "xy_error_mm": 0.351,
+      "threshold_mm": 0.3
     },
     {
       "id": "C229",
-      "display_reference": "R (C229)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R103",
+      "xy_error_mm": 0.768,
+      "threshold_mm": 0.3
     },
     {
       "id": "C230",
-      "display_reference": "C (C230)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C17",
+      "xy_error_mm": 0.45,
+      "threshold_mm": 0.3
     },
     {
       "id": "C231",
-      "display_reference": "C (C231)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C232",
-      "display_reference": "C (C232)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C30",
+      "xy_error_mm": 0.735,
+      "threshold_mm": 0.3
     },
     {
       "id": "C233",
-      "display_reference": "R (C233)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R87",
+      "xy_error_mm": 0.49,
+      "threshold_mm": 0.3
     },
     {
       "id": "C234",
-      "display_reference": "R (C234)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C235",
-      "display_reference": "C (C235)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
-    },
-    {
-      "id": "C236",
-      "display_reference": "R (C236)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R93",
+      "xy_error_mm": 0.457,
+      "threshold_mm": 0.3
     },
     {
       "id": "C237",
-      "display_reference": "R (C237)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "top",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R81",
+      "xy_error_mm": 0.761,
+      "threshold_mm": 0.3
+    },
+    {
+      "id": "C238",
+      "reference": "D8",
+      "xy_error_mm": 0.601,
+      "threshold_mm": 0.3
     },
     {
       "id": "C239",
-      "display_reference": "R (C239)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "bottom",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R104",
+      "xy_error_mm": 0.768,
+      "threshold_mm": 0.3
     },
     {
       "id": "C240",
-      "display_reference": "R (C240)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "bottom",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R98",
+      "xy_error_mm": 0.496,
+      "threshold_mm": 0.3
     },
     {
       "id": "C241",
-      "display_reference": "C (C241)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "bottom",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C89",
+      "xy_error_mm": 0.497,
+      "threshold_mm": 0.3
     },
     {
       "id": "C242",
-      "display_reference": "C (C242)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "bottom",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C82",
+      "xy_error_mm": 0.527,
+      "threshold_mm": 0.3
     },
     {
       "id": "C243",
-      "display_reference": "D-ESD (C243)",
-      "raw_fp": "D_SOD-882",
-      "side": "bottom",
-      "reason": "Multiple identical-footprint parts; exact reference requires .kicad_pcb",
-      "candidate_references": []
+      "reference": "D10",
+      "xy_error_mm": 0.712,
+      "threshold_mm": 0.3
     },
     {
       "id": "C244",
-      "display_reference": "J11/13/23/24",
-      "raw_fp": "S3B-PH-SM4-TB--3DModel-STEP-269445",
-      "side": "bottom",
-      "reason": "Multiple identical-footprint parts; exact reference requires .kicad_pcb",
-      "candidate_references": [
-        "J11",
-        "J13",
-        "J23",
-        "J24"
-      ]
+      "reference": "J24",
+      "xy_error_mm": 3.584,
+      "threshold_mm": 0.3
     },
     {
       "id": "C245",
-      "display_reference": "D-ESD (C245)",
-      "raw_fp": "D_SOD-882",
-      "side": "bottom",
-      "reason": "Multiple identical-footprint parts; exact reference requires .kicad_pcb",
-      "candidate_references": []
+      "reference": "D11",
+      "xy_error_mm": 0.782,
+      "threshold_mm": 0.3
     },
     {
       "id": "C246",
-      "display_reference": "C (C246)",
-      "raw_fp": "C_0603_1608Metric",
-      "side": "bottom",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "C84",
+      "xy_error_mm": 0.501,
+      "threshold_mm": 0.3
     },
     {
       "id": "C247",
-      "display_reference": "J11/13/23/24",
-      "raw_fp": "S3B-PH-SM4-TB--3DModel-STEP-269445",
-      "side": "bottom",
-      "reason": "Multiple identical-footprint parts; exact reference requires .kicad_pcb",
-      "candidate_references": [
-        "J11",
-        "J13",
-        "J23",
-        "J24"
-      ]
+      "reference": "J11",
+      "xy_error_mm": 3.669,
+      "threshold_mm": 0.3
     },
     {
       "id": "C248",
-      "display_reference": "R (C248)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "bottom",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R101",
+      "xy_error_mm": 0.497,
+      "threshold_mm": 0.3
     },
     {
       "id": "C249",
-      "display_reference": "J11/13/23/24",
-      "raw_fp": "S3B-PH-SM4-TB--3DModel-STEP-269445",
-      "side": "bottom",
-      "reason": "Multiple identical-footprint parts; exact reference requires .kicad_pcb",
-      "candidate_references": [
-        "J11",
-        "J13",
-        "J23",
-        "J24"
-      ]
+      "reference": "J13",
+      "xy_error_mm": 4.518,
+      "threshold_mm": 0.3
+    },
+    {
+      "id": "C250",
+      "reference": "J12",
+      "xy_error_mm": 3.836,
+      "threshold_mm": 0.3
     },
     {
       "id": "C252",
-      "display_reference": "R (C252)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "bottom",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R102",
+      "xy_error_mm": 0.56,
+      "threshold_mm": 0.3
     },
     {
       "id": "C253",
-      "display_reference": "R (C253)",
-      "raw_fp": "R_0603_1608Metric",
-      "side": "bottom",
-      "reason": "DAQ board BOM PCB designation column is empty and .kicad_pcb is missing"
+      "reference": "R22",
+      "xy_error_mm": 0.544,
+      "threshold_mm": 0.3
     }
   ],
-  "pad_alignment_poor_matches": []
+  "unresolved_parts": [],
+  "pad_alignment_poor_matches": [],
+  "bom_vs_kicad_step_conflicts": [
+    "U1: BOM specifies STM32F407VGTx (STM32F407VGT6TR) vs Sheet 1 label STM32F407VETx (kept BOM value).",
+    "U12: BOM Value TJA1051T-3 vs BOM MPN MCP2562-E/SN (kept BOM value + MPN).",
+    "JST Headers: BOM Col E lists JST_GH 1.25mm vs STEP/GLB models S*B-PH-SM4-TB (JST PH 2.0mm).",
+    "J8: BOM Value XT60PW-M vs STEP/GLB mesh XT60PW-F (kept BOM value).",
+    "BOM vs GLB qty: D_SOD-882 BOM=1 (D8) vs GLB=3 (assigned D8, D10, D11); C_1206 BOM=6 vs GLB=7 (assigned C88 to C155); D5 BZT52C15_RHG in BOM/schematic but absent in GLB.",
+    "C070 (J18) and C093 (J23) sit on top side in rotated GLB (z=[1.49, 7.10]mm) while legacy build_assembly_data.py put them in Step 1; step order preserved, part side & pads corrected to top.",
+    "Symmetrical passive arrays inside identical HX711/W5500/MCU blocks assigned 1-to-1 by Hungarian proximity to block targets; exact pin-level net swap verification requires .kicad_pcb."
+  ]
 }

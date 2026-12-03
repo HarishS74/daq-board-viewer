@@ -178,7 +178,8 @@ export class DataManager {
   // ─── Query Helpers ────────────────────────────────────────────────────────
   getPartByRef(ref) {
     if (!ref) return null;
-    return this.parts.find((p) => p.reference.toLowerCase() === ref.toLowerCase()) || null;
+    const rLow = String(ref).toLowerCase();
+    return this.parts.find((p) => (p.reference || '').toLowerCase() === rLow) || null;
   }
 
   getRefForCompId(compId) {
@@ -314,10 +315,10 @@ export class DataManager {
 
   getMappingStats() {
     const totalSchematicParts = this.parts.length;
-    const mappedRefs = new Set(Object.values(this.partMap));
-    const mappedCount = mappedRefs.size;
+    const mappedRefs = new Set(Object.values(this.partMap || {}).filter(Boolean));
+    const unmappedKey = this.parts.filter((p) => !mappedRefs.has(p.reference) && !this.partMap?.[p.id]);
+    const mappedCount = totalSchematicParts - unmappedKey.length;
 
-    const unmappedKey = this.parts.filter((p) => !mappedRefs.has(p.reference));
     return {
       total: totalSchematicParts,
       mapped: mappedCount,
@@ -327,12 +328,14 @@ export class DataManager {
 
   exportPartsCSV() {
     const headers = [
-      'Reference', 'Value', 'MPN', 'Manufacturer', 'Description',
-      'Footprint', 'Side', 'Mount Type', 'Function', 'Schematic Sheet', 'GLB Mesh ID', 'Nets'
+      'Reference', 'Display Name', 'Type', 'Value', 'MPN', 'Manufacturer', 'Description',
+      'Footprint', 'Side', 'Mount Type', 'Function', 'Pin Names', 'Schematic Sheet', 'GLB Mesh ID', 'Nets'
     ];
     const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
     const rows = this.parts.map((p) => [
       esc(p.reference || ''),
+      esc(p.display_name || ''),
+      esc(p.type || ''),
       esc(p.value || ''),
       esc(p.mpn || ''),
       esc(p.manufacturer || ''),
@@ -341,12 +344,13 @@ export class DataManager {
       esc(p.side || ''),
       esc(p.mount_type === 'through_hole' ? 'through-hole' : (p.mount_type || '')),
       esc(p.function || ''),
+      esc(Array.isArray(p.pin_names) ? p.pin_names.join('; ') : ''),
       esc(p.sheet || ''),
       esc(p.id || ''),
       esc((p.nets || []).join('; '))
     ]);
 
-    const csvContent = [headers.join(','), ...rows.map((r) => r.join(','))].join('\r\n');
+    const csvContent = '\uFEFF' + [headers.join(','), ...rows.map((r) => r.join(','))].join('\r\n');
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');

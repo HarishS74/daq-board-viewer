@@ -18,7 +18,7 @@
     "item_id": "PCB-002",
     "pcb_designation": "",
     "component": "Unpolarized capacitor",
-    "value": "4.7nF",
+    "value": "4.7 nF",
     "package_name": "Capacitor_SMD:C_0402_1005Metric",
     "footprint": "0402 SMD",
     "manufacturer": "CCTC",
@@ -33,150 +33,244 @@
     "item_id": "PCB-003",
     "pcb_designation": "",
     "component": "Unpolarized capacitor",
-    "value": "10uF",
+    "value": "10 uF",
     "package_name": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
     "footprint": "C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
     "manufacturer": "FH",
     "mpn": "0603X106M160NT",
     "qty": 17,
     "supplier": "https://robu.in/product/0603x106m160nt-fh-16v-10uf-x5r%c2%b120-0603-multilayer-ceramic-capacitors-mlcc-smd-smt-rohs/",
-    "mapped_references": []
+    "mapped_references": [
+      "C13",
+      "C2",
+      "C24",
+      "C26",
+      "C28",
+      "C29",
+      "C33",
+      "C34",
+      "C38",
+      "C39",
+      "C43",
+      "C46",
+      "C5",
+      "C61",
+      "C85",
+      "C87"
+    ]
   },
   {
     "item_id": "PCB-004",
     "pcb_designation": "",
     "component": "Unpolarized capacitor",
-    "value": "100nF",
+    "value": "100 nF",
     "package_name": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
     "footprint": "C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
     "manufacturer": "Murata Electronics",
     "mpn": "GRM188R71H104KA93D",
     "qty": 40,
     "supplier": "https://robu.in/product/grm188r71h104ka93d-murata-electronics-50v-100nf-x7r-%c2%b110-0603-multilayer-ceramic-capacitors-mlcc-smd-smt-rohs/",
-    "mapped_references": []
+    "mapped_references": [
+      "C10",
+      "C11",
+      "C12",
+      "C15",
+      "C19",
+      "C23",
+      "C25",
+      "C27",
+      "C3",
+      "C30",
+      "C31",
+      "C32",
+      "C35",
+      "C36",
+      "C37",
+      "C4",
+      "C40",
+      "C41",
+      "C42",
+      "C44",
+      "C45",
+      "C47",
+      "C48",
+      "C53",
+      "C54",
+      "C55",
+      "C56",
+      "C57",
+      "C58",
+      "C59",
+      "C6",
+      "C60",
+      "C66",
+      "C67",
+      "C68",
+      "C7",
+      "C8",
+      "C86",
+      "C89",
+      "C9",
+      "C90",
+      "C91",
+      "C92"
+    ]
   },
   {
     "item_id": "PCB-005",
     "pcb_designation": "",
     "component": "Unpolarized capacitor",
-    "value": "4.7uF",
+    "value": "4.7 uF",
     "package_name": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
     "footprint": "C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
-    "manufacturer": "",
-    "mpn": "",
+    "manufacturer": "FH",
+    "mpn": "0603X475K160NT",
     "qty": 2,
     "supplier": "https://robu.in/product/tcc0603x7r472k251ct-cctc-smt-ceramic-capacitors-0603-x7r-472k4-7nf%c2%b110-rated-voltage250v-thickness0-80mm-tape/",
-    "mapped_references": []
+    "mapped_references": [
+      "C16",
+      "C52"
+    ]
   },
   {
     "item_id": "PCB-006",
     "pcb_designation": "",
     "component": "Unpolarized capacitor",
-    "value": "2.2uF",
+    "value": "2.2 uF",
     "package_name": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
     "footprint": "C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
     "manufacturer": "Murata Electronics",
     "mpn": "GRM188C71E225KE11D",
     "qty": 3,
     "supplier": "https://robu.in/product/grm188c71e225ke11d-murata-electronics-25v-2-2uf-x7s-%c2%b110-0603-multilayer-ceramic-capacitors-mlcc-smd-smt-rohs-2/",
-    "mapped_references": []
+    "mapped_references": [
+      "C17",
+      "C18",
+      "C71"
+    ]
   },
   {
     "item_id": "PCB-007",
     "pcb_designation": "",
     "component": "Unpolarized capacitor",
-    "value": "18pF",
+    "value": "18 pF",
     "package_name": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
     "footprint": "C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
     "manufacturer": "Murata Electronics",
     "mpn": "GRM1885C1H180GA01D",
     "qty": 4,
     "supplier": "https://robu.in/product/grm1885c1h180ga01d-murata-cap-ceramic-18pf-50v-c0g-2-pad-smd-0603-125c-t-r/",
-    "mapped_references": []
+    "mapped_references": [
+      "C20",
+      "C21",
+      "C49",
+      "C50"
+    ]
   },
   {
     "item_id": "PCB-008",
     "pcb_designation": "",
     "component": "Unpolarized capacitor",
-    "value": "10nF",
+    "value": "10 nF",
     "package_name": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
     "footprint": "C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
     "manufacturer": "Murata Electronics",
     "mpn": "GRM188R72A103KA01D",
     "qty": 7,
     "supplier": "https://robu.in/product/grm188r72a103ka01d-murata-electronics-100v-10nf-x7r-%c2%b110-0603-multilayer-ceramic-capacitors-mlcc-smd-smt-rohs-2/",
-    "mapped_references": []
+    "mapped_references": [
+      "C14",
+      "C51",
+      "C65",
+      "C69",
+      "C70",
+      "C81",
+      "C82",
+      "C84"
+    ]
   },
   {
     "item_id": "PCB-009",
     "pcb_designation": "",
     "component": "Unpolarized capacitor",
-    "value": "22nF",
+    "value": "22 nF",
     "package_name": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
     "footprint": "C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
     "manufacturer": "Murata Electronics",
     "mpn": "GCJ188R71H223KA01D",
     "qty": 1,
     "supplier": "https://robu.in/product/gcj188r71h223ka01d-murata-electronics-50v-22nf-x7r-%c2%b110-0603-multilayer-ceramic-capacitors-mlcc-smd-smt-rohs/",
-    "mapped_references": []
+    "mapped_references": [
+      "C62"
+    ]
   },
   {
     "item_id": "PCB-010",
     "pcb_designation": "",
     "component": "Unpolarized capacitor",
-    "value": "6.8nF",
+    "value": "6.8 nF",
     "package_name": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
     "footprint": "C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
     "manufacturer": "Murata Electronics",
     "mpn": "GCM188R72A682KA37D",
     "qty": 2,
     "supplier": "https://robu.in/product/gcm188r72a682ka37d-murata-electronics-100v-6-8nf-x7r-%c2%b110-0603-multilayer-ceramic-capacitors-mlcc-smd-smt-rohs/",
-    "mapped_references": []
+    "mapped_references": [
+      "C63",
+      "C64"
+    ]
   },
   {
     "item_id": "PCB-011",
     "pcb_designation": "",
     "component": "X7R",
-    "value": "4.7uF",
+    "value": "4.7 uF",
     "package_name": "Capacitor_SMD:C_1206_3216Metric",
     "footprint": "1206 SMD",
     "manufacturer": "Murata Electronics",
     "mpn": "GRM319R61H475KA12D",
     "qty": 2,
     "supplier": "https://robu.in/product/grm319r61h475ka12d-murata-electronics-50v-4-7uf-x5r-%c2%b110-1206-multilayer-ceramic-capacitors-mlcc-smd-smt-rohs-2/",
-    "mapped_references": []
+    "mapped_references": [
+      "C72",
+      "C73"
+    ]
   },
   {
     "item_id": "PCB-012",
     "pcb_designation": "",
     "component": "X7R",
-    "value": "470nF",
+    "value": "470 nF",
     "package_name": "Capacitor_SMD:C_1206_3216Metric",
     "footprint": "1206 SMD",
     "manufacturer": "FH",
     "mpn": "1206B474K101NT",
     "qty": 1,
     "supplier": "https://robu.in/product/1206b474k101nt-fh-100v-470nf-x7r%c2%b110-1206-multilayer-ceramic-capacitors-mlcc-smd-smt-rohs/",
-    "mapped_references": []
+    "mapped_references": [
+      "C74"
+    ]
   },
   {
     "item_id": "PCB-013",
     "pcb_designation": "",
     "component": "Unpolarized capacitor",
-    "value": "470nF",
+    "value": "470 nF",
     "package_name": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
     "footprint": "C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
     "manufacturer": "SAMWHA",
     "mpn": "CS1608X7R474K250NRB",
     "qty": 1,
     "supplier": "https://robu.in/product/cs1608x7r474k250nrb-samwha-25v-470nf-x7r-0603-multilayer-ceramic-capacitors-mlcc-smd-smt-rohs/",
-    "mapped_references": []
+    "mapped_references": [
+      "C75"
+    ]
   },
   {
     "item_id": "PCB-014",
     "pcb_designation": "",
     "component": "Unpolarized capacitor",
-    "value": "1uF",
+    "value": "1 uF",
     "package_name": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
     "footprint": "C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
     "manufacturer": "Murata Electronics",
@@ -191,40 +285,48 @@
     "item_id": "PCB-015",
     "pcb_designation": "",
     "component": "Unpolarized capacitor",
-    "value": "12pF",
+    "value": "12 pF",
     "package_name": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
     "footprint": "C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
     "manufacturer": "CCTC",
     "mpn": "TCC0603COG120G500CT",
     "qty": 1,
     "supplier": "https://robu.in/product/tcc0603cog120g500ct-cctc-smt-ceramic-capacitors-0603-cog-120g12pf%c2%b12-0-rated-voltage50v-thickness0-80mm-tape/",
-    "mapped_references": []
+    "mapped_references": [
+      "C77"
+    ]
   },
   {
     "item_id": "PCB-016",
     "pcb_designation": "",
     "component": "X7R",
-    "value": "47uF",
+    "value": "47 uF",
     "package_name": "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
     "footprint": "C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
     "manufacturer": "Murata Electronics",
     "mpn": "GRM31CR61E476ME44L",
     "qty": 2,
     "supplier": "https://robu.in/product/grm31cr61e476me44l-murata-25v-47uf-x5r-%c2%b120-1206-multilayer-ceramic-capacitors-mlcc-smd-smt-rohs/",
-    "mapped_references": []
+    "mapped_references": [
+      "C78",
+      "C79"
+    ]
   },
   {
     "item_id": "PCB-017",
     "pcb_designation": "",
     "component": "X7R",
-    "value": "470nF",
+    "value": "470 nF",
     "package_name": "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
     "footprint": "C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
     "manufacturer": "FH",
     "mpn": "1206B474K101NT",
     "qty": 1,
     "supplier": "https://robu.in/product/1206b474k101nt-fh-100v-470nf-x7r%c2%b110-1206-multilayer-ceramic-capacitors-mlcc-smd-smt-rohs/",
-    "mapped_references": []
+    "mapped_references": [
+      "C80",
+      "C88"
+    ]
   },
   {
     "item_id": "PCB-018",
@@ -321,11 +423,13 @@
     "value": "GREEN",
     "package_name": "LED_SMD:LED_0805_2012Metric",
     "footprint": "0805 LED SMD",
-    "manufacturer": "",
-    "mpn": "",
+    "manufacturer": "Atomberg BOM",
+    "mpn": "0805-GREEN-LED",
     "qty": 1,
     "supplier": "https://robu.in/product/0805-surface-mount-led-green-50-pcs/",
-    "mapped_references": []
+    "mapped_references": [
+      "D7"
+    ]
   },
   {
     "item_id": "PCB-025",
@@ -339,8 +443,8 @@
     "qty": 1,
     "supplier": "https://robu.in/product/pesd3v3s1ul315-nexperia-pesd3v3s1ul315-esd-protection-device-20-v-sod-882-2-pins-3-3-v-pesdxs1ul/",
     "mapped_references": [
-      "D-ESD (C243)",
-      "D-ESD (C245)",
+      "D10",
+      "D11",
       "D8"
     ]
   },
@@ -355,7 +459,9 @@
     "mpn": "17-21/BHC-AP1Q2/3T",
     "qty": 1,
     "supplier": "https://robu.in/product/17-21-bhc-ap1q2-3t-everlight-blue-471nm-led-indication-discrete-3-3v-0805-2012-metric/",
-    "mapped_references": []
+    "mapped_references": [
+      "D9"
+    ]
   },
   {
     "item_id": "PCB-027",
@@ -368,7 +474,9 @@
     "mpn": "17-215SURC/S530-A2/TR8",
     "qty": 1,
     "supplier": "https://robu.in/product/17-215surc-s530-a2-tr8-everlight-red-624nm-led-indication-discrete-2v-0805-2012-metric/",
-    "mapped_references": []
+    "mapped_references": [
+      "D14"
+    ]
   },
   {
     "item_id": "PCB-028",
@@ -381,7 +489,9 @@
     "mpn": "0467003.NRHF",
     "qty": 1,
     "supplier": "https://robu.in/product/0467003-nrhf-littelfuse-0467003-nr-fuse-surface-mount-3-a-very-fast-acting-32-vac-32-vdc-0603-1608-metric-467/",
-    "mapped_references": []
+    "mapped_references": [
+      "F1"
+    ]
   },
   {
     "item_id": "PCB-029",
@@ -394,7 +504,11 @@
     "mpn": "BLM18PG121SN1D",
     "qty": 3,
     "supplier": "https://robu.in/product/blm18pg121sn1d-murata-ferrite-bead-0603-1608-metric-120-ohm-2-a-blm18p-0-05-ohm-%c2%b1-25/",
-    "mapped_references": []
+    "mapped_references": [
+      "FB1",
+      "FB2",
+      "FB3"
+    ]
   },
   {
     "item_id": "PCB-030",
@@ -438,7 +552,9 @@
     "mpn": "",
     "qty": 1,
     "supplier": "https://robu.in/product/2-54mm-1x40-pin-male-single-row-straight-short-header-strip-pack-of-3/",
-    "mapped_references": []
+    "mapped_references": [
+      "J2"
+    ]
   },
   {
     "item_id": "PCB-033",
@@ -451,7 +567,9 @@
     "mpn": "",
     "qty": 1,
     "supplier": "https://robu.in/product/2-54mm-1x40-pin-male-single-row-straight-short-header-strip-pack-of-3/",
-    "mapped_references": []
+    "mapped_references": [
+      "J3"
+    ]
   },
   {
     "item_id": "PCB-034",
@@ -464,7 +582,9 @@
     "mpn": "",
     "qty": 1,
     "supplier": "https://robu.in/product/2-54mm-1x40-pin-male-single-row-straight-short-header-strip-pack-of-3/",
-    "mapped_references": []
+    "mapped_references": [
+      "J4"
+    ]
   },
   {
     "item_id": "PCB-035",
@@ -477,7 +597,9 @@
     "mpn": "",
     "qty": 1,
     "supplier": "https://robu.in/product/2-54mm-1x40-pin-male-single-row-straight-short-header-strip-pack-of-3/",
-    "mapped_references": []
+    "mapped_references": [
+      "J5"
+    ]
   },
   {
     "item_id": "PCB-036",
@@ -500,8 +622,8 @@
     "component": "DC Barrel Jack with an internal switch",
     "value": "Barrel_Jack_Switch",
     "package_name": "Connector_BarrelJack:BarrelJack_GCT_DCJ200-10-A_Horizontal",
-    "footprint": "DC Barrel Jack 2.1mm",
-    "manufacturer": "",
+    "footprint": "DC Barrel Jack TH",
+    "manufacturer": "GCT",
     "mpn": "DC-005",
     "qty": 1,
     "supplier": "https://robu.in/product/dc-005-female-dc-power-jack-supply-socket-5-5x2-1mm/",
@@ -565,7 +687,9 @@
     "mpn": "",
     "qty": 1,
     "supplier": "Sunrom Electroncis",
-    "mapped_references": []
+    "mapped_references": [
+      "J11"
+    ]
   },
   {
     "item_id": "PCB-042",
@@ -593,7 +717,9 @@
     "mpn": "",
     "qty": 1,
     "supplier": "Sunrom Electroncis",
-    "mapped_references": []
+    "mapped_references": [
+      "J13"
+    ]
   },
   {
     "item_id": "PCB-044",
@@ -711,7 +837,9 @@
     "mpn": "",
     "qty": 1,
     "supplier": "Sunrom Electroncis",
-    "mapped_references": []
+    "mapped_references": [
+      "J23"
+    ]
   },
   {
     "item_id": "PCB-052",
@@ -724,7 +852,9 @@
     "mpn": "",
     "qty": 1,
     "supplier": "Sunrom Electroncis",
-    "mapped_references": []
+    "mapped_references": [
+      "J24"
+    ]
   },
   {
     "item_id": "PCB-053",
@@ -737,7 +867,9 @@
     "mpn": "",
     "qty": 1,
     "supplier": "Sunrom Electroncis",
-    "mapped_references": []
+    "mapped_references": [
+      "J25"
+    ]
   },
   {
     "item_id": "PCB-054",
@@ -750,7 +882,9 @@
     "mpn": "",
     "qty": 1,
     "supplier": "Sunrom Electroncis",
-    "mapped_references": []
+    "mapped_references": [
+      "J26"
+    ]
   },
   {
     "item_id": "PCB-055",
@@ -763,7 +897,9 @@
     "mpn": "",
     "qty": 1,
     "supplier": "Sunrom Electroncis",
-    "mapped_references": []
+    "mapped_references": [
+      "J27"
+    ]
   },
   {
     "item_id": "PCB-056",
@@ -784,7 +920,7 @@
     "item_id": "PCB-057",
     "pcb_designation": "",
     "component": "Inductor",
-    "value": "10uH",
+    "value": "10 uH",
     "package_name": "Inductor_SMD:SRR1280A101M",
     "footprint": "SRR1280A101M",
     "manufacturer": "BOURNS",
@@ -846,7 +982,7 @@
     "item_id": "PCB-061",
     "pcb_designation": "",
     "component": "Resistor",
-    "value": "5.1K",
+    "value": "5.1 k\u03a9",
     "package_name": "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder",
     "footprint": "R_0402_1005Metric_Pad0.72x0.64mm_HandSolder",
     "manufacturer": "Uniohm/Royal-ohm",
@@ -854,307 +990,428 @@
     "qty": 2,
     "supplier": "https://robu.in/product/0402wgj0512tce-uniohm-royal-ohm-62-5mw-thick-film-resistors-50v-%c2%b1100ppm-%e2%84%83-%c2%b15-5-1k%cf%89-0402-chip-resistor-surface-mount-rohs/",
     "mapped_references": [
-      "R1/R2"
+      "R1",
+      "R2"
     ]
   },
   {
     "item_id": "PCB-062",
     "pcb_designation": "",
     "component": "Resistor",
-    "value": "1M",
+    "value": "1 M\u03a9",
     "package_name": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "footprint": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "manufacturer": "YAGEO",
     "mpn": "RT0603BRD071ML",
     "qty": 2,
     "supplier": "https://robu.in/product/rt0603brd071ml-yageo-res-thin-film-0603-1m-ohm-0-1-0-1w1-10w-%c2%b125ppm-c-pad-smd-t-r/",
-    "mapped_references": []
+    "mapped_references": [
+      "R3",
+      "R40"
+    ]
   },
   {
     "item_id": "PCB-063",
     "pcb_designation": "",
     "component": "Resistor",
-    "value": "22R",
+    "value": "22 \u03a9",
     "package_name": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "footprint": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "manufacturer": "YAGEO",
     "mpn": "AC0603FR-0722RL",
     "qty": 3,
     "supplier": "https://robu.in/product/ac0603fr-0722rl-yageo-res-thick-film-0603-22-ohm-1-0-1w1-10w-%c2%b1100ppm-c-pad-smd-t-r-automotive-aec-q200/",
-    "mapped_references": []
+    "mapped_references": [
+      "R27",
+      "R4",
+      "R5"
+    ]
   },
   {
     "item_id": "PCB-064",
     "pcb_designation": "",
     "component": "Resistor",
-    "value": "1K",
+    "value": "1 k\u03a9",
     "package_name": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "footprint": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "manufacturer": "Uniohm/Royal-ohm",
     "mpn": "0603WAJ0102T5E",
     "qty": 7,
     "supplier": "https://robu.in/product/0603waj0102t5e-uniohm-royal-ohm-100mw-thick-film-resistors-75v-%c2%b1100ppm-%e2%84%83%c2%b15-1k%cf%89-0603-chip-resistor-surface-mount-rohs/",
-    "mapped_references": []
+    "mapped_references": [
+      "R26",
+      "R57",
+      "R59",
+      "R60",
+      "R66",
+      "R8",
+      "R88"
+    ]
   },
   {
     "item_id": "PCB-065",
     "pcb_designation": "",
     "component": "Resistor",
-    "value": "10K",
+    "value": "10 k\u03a9",
     "package_name": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "footprint": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "manufacturer": "YAGEO",
     "mpn": "AC0603FR-0710KL",
     "qty": 15,
     "supplier": "https://robu.in/product/ac0603fr-0710kl-yageo-res-thick-film-0603-10k-ohm-1-0-1w1-10w-%c2%b1100ppm-c-pad-smd-t-r-automotive-aec-q200/",
-    "mapped_references": []
+    "mapped_references": [
+      "R105",
+      "R28",
+      "R29",
+      "R30",
+      "R31",
+      "R32",
+      "R33",
+      "R34",
+      "R35",
+      "R36",
+      "R37",
+      "R38",
+      "R39",
+      "R7",
+      "R9"
+    ]
   },
   {
     "item_id": "PCB-066",
     "pcb_designation": "",
     "component": "Resistor",
-    "value": "100R",
+    "value": "100 \u03a9",
     "package_name": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "footprint": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "manufacturer": "YAGEO",
     "mpn": "RT0603BRD07100RL",
     "qty": 15,
     "supplier": "https://robu.in/product/rt0603brd07100rl-yageo-res-thin-film-0603-100-ohm-0-1-0-1w1-10w-%c2%b125ppm-c-pad-smd-t-r/",
-    "mapped_references": []
+    "mapped_references": [
+      "R101",
+      "R102",
+      "R12",
+      "R13",
+      "R14",
+      "R15",
+      "R18",
+      "R19",
+      "R22",
+      "R23",
+      "R6",
+      "R79",
+      "R86",
+      "R87"
+    ]
   },
   {
     "item_id": "PCB-067",
     "pcb_designation": "",
     "component": "Resistor",
-    "value": "20k",
+    "value": "20 k\u03a9",
     "package_name": "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder",
     "footprint": "R_0402_1005Metric_Pad0.72x0.64mm_HandSolder",
     "manufacturer": "YAGEO",
     "mpn": "RT0402BRD0720KL",
     "qty": 3,
     "supplier": "https://robu.in/product/rt0603brd0720kl-yageo-res-thin-film-0603-20k-ohm-0-1-0-1w1-10w-%c2%b125ppm-c-pad-smd-t-r/",
-    "mapped_references": []
+    "mapped_references": [
+      "R10",
+      "R16",
+      "R20"
+    ]
   },
   {
     "item_id": "PCB-068",
     "pcb_designation": "",
     "component": "Resistor",
-    "value": "8.2k",
+    "value": "8.2 k\u03a9",
     "package_name": "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder",
     "footprint": "R_0402_1005Metric_Pad0.72x0.64mm_HandSolder",
     "manufacturer": "YAGEO",
     "mpn": "RT0402BRD078K2L",
     "qty": 3,
     "supplier": "https://robu.in/product/rt0402brd078k2l-yageo-62-5mw-thin-film-resistor-%c2%b125ppm-%e2%84%83-%c2%b10-1-8-2k%cf%89-0402-chip-resistor-surface-mount-rohs/",
-    "mapped_references": []
+    "mapped_references": [
+      "R11",
+      "R17",
+      "R21"
+    ]
   },
   {
     "item_id": "PCB-069",
     "pcb_designation": "",
     "component": "Resistor",
-    "value": "150K",
+    "value": "150 k\u03a9",
     "package_name": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "footprint": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "manufacturer": "YAGEO",
     "mpn": "RC0603FR-07150KL",
     "qty": 1,
     "supplier": "https://robu.in/product/rc0603fr-07150kl-yageo-res-thick-film-0603-150k-ohm-1-0-1w1-10w-%c2%b1100ppm-c-pad-smd-t-r/",
-    "mapped_references": []
+    "mapped_references": [
+      "R24"
+    ]
   },
   {
     "item_id": "PCB-070",
     "pcb_designation": "",
     "component": "Resistor",
-    "value": "120K",
+    "value": "120 k\u03a9",
     "package_name": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "footprint": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "manufacturer": "Uniohm/Royal-ohm",
     "mpn": "0603WAF1203T5E",
     "qty": 1,
     "supplier": "https://robu.in/product/0603waf1203t5e-uniohm-royal-ohm-100mw-thick-film-resistors-75v-%c2%b1100ppm-%e2%84%83%c2%b11-120k%cf%89-0603-chip-resistor-surface-mount-rohs/",
-    "mapped_references": []
+    "mapped_references": [
+      "R25"
+    ]
   },
   {
     "item_id": "PCB-071",
     "pcb_designation": "",
     "component": "Resistor",
-    "value": "12K",
+    "value": "12 k\u03a9",
     "package_name": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "footprint": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "manufacturer": "Uniohm/Royal-ohm",
     "mpn": "0603WAF1202T5E",
     "qty": 1,
     "supplier": "https://robu.in/product/0603waf1202t5e-uniohm-royal-ohm-100mw-thick-film-resistors-75v-%c2%b1100ppm-%e2%84%83-%c2%b11-12k%cf%89-0603-chip-resistor-surface-mount-rohs/",
-    "mapped_references": []
+    "mapped_references": [
+      "R41"
+    ]
   },
   {
     "item_id": "PCB-072",
     "pcb_designation": "",
     "component": "Resistor",
-    "value": "200R",
+    "value": "200 \u03a9",
     "package_name": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "footprint": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "manufacturer": "Walsin",
     "mpn": "WR06X2000FTL",
     "qty": 2,
     "supplier": "https://robu.in/product/wr06x2000ftl-walsin-100mw-thick-film-resistors-75v-%c2%b1100ppm-%e2%84%83-%c2%b11-200%cf%89-0603-chip-resistor-surface-mount-rohs/",
-    "mapped_references": []
+    "mapped_references": [
+      "R42",
+      "R43"
+    ]
   },
   {
     "item_id": "PCB-073",
     "pcb_designation": "",
     "component": "Resistor",
-    "value": "33R",
+    "value": "33 \u03a9",
     "package_name": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "footprint": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "manufacturer": "Uniohm/Royal-ohm",
     "mpn": "0603WAF330JT5E",
     "qty": 14,
     "supplier": "https://robu.in/product/0603waf330jt5e-uniohm-royal-ohm-100mw-thick-film-resistors-75v-%c2%b1100ppm-%e2%84%83%c2%b11-33%cf%89-0603-chip-resistor-surface-mount-rohs/",
-    "mapped_references": []
+    "mapped_references": [
+      "R45",
+      "R46",
+      "R47",
+      "R48",
+      "R89",
+      "R90",
+      "R91",
+      "R92",
+      "R93",
+      "R94",
+      "R95",
+      "R96",
+      "R97",
+      "R98"
+    ]
   },
   {
     "item_id": "PCB-074",
     "pcb_designation": "",
     "component": "Resistor",
-    "value": "49R9 1%",
+    "value": "49.9 \u03a9 1%",
     "package_name": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "footprint": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "manufacturer": "YAGEO",
     "mpn": "RT0603FRD0749R9L",
     "qty": 4,
     "supplier": "https://robu.in/product/rt0603frd0749r9l-yageo-100mw-thin-film-resistor-%c2%b125ppm-%e2%84%83-%c2%b11-49-9%cf%89-0603-chip-resistor-surface-mount-rohs/",
-    "mapped_references": []
+    "mapped_references": [
+      "R49",
+      "R50",
+      "R52",
+      "R53"
+    ]
   },
   {
     "item_id": "PCB-075",
     "pcb_designation": "",
     "component": "Resistor",
-    "value": "10R 1%",
+    "value": "10 \u03a9 1%",
     "package_name": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "footprint": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "manufacturer": "Ever Ohms Tech",
     "mpn": "CR0603F10R0P05S",
     "qty": 1,
     "supplier": "https://robu.in/product/cr0603f10r0p05s-ever-ohms-tech-thick-film-resistor-%c2%b11-10%cf%89-0603-chip-resistor-surface-mount-rohs/",
-    "mapped_references": []
+    "mapped_references": [
+      "R51"
+    ]
   },
   {
     "item_id": "PCB-076",
     "pcb_designation": "",
     "component": "Resistor",
-    "value": "330R",
+    "value": "330 \u03a9",
     "package_name": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "footprint": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "manufacturer": "Uniohm/Royal-ohm",
     "mpn": "0603WAF3300T5E",
     "qty": 2,
     "supplier": "https://robu.in/product/0603waf3300t5e-uniohm-royal-ohm-100mw-thick-film-resistors-75v-%c2%b1100ppm-%e2%84%83%c2%b11-330%cf%89-0603-chip-resistor-surface-mount-rohs/",
-    "mapped_references": []
+    "mapped_references": [
+      "R54",
+      "R55"
+    ]
   },
   {
     "item_id": "PCB-077",
     "pcb_designation": "",
     "component": "Resistor",
-    "value": "60R",
+    "value": "60 \u03a9",
     "package_name": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "footprint": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "manufacturer": "YAGEO",
     "mpn": "AC0603FR-0760R4L",
     "qty": 2,
     "supplier": "https://robu.in/product/ac0603fr-0760r4l-yageo-100mw-thick-film-resistors-75v-%c2%b1100ppm-%e2%84%83-%c2%b11-60-4%cf%89-0603-chip-resistor-surface-mount-rohs/",
-    "mapped_references": []
+    "mapped_references": [
+      "R58",
+      "R61"
+    ]
   },
   {
     "item_id": "PCB-078",
     "pcb_designation": "",
     "component": "Resistor",
-    "value": "105K",
+    "value": "105 k\u03a9",
     "package_name": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "footprint": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "manufacturer": "YAGEO",
     "mpn": "RT0603BRD07105KL",
     "qty": 1,
     "supplier": "https://robu.in/product/rt0603brd07105kl-yageo-100mw-thin-film-resistor-%c2%b125ppm-%e2%84%83-%c2%b10-1-105k%cf%89-0603-chip-resistor-surface-mount-rohs/",
-    "mapped_references": []
+    "mapped_references": [
+      "R67"
+    ]
   },
   {
     "item_id": "PCB-079",
     "pcb_designation": "",
     "component": "Resistor",
-    "value": "100K",
+    "value": "100 k\u03a9",
     "package_name": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "footprint": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "manufacturer": "YAGEO",
     "mpn": "RT0603BRD07100KL",
     "qty": 2,
     "supplier": "https://robu.in/product/rt0603brd07100kl-yageo-res-thin-film-0603-100k-ohm-0-1-0-1w1-10w-%c2%b125ppm-c-pad-smd-t-r/",
-    "mapped_references": []
+    "mapped_references": [
+      "R44",
+      "R68",
+      "R74"
+    ]
   },
   {
     "item_id": "PCB-080",
     "pcb_designation": "",
     "component": "Resistor",
-    "value": "18k",
+    "value": "18 k\u03a9",
     "package_name": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "footprint": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "manufacturer": "Uniohm/Royal-ohm",
     "mpn": "0603WAF1802T5E",
     "qty": 1,
     "supplier": "https://robu.in/product/0603waf1802t5e-uniohm-royal-ohm-100mw-thick-film-resistors-75v-%c2%b1100ppm-%e2%84%83-%c2%b11-18k%cf%89-0603-chip-resistor-surface-mount-rohs/",
-    "mapped_references": []
+    "mapped_references": [
+      "R69"
+    ]
   },
   {
     "item_id": "PCB-081",
     "pcb_designation": "",
     "component": "Resistor",
-    "value": "5K",
+    "value": "5 k\u03a9",
     "package_name": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "footprint": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
-    "manufacturer": "",
-    "mpn": "",
+    "manufacturer": "YAGEO",
+    "mpn": "RT0603BRD075K1L",
     "qty": 1,
     "supplier": "https://robu.in/product/rt0603brd075k1l-yageo-res-thin-film-0603-5-1k-ohm-0-1-0-1w1-10w-%c2%b125ppm-c-pad-smd-t-r/",
-    "mapped_references": []
+    "mapped_references": [
+      "R70"
+    ]
   },
   {
     "item_id": "PCB-082",
     "pcb_designation": "",
     "component": "Resistor",
-    "value": "0R",
+    "value": "0 \u03a9",
     "package_name": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "footprint": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "manufacturer": "YAGEO",
     "mpn": "RC0603JR-070RL",
     "qty": 9,
     "supplier": "https://robu.in/product/rc0603jr-070rl-yageo-smd-chip-resistor-jumper-0-ohm-100-mw-0603-1608-metric-thick-film-general-purpose-pack-of-10/",
-    "mapped_references": []
+    "mapped_references": [
+      "R63",
+      "R64",
+      "R71",
+      "R72",
+      "R73",
+      "R80",
+      "R81",
+      "R82",
+      "R84"
+    ]
   },
   {
     "item_id": "PCB-083",
     "pcb_designation": "",
     "component": "Resistor",
-    "value": "4.7K",
+    "value": "4.7 k\u03a9",
     "package_name": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "footprint": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "manufacturer": "YAGEO",
     "mpn": "RC0603FR-074K7L",
     "qty": 6,
     "supplier": "https://robu.in/product/rc0603fr-074k7l-yageo-res-thick-film-0603-4-7k-ohm-1-0-1w1-10w-%c2%b1100ppm-c-pad-smd-t-r/",
-    "mapped_references": []
+    "mapped_references": [
+      "R103",
+      "R104",
+      "R75",
+      "R76",
+      "R77",
+      "R78"
+    ]
   },
   {
     "item_id": "PCB-084",
     "pcb_designation": "",
     "component": "Resistor",
-    "value": "700R",
+    "value": "700 \u03a9",
     "package_name": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
     "footprint": "R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
-    "manufacturer": "",
-    "mpn": "",
+    "manufacturer": "YAGEO",
+    "mpn": "RC0603FR-07620RL",
     "qty": 1,
     "supplier": "https://robu.in/product/rc0603fr-07620rl-yageo-res-thick-film-0603-620-ohm-1-0-1w1-10w-%c2%b1100ppm-c-pad-smd-t-r/",
-    "mapped_references": []
+    "mapped_references": [
+      "R100"
+    ]
   },
   {
     "item_id": "PCB-085",
@@ -1338,7 +1595,7 @@
     "value": "HX711",
     "package_name": "HX711:SOP127P600X180-16N",
     "footprint": "SOP127P600X180-16N",
-    "manufacturer": "",
+    "manufacturer": "Avia Semiconductor",
     "mpn": "HX711",
     "qty": 3,
     "supplier": "https://robu.in/product/hx711-weighing-sensor-dual-channel-24-bit-precision-ad-weight-pressure-sensor/",
@@ -1414,7 +1671,7 @@
     "item_id": "PCB-103",
     "pcb_designation": "",
     "component": "Four pin crystal, GND on pins 2 and 4",
-    "value": "8Mhz",
+    "value": "8 MHz",
     "package_name": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm_HandSoldering",
     "footprint": "Crystal_SMD_3225-4Pin_3.2x2.5mm_HandSoldering",
     "manufacturer": "YXC",

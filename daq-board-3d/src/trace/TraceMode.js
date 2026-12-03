@@ -202,4 +202,9 @@ export class TraceMode {
       detail: { lookAt: targetLookAt, eye: targetEye }
     }));
   }
+
+  dispose() {
+    this.disable();
+    this.layerManager?.dispose?.();
+  }
 }

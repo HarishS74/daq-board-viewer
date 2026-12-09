@@ -41,6 +41,11 @@ export class AssemblyGuide {
     this.currentStep = 0; // 0 = bare board (empty), 1..9 = assembly steps
     this.totalSteps = 9;
 
+    this.testPointGroup = new THREE.Group();
+    this.testPointGroup.name = 'Stage3TestPointsGroup';
+    this.scene.add(this.testPointGroup);
+    this.testPointGroup.visible = false;
+
     // Fixed timing per requirement:
     // "Each step's animation lasts exactly 1.5 seconds (parts staggered inside that time). Autoplay waits about 0.5 s after each step before the next one."
     this.STEP_DURATION = 1.5;
@@ -236,6 +241,7 @@ export class AssemblyGuide {
 
     this.animatingParts = [];
     this.clearAllFlashes();
+    this._clearTestPointMarkers();
 
     // 5. Reset to Step 1 with bare board
     this.currentStep = 1;
@@ -260,6 +266,7 @@ export class AssemblyGuide {
     this.cameraAnimating = false;
     this.animatingParts = [];
     this.clearAllFlashes();
+    this._clearTestPointMarkers();
 
     // Restore OrbitControls panning
     if (this.controls) {
@@ -481,6 +488,7 @@ export class AssemblyGuide {
 
     this.animatingParts = [];
     this.clearAllFlashes();
+    this._clearTestPointMarkers();
 
     const steps = this.dataManager.assemblyData?.steps || [];
     const priorIds = new Set();
@@ -696,6 +704,16 @@ export class AssemblyGuide {
     const item = this.compCache.get(compId);
     if (!item) return;
 
+    const partMeta = this.dataManager.getPartByCompId(compId);
+    const holdSt = this.dataManager.getPartHoldStatus(partMeta);
+    if (holdSt?.blocked) {
+      this.focusPartOnly(compId);
+      window.dispatchEvent(new CustomEvent('assembly-part-hold-blocked', {
+        detail: { compId, partMeta, reason: holdSt.reason }
+      }));
+      return;
+    }
+
     // Ensure component is seated at base transform and visible
     item.obj.position.copy(item.basePos);
     item.obj.quaternion.copy(item.baseRot);
@@ -714,35 +732,142 @@ export class AssemblyGuide {
       this.demoPrevNear = this.camera.near;
     }
 
-    const partMeta = this.dataManager.getPartByCompId(compId);
+    const prevMeta = this.dataManager.getPartByCompId(compId);
     this.activeDemoPartId = compId;
-    this.solderDemo.startDemo(compId, item.obj, partMeta);
+    this.solderDemo.startDemo(compId, item.obj, prevMeta);
 
-    // Phase 1: Through-Hole starts on placement side (Top), SMD starts directly on mounting side;
-    // Through-Hole then flips smoothly to bottom solder side in Phase 2 when iron arrives.
-    const isTH = partMeta?.mount_type === 'through_hole';
+    const isTH = prevMeta?.mount_type === 'through_hole';
     const phase1Backside = isTH
-      ? (partMeta?.side === 'bottom')
-      : !!(this.solderDemo ? this.solderDemo.solderFromBottom : (partMeta?.side === 'bottom' || item.side === 'bottom'));
+      ? (prevMeta?.side === 'bottom')
+      : !!(this.solderDemo ? this.solderDemo.solderFromBottom : (prevMeta?.side === 'bottom' || item.side === 'bottom'));
 
-    this.focusCameraOnPart(compId, item, partMeta, {
+    this.focusCameraOnPart(compId, item, prevMeta, {
       forceBackside: phase1Backside,
       transitionMs: 900
     });
 
     const isPartBottom = this.solderDemo
       ? !!this.solderDemo.solderFromBottom
-      : ((partMeta?.mount_type === 'through_hole') || (partMeta ? partMeta.side === 'bottom' : (item.side === 'bottom')));
+      : ((prevMeta?.mount_type === 'through_hole') || (prevMeta ? prevMeta.side === 'bottom' : (item.side === 'bottom')));
 
     window.dispatchEvent(new CustomEvent('assembly-solder-demo-started', {
       detail: {
         compId,
-        partMeta,
+        partMeta: prevMeta,
         isOccluded: false,
         isBottom: isPartBottom,
         targetPreset: isPartBottom ? this.getStepCameraPreset(1) : this.getStepCameraPreset(2)
       }
     }));
+  }
+
+  focusPartOnly(compId) {
+    if (!compId) return;
+    const item = this.compCache.get(compId);
+    if (!item) return;
+    item.obj.position.copy(item.basePos);
+    item.obj.quaternion.copy(item.baseRot);
+    item.obj.visible = true;
+    item.obj.updateMatrixWorld(true);
+    if (!this.activeDemoPartId && this.camera) {
+      this.demoPrevCameraPos = this.camera.position.clone();
+      this.demoPrevControlsTarget = this.controls ? this.controls.target.clone() : ISO_CAMERA_CONFIG.target.clone();
+      this.demoPrevNear = this.camera.near;
+    }
+    const partMeta = this.dataManager.getPartByCompId(compId);
+    this.activeDemoPartId = compId;
+    this.triggerLandingFlash(item, 0.8);
+    this.focusCameraOnPart(compId, item, partMeta, {
+      forceBackside: partMeta?.side === 'bottom',
+      transitionMs: 900
+    });
+    window.dispatchEvent(new CustomEvent('assembly-solder-demo-started', {
+      detail: {
+        compId,
+        partMeta,
+        isOccluded: false,
+        isBottom: partMeta?.side === 'bottom',
+        targetPreset: this.getStepCameraPreset(this.currentStep || 1)
+      }
+    }));
+  }
+
+  _clearTestPointMarkers() {
+    if (!this.testPointGroup) return;
+    while (this.testPointGroup.children.length > 0) {
+      const c = this.testPointGroup.children[0];
+      this.testPointGroup.remove(c);
+      if (c.geometry) c.geometry.dispose();
+      if (c.material) c.material.dispose();
+    }
+    this.testPointGroup.visible = false;
+  }
+
+  _updateStage3TestPointMarkers(show) {
+    this._clearTestPointMarkers();
+    if (!show || !this.pcb) return;
+    const st3 = this.dataManager.getStageData(3);
+    const tps = st3?.test_points || [];
+    if (!tps.length) return;
+
+    this.pcb.updateMatrixWorld(true);
+    const pcbBox = new THREE.Box3().setFromObject(this.pcb);
+    const topY = pcbBox.max.y + 0.004;
+
+    const anchorMap = {
+      'PCB-085': 'U8',
+      'PCB-086': 'IC1',
+      'PCB-087': 'IC2',
+      'PCB-092': 'U3',
+      'PCB-091': 'J7'
+    };
+    const offsetMap = {
+      'PCB-085': [0.05, 0.02],
+      'PCB-086': [0.035, -0.02],
+      'PCB-087': [0.035, -0.02],
+      'PCB-092': [0.035, 0.02],
+      'PCB-091': [0.06, 0.03]
+    };
+
+    tps.forEach((tp) => {
+      const hostRef = anchorMap[tp.bom_id];
+      const hostMeta = hostRef ? this.dataManager.getPartByRef(hostRef) : null;
+      const hostItem = hostMeta ? this.compCache.get(hostMeta.id) : null;
+      let wx = 0;
+      let wz = 0;
+      if (hostItem) {
+        const b = new THREE.Box3().setFromObject(hostItem.obj);
+        const c = new THREE.Vector3();
+        b.getCenter(c);
+        const [ox, oz] = offsetMap[tp.bom_id] || [0.03, 0.02];
+        wx = c.x + ox;
+        wz = c.z + oz;
+      }
+
+      const ringGeom = new THREE.RingGeometry(0.012, 0.022, 24);
+      ringGeom.rotateX(-Math.PI / 2);
+      const isGnd = tp.label === 'GND';
+      const ringMat = new THREE.MeshBasicMaterial({
+        color: isGnd ? 0x0ea5e9 : 0xf59e0b,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.92
+      });
+      const ring = new THREE.Mesh(ringGeom, ringMat);
+      ring.position.set(wx, topY, wz);
+      this.testPointGroup.add(ring);
+
+      const dotGeom = new THREE.CircleGeometry(0.008, 16);
+      dotGeom.rotateX(-Math.PI / 2);
+      const dotMat = new THREE.MeshBasicMaterial({
+        color: isGnd ? 0x38bdf8 : 0xfde68a,
+        side: THREE.DoubleSide
+      });
+      const dot = new THREE.Mesh(dotGeom, dotMat);
+      dot.position.set(wx, topY + 0.0005, wz);
+      this.testPointGroup.add(dot);
+    });
+    this.testPointGroup.visible = true;
   }
 
   stopPartSolderDemo(restoreCamera = true) {
@@ -927,6 +1052,11 @@ export class AssemblyGuide {
       this.playTimer = null;
     }
     this.clearAllFlashes();
+    this._clearTestPointMarkers();
+    if (this.testPointGroup) {
+      this.scene.remove(this.testPointGroup);
+      this.testPointGroup = null;
+    }
     this.controls?.removeEventListener('start', this._onControlsStart);
     this.solderDemo?.dispose?.();
     this.onStepChangeCallbacks?.clear();

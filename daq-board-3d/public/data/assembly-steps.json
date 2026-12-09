@@ -150,7 +150,7 @@
           "mpn": "",
           "manufacturer": "",
           "description": "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)",
-          "display_name": "J18 \u00b7 JST PH 2-pin SMD \u00b7 VOLTAGE_SENSE",
+          "display_name": "J18 \u00b7 JST S2B-PH-SM4-TB 2-pin \u00b7 VOLTAGE_SENSE",
           "pin_names": [
             "Pin 1: BATT+ (to U11 voltage divider)",
             "Pin 2: BATT- (GND)"
@@ -172,7 +172,7 @@
           "mpn": "",
           "manufacturer": "",
           "description": "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)",
-          "display_name": "J23 \u00b7 JST PH 3-pin SMD \u00b7 TEMP1",
+          "display_name": "J23 \u00b7 JST S3B-PH-SM4-TB 3-pin \u00b7 TEMP1",
           "pin_names": [
             "Pin 1: GND",
             "Pin 2: TEMP1 (PB8, R103 4.7 k\u03a9 pullup)",
@@ -195,7 +195,7 @@
           "mpn": "",
           "manufacturer": "",
           "description": "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)",
-          "display_name": "J24 \u00b7 JST PH 3-pin SMD \u00b7 TEMP2",
+          "display_name": "J24 \u00b7 JST S3B-PH-SM4-TB 3-pin \u00b7 TEMP2",
           "pin_names": [
             "Pin 1: GND",
             "Pin 2: TEMP2 (PB9, R104 4.7 k\u03a9 pullup)",
@@ -218,7 +218,7 @@
           "mpn": "",
           "manufacturer": "",
           "description": "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)",
-          "display_name": "J11 \u00b7 JST PH 3-pin SMD \u00b7 RPM_D",
+          "display_name": "J11 \u00b7 JST S3B-PH-SM4-TB 3-pin \u00b7 RPM_D",
           "pin_names": [
             "Pin 1: GND",
             "Pin 2: +3.3V",
@@ -241,7 +241,7 @@
           "mpn": "",
           "manufacturer": "",
           "description": "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)",
-          "display_name": "J13 \u00b7 JST PH 3-pin SMD \u00b7 RPM_2",
+          "display_name": "J13 \u00b7 JST S3B-PH-SM4-TB 3-pin \u00b7 RPM_2",
           "pin_names": [
             "Pin 1: GND",
             "Pin 2: +3.3V",
@@ -264,7 +264,7 @@
           "mpn": "",
           "manufacturer": "",
           "description": "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)",
-          "display_name": "J12 \u00b7 JST PH 3-pin SMD \u00b7 RPM_A",
+          "display_name": "J12 \u00b7 JST S3B-PH-SM4-TB 3-pin \u00b7 RPM_A",
           "pin_names": [
             "Pin 1: GND",
             "Pin 2: +3.3VA",
@@ -287,7 +287,7 @@
           "mpn": "",
           "manufacturer": "",
           "description": "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)",
-          "display_name": "J27 \u00b7 JST PH 4-pin SMD \u00b7 I2C2",
+          "display_name": "J27 \u00b7 JST S4B-PH-SM4-TB 4-pin \u00b7 I2C2",
           "pin_names": [
             "Pin 1: GND",
             "Pin 2: +3.3V",
@@ -311,7 +311,7 @@
           "mpn": "",
           "manufacturer": "",
           "description": "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)",
-          "display_name": "J26 \u00b7 JST PH 4-pin SMD \u00b7 ADXL2",
+          "display_name": "J26 \u00b7 JST S4B-PH-SM4-TB 4-pin \u00b7 ADXL2",
           "pin_names": [
             "Pin 1: GND",
             "Pin 2: +3.3V",
@@ -335,7 +335,7 @@
           "mpn": "",
           "manufacturer": "",
           "description": "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)",
-          "display_name": "J28 \u00b7 JST PH 6-pin SMD \u00b7 SPI2",
+          "display_name": "J28 \u00b7 JST S6B-PH-SM4-TB 6-pin \u00b7 SPI2",
           "pin_names": [
             "Pin 1: GND",
             "Pin 2: +3.3V",
@@ -816,10 +816,10 @@
           "height_mm": 1.1,
           "volume_mm3": 2.8,
           "mount_type": "smd",
-          "mpn": "0805-GREEN-LED",
-          "manufacturer": "Atomberg BOM",
+          "mpn": "",
+          "manufacturer": "",
           "description": "Green power status LED (POWER)",
-          "display_name": "D7 \u00b7 0805-GREEN-LED \u00b7 Green power status LED (POWER)",
+          "display_name": "D7 \u00b7 GREEN \u00b7 Green power status LED (POWER)",
           "pin_names": []
         },
         {
@@ -3784,8 +3784,8 @@
           "height_mm": 0.8,
           "volume_mm3": 1.0,
           "mount_type": "smd",
-          "mpn": "0603X475K160NT",
-          "manufacturer": "FH",
+          "mpn": "",
+          "manufacturer": "",
           "description": "W5500 1V2O 4.7 uF internal regulator capacitor",
           "display_name": "C52 \u00b7 4.7 uF \u00b7 0603 capacitor",
           "pin_names": []
@@ -4373,8 +4373,8 @@
           "height_mm": 0.8,
           "volume_mm3": 1.0,
           "mount_type": "smd",
-          "mpn": "0603X475K160NT",
-          "manufacturer": "FH",
+          "mpn": "",
+          "manufacturer": "",
           "description": "STM32 VDDA 4.7 uF bulk capacitor",
           "display_name": "C16 \u00b7 4.7 uF \u00b7 0603 capacitor",
           "pin_names": []
@@ -5170,7 +5170,7 @@
           "mpn": "",
           "manufacturer": "",
           "description": "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)",
-          "display_name": "J15 \u00b7 JST PH 4-pin SMD \u00b7 HX711_2",
+          "display_name": "J15 \u00b7 JST S4B-PH-SM4-TB 4-pin \u00b7 HX711_2",
           "pin_names": [
             "Pin 1: E2+ (Load Cell Excitation+)",
             "Pin 2: E2- (GND)",
@@ -5194,7 +5194,7 @@
           "mpn": "",
           "manufacturer": "",
           "description": "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)",
-          "display_name": "J9 \u00b7 JST PH 4-pin SMD \u00b7 UART",
+          "display_name": "J9 \u00b7 JST S4B-PH-SM4-TB 4-pin \u00b7 UART",
           "pin_names": [
             "Pin 1: GND",
             "Pin 2: USART_TX (PA9)",
@@ -5218,7 +5218,7 @@
           "mpn": "",
           "manufacturer": "",
           "description": "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)",
-          "display_name": "J10 \u00b7 JST PH 4-pin SMD \u00b7 CAN",
+          "display_name": "J10 \u00b7 JST S4B-PH-SM4-TB 4-pin \u00b7 CAN",
           "pin_names": [
             "Pin 1: GND (C81 SHIELD 10 nF)",
             "Pin 2: GND",
@@ -5242,7 +5242,7 @@
           "mpn": "",
           "manufacturer": "",
           "description": "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)",
-          "display_name": "J25 \u00b7 JST PH 4-pin SMD \u00b7 ADXL1",
+          "display_name": "J25 \u00b7 JST S4B-PH-SM4-TB 4-pin \u00b7 ADXL1",
           "pin_names": [
             "Pin 1: GND",
             "Pin 2: +3.3V",
@@ -5266,7 +5266,7 @@
           "mpn": "",
           "manufacturer": "",
           "description": "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)",
-          "display_name": "J14 \u00b7 JST PH 4-pin SMD \u00b7 HX711_1",
+          "display_name": "J14 \u00b7 JST S4B-PH-SM4-TB 4-pin \u00b7 HX711_1",
           "pin_names": [
             "Pin 1: E1+ (Load Cell Excitation+)",
             "Pin 2: E1- (GND)",
@@ -5290,7 +5290,7 @@
           "mpn": "",
           "manufacturer": "",
           "description": "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)",
-          "display_name": "J16 \u00b7 JST PH 4-pin SMD \u00b7 HX711_3",
+          "display_name": "J16 \u00b7 JST S4B-PH-SM4-TB 4-pin \u00b7 HX711_3",
           "pin_names": [
             "Pin 1: E3+ (Load Cell Excitation+)",
             "Pin 2: E3- (GND)",
@@ -5314,7 +5314,7 @@
           "mpn": "",
           "manufacturer": "",
           "description": "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)",
-          "display_name": "J19 \u00b7 JST PH 5-pin SMD \u00b7 CURRENT SENSOR",
+          "display_name": "J19 \u00b7 JST S5B-PH-SM4-TB 5-pin \u00b7 CURRENT SENSOR",
           "pin_names": [
             "Pin 1: +3.3VA",
             "Pin 2: GND",

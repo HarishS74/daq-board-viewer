@@ -1,0 +1,3894 @@
+[
+  {
+    "id": "PCB-001",
+    "component": "Buzzer, polarized",
+    "value": "Buzzer",
+    "package": "Buzzer_Beeper:Buzzer_12x9.5RM7.6",
+    "mpn": "TMB12D05",
+    "manufacturer": "CLDZ",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/5v-active-electromagnetic-buzzer-pack-of-5/",
+    "substitution": "",
+    "notes": "",
+    "stage": 9,
+    "stages_used": [
+      9
+    ],
+    "mapped_refs": [
+      "BZ1"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 1,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-071"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-002",
+    "component": "Unpolarized capacitor",
+    "value": "4.7nF",
+    "package": "Capacitor_SMD:C_0402_1005Metric",
+    "mpn": "TCC0402X7R472K500AT",
+    "manufacturer": "CCTC",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/tcc0402x7r472k500at-cctc-smt-ceramic-capacitors-0402-x7r-472k4-7nf%c2%b110-rated-voltage50v-thickness0-50mm-tape/",
+    "substitution": "",
+    "notes": "",
+    "stage": 4,
+    "stages_used": [
+      4
+    ],
+    "mapped_refs": [
+      "C1"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 25,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-014"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-003",
+    "component": "Unpolarized capacitor",
+    "value": "10uF",
+    "package": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+    "mpn": "0603X106M160NT",
+    "manufacturer": "FH",
+    "qty": 17,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/0603x106m160nt-fh-16v-10uf-x5r%c2%b120-0603-multilayer-ceramic-capacitors-mlcc-smd-smt-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 2,
+    "stages_used": [
+      2,
+      4
+    ],
+    "mapped_refs": [
+      "C13",
+      "C2",
+      "C24",
+      "C26",
+      "C28",
+      "C29",
+      "C33",
+      "C34",
+      "C38",
+      "C39",
+      "C43",
+      "C46",
+      "C5",
+      "C61",
+      "C85",
+      "C87"
+    ],
+    "mapped_count": 16,
+    "qty_delta": -1,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 0,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-015"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-004",
+    "component": "Unpolarized capacitor",
+    "value": "100nF",
+    "package": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+    "mpn": "GRM188R71H104KA93D",
+    "manufacturer": "Murata Electronics",
+    "qty": 40,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/grm188r71h104ka93d-murata-electronics-50v-100nf-x7r-%c2%b110-0603-multilayer-ceramic-capacitors-mlcc-smd-smt-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 2,
+    "stages_used": [
+      2,
+      4
+    ],
+    "mapped_refs": [
+      "C10",
+      "C11",
+      "C12",
+      "C15",
+      "C19",
+      "C23",
+      "C25",
+      "C27",
+      "C3",
+      "C30",
+      "C31",
+      "C32",
+      "C35",
+      "C36",
+      "C37",
+      "C4",
+      "C40",
+      "C41",
+      "C42",
+      "C44",
+      "C45",
+      "C47",
+      "C48",
+      "C53",
+      "C54",
+      "C55",
+      "C56",
+      "C57",
+      "C58",
+      "C59",
+      "C6",
+      "C60",
+      "C66",
+      "C67",
+      "C68",
+      "C7",
+      "C8",
+      "C86",
+      "C89",
+      "C9",
+      "C90",
+      "C91",
+      "C92"
+    ],
+    "mapped_count": 43,
+    "qty_delta": 3,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "Received",
+    "initial_on_hand": 20,
+    "inv_match_method": "value_package",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-067"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-005",
+    "component": "Unpolarized capacitor",
+    "value": "4.7uF",
+    "package": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+    "mpn": "",
+    "manufacturer": "",
+    "qty": 2,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/tcc0603x7r472k251ct-cctc-smt-ceramic-capacitors-0603-x7r-472k4-7nf%c2%b110-rated-voltage250v-thickness0-80mm-tape/",
+    "substitution": "",
+    "notes": "",
+    "stage": 4,
+    "stages_used": [
+      4
+    ],
+    "mapped_refs": [
+      "C16",
+      "C52"
+    ],
+    "mapped_count": 2,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": true,
+    "procurement_verify_reason": "Supplier link references TCC0603X7R472K251CT (4.7 nF) instead of BOM Value 4.7 uF 0603; verify reel before fitting.",
+    "procurement_status": "",
+    "initial_on_hand": 16,
+    "inv_match_method": "value_package",
+    "inv_confidence": "medium",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-068"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-006",
+    "component": "Unpolarized capacitor",
+    "value": "2.2uF",
+    "package": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+    "mpn": "GRM188C71E225KE11D",
+    "manufacturer": "Murata Electronics",
+    "qty": 3,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/grm188c71e225ke11d-murata-electronics-25v-2-2uf-x7s-%c2%b110-0603-multilayer-ceramic-capacitors-mlcc-smd-smt-rohs-2/",
+    "substitution": "",
+    "notes": "",
+    "stage": 2,
+    "stages_used": [
+      2,
+      4
+    ],
+    "mapped_refs": [
+      "C17",
+      "C18",
+      "C71"
+    ],
+    "mapped_count": 3,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 3,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-016"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-007",
+    "component": "Unpolarized capacitor",
+    "value": "18pF",
+    "package": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+    "mpn": "GRM1885C1H180GA01D",
+    "manufacturer": "Murata Electronics",
+    "qty": 4,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/grm1885c1h180ga01d-murata-cap-ceramic-18pf-50v-c0g-2-pad-smd-0603-125c-t-r/",
+    "substitution": "",
+    "notes": "",
+    "stage": 4,
+    "stages_used": [
+      4
+    ],
+    "mapped_refs": [
+      "C20",
+      "C21",
+      "C49",
+      "C50"
+    ],
+    "mapped_count": 4,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 30,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-017"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-008",
+    "component": "Unpolarized capacitor",
+    "value": "10nF",
+    "package": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+    "mpn": "GRM188R72A103KA01D",
+    "manufacturer": "Murata Electronics",
+    "qty": 7,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/grm188r72a103ka01d-murata-electronics-100v-10nf-x7r-%c2%b110-0603-multilayer-ceramic-capacitors-mlcc-smd-smt-rohs-2/",
+    "substitution": "",
+    "notes": "",
+    "stage": 4,
+    "stages_used": [
+      4
+    ],
+    "mapped_refs": [
+      "C14",
+      "C51",
+      "C65",
+      "C69",
+      "C70",
+      "C81",
+      "C82",
+      "C84"
+    ],
+    "mapped_count": 8,
+    "qty_delta": 1,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 16,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-018"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-009",
+    "component": "Unpolarized capacitor",
+    "value": "22nF",
+    "package": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+    "mpn": "GCJ188R71H223KA01D",
+    "manufacturer": "Murata Electronics",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/gcj188r71h223ka01d-murata-electronics-50v-22nf-x7r-%c2%b110-0603-multilayer-ceramic-capacitors-mlcc-smd-smt-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 4,
+    "stages_used": [
+      4
+    ],
+    "mapped_refs": [
+      "C62"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 35,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-019"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-010",
+    "component": "Unpolarized capacitor",
+    "value": "6.8nF",
+    "package": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+    "mpn": "GCM188R72A682KA37D",
+    "manufacturer": "Murata Electronics",
+    "qty": 2,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/gcm188r72a682ka37d-murata-electronics-100v-6-8nf-x7r-%c2%b110-0603-multilayer-ceramic-capacitors-mlcc-smd-smt-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 4,
+    "stages_used": [
+      4
+    ],
+    "mapped_refs": [
+      "C63",
+      "C64"
+    ],
+    "mapped_count": 2,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 25,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-020"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-011",
+    "component": "X7R",
+    "value": "4.7uF",
+    "package": "Capacitor_SMD:C_1206_3216Metric",
+    "mpn": "GRM319R61H475KA12D",
+    "manufacturer": "Murata Electronics",
+    "qty": 2,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/grm319r61h475ka12d-murata-electronics-50v-4-7uf-x5r-%c2%b110-1206-multilayer-ceramic-capacitors-mlcc-smd-smt-rohs-2/",
+    "substitution": "",
+    "notes": "",
+    "stage": 2,
+    "stages_used": [
+      2
+    ],
+    "mapped_refs": [
+      "C72",
+      "C73"
+    ],
+    "mapped_count": 2,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": true,
+    "procurement_verify_reason": "Supplier description differs from BOM Value (4.7 uF 1206 X5R); verify capacitor dielectric and rating.",
+    "procurement_status": "",
+    "initial_on_hand": 6,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-021"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-012",
+    "component": "X7R",
+    "value": "470nF",
+    "package": "Capacitor_SMD:C_1206_3216Metric",
+    "mpn": "1206B474K101NT",
+    "manufacturer": "FH",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/1206b474k101nt-fh-100v-470nf-x7r%c2%b110-1206-multilayer-ceramic-capacitors-mlcc-smd-smt-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 2,
+    "stages_used": [
+      2
+    ],
+    "mapped_refs": [
+      "C74"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 14,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-022"
+    ],
+    "shared_stock_pool": true
+  },
+  {
+    "id": "PCB-013",
+    "component": "Unpolarized capacitor",
+    "value": "470nF",
+    "package": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+    "mpn": "CS1608X7R474K250NRB",
+    "manufacturer": "SAMWHA",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/cs1608x7r474k250nrb-samwha-25v-470nf-x7r-0603-multilayer-ceramic-capacitors-mlcc-smd-smt-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 2,
+    "stages_used": [
+      2
+    ],
+    "mapped_refs": [
+      "C75"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 45,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-023"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-014",
+    "component": "Unpolarized capacitor",
+    "value": "1uF",
+    "package": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
+    "mpn": "GCM21BR71E105KA56K",
+    "manufacturer": "Murata Electronics",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/gcm21br71e105ka56k-murata-electronics-25v-1uf-x7r-%c2%b110-0805-multilayer-ceramic-capacitors-mlcc-smd-smt-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 2,
+    "stages_used": [
+      2
+    ],
+    "mapped_refs": [
+      "C76"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 8,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-024"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-015",
+    "component": "Unpolarized capacitor",
+    "value": "12pF",
+    "package": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+    "mpn": "TCC0603COG120G500CT",
+    "manufacturer": "CCTC",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/tcc0603cog120g500ct-cctc-smt-ceramic-capacitors-0603-cog-120g12pf%c2%b12-0-rated-voltage50v-thickness0-80mm-tape/",
+    "substitution": "",
+    "notes": "",
+    "stage": 2,
+    "stages_used": [
+      2
+    ],
+    "mapped_refs": [
+      "C77"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 45,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-025"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-016",
+    "component": "X7R",
+    "value": "47uF",
+    "package": "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
+    "mpn": "GRM31CR61E476ME44L",
+    "manufacturer": "Murata Electronics",
+    "qty": 2,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/grm31cr61e476me44l-murata-25v-47uf-x5r-%c2%b120-1206-multilayer-ceramic-capacitors-mlcc-smd-smt-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 2,
+    "stages_used": [
+      2
+    ],
+    "mapped_refs": [
+      "C78",
+      "C79"
+    ],
+    "mapped_count": 2,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": true,
+    "procurement_verify_reason": "Supplier description differs from BOM Value (47 uF 1206); verify capacitance, package, and voltage rating.",
+    "procurement_status": "",
+    "initial_on_hand": 0,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-026"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-017",
+    "component": "X7R",
+    "value": "470nF",
+    "package": "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
+    "mpn": "1206B474K101NT",
+    "manufacturer": "FH",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/1206b474k101nt-fh-100v-470nf-x7r%c2%b110-1206-multilayer-ceramic-capacitors-mlcc-smd-smt-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 2,
+    "stages_used": [
+      2,
+      4
+    ],
+    "mapped_refs": [
+      "C80",
+      "C88"
+    ],
+    "mapped_count": 2,
+    "qty_delta": 1,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 14,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-022"
+    ],
+    "shared_stock_pool": true
+  },
+  {
+    "id": "PCB-018",
+    "component": "Light emitting diode-RED",
+    "value": "MCU_PWR_LED",
+    "package": "Diode_SMD:D_0805_2012Metric_Pad1.15x1.40mm_HandSolder",
+    "mpn": "XL-2012VRC",
+    "manufacturer": "Xinglight",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/xl-2012vrc-xinglight-5ma-90mcd-red-lens-615nm630nm-positive-stick-red-120-75mw-2-7v3-3v-0805-led-indication-discrete-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 9,
+    "stages_used": [
+      9
+    ],
+    "mapped_refs": [
+      "D1"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 0,
+    "inv_match_method": "unmatched",
+    "inv_confidence": "none",
+    "substitute_confirm": false,
+    "inv_ids": [],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-019",
+    "component": "Light emitting diode/RED",
+    "value": "M_PWR",
+    "package": "Diode_SMD:D_0805_2012Metric_Pad1.15x1.40mm_HandSolder",
+    "mpn": "XL-2012VRC",
+    "manufacturer": "Xinglight",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/xl-2012vrc-xinglight-5ma-90mcd-red-lens-615nm630nm-positive-stick-red-120-75mw-2-7v3-3v-0805-led-indication-discrete-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 9,
+    "stages_used": [
+      9
+    ],
+    "mapped_refs": [
+      "D2"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 0,
+    "inv_match_method": "unmatched",
+    "inv_confidence": "none",
+    "substitute_confirm": false,
+    "inv_ids": [],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-020",
+    "component": "Do-214",
+    "value": "SMAJ36A",
+    "package": "Diode_SMD:D_SMA",
+    "mpn": "SMAJ36A-13-F",
+    "manufacturer": "Diodes Incorporated",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/smaj36a-13-f-diodes-incorporated-6-9a8-20us-400w-58-1v-44-2v-unidirectional-36v-smado-214ac-esd-and-surge-protection-tvs-esd-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 2,
+    "stages_used": [
+      2
+    ],
+    "mapped_refs": [
+      "D3"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 18,
+    "inv_match_method": "value_description",
+    "inv_confidence": "medium",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-076"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-021",
+    "component": "SOT-23",
+    "value": "BAT54S",
+    "package": "Package_TO_SOT_SMD:SOT-23",
+    "mpn": "BAT54S-7-F",
+    "manufacturer": "Diodes Incorporated",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/bat54s-7-f-diodes-incorporated-30v-1-pair-series-connection-800mv100ma-200ma-sot-23-schottky-diodes-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 8,
+    "stages_used": [
+      8
+    ],
+    "mapped_refs": [
+      "D4"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 28,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-027"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-022",
+    "component": "SOT-123",
+    "value": "BZT52C15_RHG",
+    "package": "BZT52C15_RHG:DIO_BZT52C15_RHG",
+    "mpn": "",
+    "manufacturer": "",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/bzt52c15-slkor-independent-type-13-8v15-6v-500mw-15v-sod-123-zener-diodes-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 8,
+    "stages_used": [
+      8
+    ],
+    "mapped_refs": [],
+    "mapped_count": 0,
+    "qty_delta": -1,
+    "hold": true,
+    "hold_reason": "Custom BZT52C15_RHG footprint: verify pad polarity/dimensions; absent from current 3D STEP/GLB.",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 8,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-028"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-023",
+    "component": "SOD-523",
+    "value": "1N4148WT",
+    "package": "Diode_SMD:D_SOD-523",
+    "mpn": "1N4148WT",
+    "manufacturer": "SEMTECH",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/1n4148wt-semtech-100v-independent-type-1v50ma-4ns-125ma-sod-523-switching-diodes-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 8,
+    "stages_used": [
+      8
+    ],
+    "mapped_refs": [
+      "D6"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 8,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-029"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-024",
+    "component": "Light emitting diode",
+    "value": "GREEN",
+    "package": "LED_SMD:LED_0805_2012Metric",
+    "mpn": "",
+    "manufacturer": "",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/0805-surface-mount-led-green-50-pcs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 9,
+    "stages_used": [
+      9
+    ],
+    "mapped_refs": [
+      "D7"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 1,
+    "inv_match_method": "value_package",
+    "inv_confidence": "medium",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-030"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-025",
+    "component": "SOD-882",
+    "value": "PESD3V3S1UL",
+    "package": "Diode_SMD:D_SOD-882",
+    "mpn": "PESD3V3S1UL,315",
+    "manufacturer": "NEXPERIA",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/pesd3v3s1ul315-nexperia-pesd3v3s1ul315-esd-protection-device-20-v-sod-882-2-pins-3-3-v-pesdxs1ul/",
+    "substitution": "",
+    "notes": "",
+    "stage": 7,
+    "stages_used": [
+      7
+    ],
+    "mapped_refs": [
+      "D10",
+      "D11",
+      "D8"
+    ],
+    "mapped_count": 3,
+    "qty_delta": 2,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 1,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-031"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-026",
+    "component": "Light emitting diode",
+    "value": "BLUE",
+    "package": "LED_SMD:LED_0805_2012Metric",
+    "mpn": "17-21/BHC-AP1Q2/3T",
+    "manufacturer": "EVERLIGHT",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/17-21-bhc-ap1q2-3t-everlight-blue-471nm-led-indication-discrete-3-3v-0805-2012-metric/",
+    "substitution": "",
+    "notes": "",
+    "stage": 9,
+    "stages_used": [
+      9
+    ],
+    "mapped_refs": [
+      "D9"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 0,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-032"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-027",
+    "component": "Light emitting diode",
+    "value": "RED",
+    "package": "LED_SMD:LED_0805_2012Metric",
+    "mpn": "17-215SURC/S530-A2/TR8",
+    "manufacturer": "EVERLIGHT",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/17-215surc-s530-a2-tr8-everlight-red-624nm-led-indication-discrete-2v-0805-2012-metric/",
+    "substitution": "",
+    "notes": "",
+    "stage": 9,
+    "stages_used": [
+      9
+    ],
+    "mapped_refs": [
+      "D14"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 8,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-033"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-028",
+    "component": "Resettable fuse, polymeric positive temperature coefficient",
+    "value": "3A",
+    "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+    "mpn": "0467003.NRHF",
+    "manufacturer": "LITTELFUSE",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/0467003-nrhf-littelfuse-0467003-nr-fuse-surface-mount-3-a-very-fast-acting-32-vac-32-vdc-0603-1608-metric-467/",
+    "substitution": "",
+    "notes": "",
+    "stage": 2,
+    "stages_used": [
+      2
+    ],
+    "mapped_refs": [
+      "F1"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": true,
+    "hold_reason": "Fuse 0467003.NRHF package/footprint requires confirmation before assembly (PDF HOLD).",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 0,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-034"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-029",
+    "component": "Ferrite bead",
+    "value": "100R to 600R 100Mhz 1A",
+    "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+    "mpn": "BLM18PG121SN1D",
+    "manufacturer": "MURATA",
+    "qty": 3,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/blm18pg121sn1d-murata-ferrite-bead-0603-1608-metric-120-ohm-2-a-blm18p-0-05-ohm-%c2%b1-25/",
+    "substitution": "",
+    "notes": "",
+    "stage": 2,
+    "stages_used": [
+      2
+    ],
+    "mapped_refs": [
+      "FB1",
+      "FB2",
+      "FB3"
+    ],
+    "mapped_count": 3,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 24,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-035"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-030",
+    "component": "use AP2114 or AMS1117 3.3v",
+    "value": "AP2114H-3.3TRG1",
+    "package": "AP2114H-3.3TRG1:SOT230P700X180-4N",
+    "mpn": "AP2114H-3.3TRG1",
+    "manufacturer": "Diodes Incorporated",
+    "qty": 2,
+    "supplier": "Robu.in",
+    "supplier_part_num": "621-AP2114H-3.3TRG1",
+    "supplier_link": "https://robu.in/product/1-month-warranty-385/",
+    "substitution": "",
+    "notes": "",
+    "stage": 2,
+    "stages_used": [
+      2
+    ],
+    "mapped_refs": [
+      "IC1",
+      "IC2"
+    ],
+    "mapped_count": 2,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 6,
+    "inv_match_method": "substitute_note",
+    "inv_confidence": "medium",
+    "substitute_confirm": true,
+    "inv_ids": [
+      "INV-036"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-031",
+    "component": "USB 2.0-only 16P Type-C Receptacle connector",
+    "value": "USB_C_Receptacle_USB2.0_16P",
+    "package": "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+    "mpn": "TYPE-C-31-M-12",
+    "manufacturer": "Hroparts",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/type-c-31-m-12-hroparts-5a-1-16p-female-type-c-smd-usb-connectors-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 9,
+    "stages_used": [
+      9
+    ],
+    "mapped_refs": [
+      "J1"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 1,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-037"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-032",
+    "component": "",
+    "value": "BOOT",
+    "package": "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical",
+    "mpn": "",
+    "manufacturer": "",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/2-54mm-1x40-pin-male-single-row-straight-short-header-strip-pack-of-3/",
+    "substitution": "",
+    "notes": "",
+    "stage": 9,
+    "stages_used": [
+      9
+    ],
+    "mapped_refs": [
+      "J2"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 8,
+    "inv_match_method": "value_package",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-038"
+    ],
+    "shared_stock_pool": true
+  },
+  {
+    "id": "PCB-033",
+    "component": "",
+    "value": "RESET",
+    "package": "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical",
+    "mpn": "",
+    "manufacturer": "",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/2-54mm-1x40-pin-male-single-row-straight-short-header-strip-pack-of-3/",
+    "substitution": "",
+    "notes": "",
+    "stage": 9,
+    "stages_used": [
+      9
+    ],
+    "mapped_refs": [
+      "J3"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 8,
+    "inv_match_method": "value_package",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-038"
+    ],
+    "shared_stock_pool": true
+  },
+  {
+    "id": "PCB-034",
+    "component": "",
+    "value": "BOOT_3.3v",
+    "package": "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical",
+    "mpn": "",
+    "manufacturer": "",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/2-54mm-1x40-pin-male-single-row-straight-short-header-strip-pack-of-3/",
+    "substitution": "",
+    "notes": "",
+    "stage": 9,
+    "stages_used": [
+      9
+    ],
+    "mapped_refs": [
+      "J4"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 8,
+    "inv_match_method": "value_package",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-038"
+    ],
+    "shared_stock_pool": true
+  },
+  {
+    "id": "PCB-035",
+    "component": "",
+    "value": "RESET_GND",
+    "package": "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical",
+    "mpn": "",
+    "manufacturer": "",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/2-54mm-1x40-pin-male-single-row-straight-short-header-strip-pack-of-3/",
+    "substitution": "",
+    "notes": "",
+    "stage": 9,
+    "stages_used": [
+      9
+    ],
+    "mapped_refs": [
+      "J5"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 8,
+    "inv_match_method": "value_package",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-038"
+    ],
+    "shared_stock_pool": true
+  },
+  {
+    "id": "PCB-036",
+    "component": "1 Port RJ45 Magjack Connector Through Hole 10/100 Base-T, AutoMDIX",
+    "value": "RJ45_Hanrun_HR911105A_Horizontal",
+    "package": "Connector_RJ:RJ45_Hanrun_HR911105A_Horizontal",
+    "mpn": "HR911105A",
+    "manufacturer": "HANRUN",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/1-month-warranty-365/",
+    "substitution": "",
+    "notes": "",
+    "stage": 9,
+    "stages_used": [
+      9
+    ],
+    "mapped_refs": [
+      "J6"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 2,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-039"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-037",
+    "component": "DC Barrel Jack with an internal switch",
+    "value": "Barrel_Jack_Switch",
+    "package": "Connector_BarrelJack:BarrelJack_GCT_DCJ200-10-A_Horizontal",
+    "mpn": "DC-005",
+    "manufacturer": "GCT",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/dc-005-female-dc-power-jack-supply-socket-5-5x2-1mm/",
+    "substitution": "",
+    "notes": "",
+    "stage": 2,
+    "stages_used": [
+      2
+    ],
+    "mapped_refs": [
+      "J7"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 3,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-040"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-038",
+    "component": "",
+    "value": "XT60PW-M",
+    "package": "XT60_MALE:CONN_XT60PW-M_AMA",
+    "mpn": "XT60PW-M",
+    "manufacturer": "Amass",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/amass-xt60pw30-male-connector-xt60pw-m-g-y/",
+    "substitution": "",
+    "notes": "",
+    "stage": 2,
+    "stages_used": [
+      2
+    ],
+    "mapped_refs": [
+      "J8"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 1,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-041"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-039",
+    "component": "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)",
+    "value": "UART",
+    "package": "Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+    "mpn": "",
+    "manufacturer": "",
+    "qty": 1,
+    "supplier": "Sunrom Electroncis",
+    "supplier_part_num": "",
+    "supplier_link": "",
+    "substitution": "",
+    "notes": "",
+    "stage": 9,
+    "stages_used": [
+      9
+    ],
+    "mapped_refs": [
+      "J9"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 7,
+    "inv_match_method": "pin_count_series",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-077"
+    ],
+    "shared_stock_pool": true
+  },
+  {
+    "id": "PCB-040",
+    "component": "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)",
+    "value": "CAN",
+    "package": "Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+    "mpn": "",
+    "manufacturer": "",
+    "qty": 1,
+    "supplier": "Sunrom Electroncis",
+    "supplier_part_num": "",
+    "supplier_link": "",
+    "substitution": "",
+    "notes": "",
+    "stage": 9,
+    "stages_used": [
+      9
+    ],
+    "mapped_refs": [
+      "J10"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 8,
+    "inv_match_method": "pin_count_series",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-081"
+    ],
+    "shared_stock_pool": true
+  },
+  {
+    "id": "PCB-041",
+    "component": "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)",
+    "value": "RPM_D",
+    "package": "Connector_JST:JST_GH_SM03B-GHS-TB_1x03-1MP_P1.25mm_Horizontal",
+    "mpn": "",
+    "manufacturer": "",
+    "qty": 1,
+    "supplier": "Sunrom Electroncis",
+    "supplier_part_num": "",
+    "supplier_link": "",
+    "substitution": "",
+    "notes": "",
+    "stage": 9,
+    "stages_used": [
+      9
+    ],
+    "mapped_refs": [
+      "J11"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 17,
+    "inv_match_method": "pin_count_series",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-078"
+    ],
+    "shared_stock_pool": true
+  },
+  {
+    "id": "PCB-042",
+    "component": "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)",
+    "value": "RPM_A",
+    "package": "Connector_JST:JST_GH_SM03B-GHS-TB_1x03-1MP_P1.25mm_Horizontal",
+    "mpn": "",
+    "manufacturer": "",
+    "qty": 1,
+    "supplier": "Sunrom Electroncis",
+    "supplier_part_num": "",
+    "supplier_link": "",
+    "substitution": "",
+    "notes": "",
+    "stage": 9,
+    "stages_used": [
+      9
+    ],
+    "mapped_refs": [
+      "J12"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 17,
+    "inv_match_method": "pin_count_series",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-078"
+    ],
+    "shared_stock_pool": true
+  },
+  {
+    "id": "PCB-043",
+    "component": "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)",
+    "value": "RPM_2",
+    "package": "Connector_JST:JST_GH_SM03B-GHS-TB_1x03-1MP_P1.25mm_Horizontal",
+    "mpn": "",
+    "manufacturer": "",
+    "qty": 1,
+    "supplier": "Sunrom Electroncis",
+    "supplier_part_num": "",
+    "supplier_link": "",
+    "substitution": "",
+    "notes": "",
+    "stage": 9,
+    "stages_used": [
+      9
+    ],
+    "mapped_refs": [
+      "J13"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 17,
+    "inv_match_method": "pin_count_series",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-078"
+    ],
+    "shared_stock_pool": true
+  },
+  {
+    "id": "PCB-044",
+    "component": "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)",
+    "value": "HX711_1",
+    "package": "Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+    "mpn": "",
+    "manufacturer": "",
+    "qty": 1,
+    "supplier": "Sunrom Electroncis",
+    "supplier_part_num": "",
+    "supplier_link": "",
+    "substitution": "",
+    "notes": "",
+    "stage": 9,
+    "stages_used": [
+      9
+    ],
+    "mapped_refs": [
+      "J14"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 17,
+    "inv_match_method": "pin_count_series",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-078"
+    ],
+    "shared_stock_pool": true
+  },
+  {
+    "id": "PCB-045",
+    "component": "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)",
+    "value": "HX711_2",
+    "package": "Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+    "mpn": "",
+    "manufacturer": "",
+    "qty": 1,
+    "supplier": "Sunrom Electroncis",
+    "supplier_part_num": "",
+    "supplier_link": "",
+    "substitution": "",
+    "notes": "",
+    "stage": 9,
+    "stages_used": [
+      9
+    ],
+    "mapped_refs": [
+      "J15"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 8,
+    "inv_match_method": "pin_count_series",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-079"
+    ],
+    "shared_stock_pool": true
+  },
+  {
+    "id": "PCB-046",
+    "component": "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)",
+    "value": "HX711_3",
+    "package": "Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+    "mpn": "",
+    "manufacturer": "",
+    "qty": 1,
+    "supplier": "Sunrom Electroncis",
+    "supplier_part_num": "",
+    "supplier_link": "",
+    "substitution": "",
+    "notes": "",
+    "stage": 9,
+    "stages_used": [
+      9
+    ],
+    "mapped_refs": [
+      "J16"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 8,
+    "inv_match_method": "pin_count_series",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-079"
+    ],
+    "shared_stock_pool": true
+  },
+  {
+    "id": "PCB-047",
+    "component": "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)",
+    "value": "ESC",
+    "package": "Connector_PinSocket_2.54mm:PinSocket_1x03_P2.54mm_Horizontal",
+    "mpn": "",
+    "manufacturer": "",
+    "qty": 1,
+    "supplier": "Sunrom Electroncis",
+    "supplier_part_num": "",
+    "supplier_link": "",
+    "substitution": "",
+    "notes": "",
+    "stage": 9,
+    "stages_used": [
+      9
+    ],
+    "mapped_refs": [
+      "J17"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 0,
+    "inv_match_method": "unmatched",
+    "inv_confidence": "none",
+    "substitute_confirm": false,
+    "inv_ids": [],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-048",
+    "component": "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)",
+    "value": "VOLTAGE_SENSE",
+    "package": "Connector_JST:JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal",
+    "mpn": "",
+    "manufacturer": "",
+    "qty": 1,
+    "supplier": "Sunrom Electroncis",
+    "supplier_part_num": "",
+    "supplier_link": "",
+    "substitution": "",
+    "notes": "",
+    "stage": 9,
+    "stages_used": [
+      9
+    ],
+    "mapped_refs": [
+      "J18"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 7,
+    "inv_match_method": "pin_count_series",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-077"
+    ],
+    "shared_stock_pool": true
+  },
+  {
+    "id": "PCB-049",
+    "component": "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)",
+    "value": "CURRENT SENSOR",
+    "package": "Connector_JST:JST_GH_SM05B-GHS-TB_1x05-1MP_P1.25mm_Horizontal",
+    "mpn": "",
+    "manufacturer": "",
+    "qty": 1,
+    "supplier": "Sunrom Electroncis",
+    "supplier_part_num": "",
+    "supplier_link": "",
+    "substitution": "",
+    "notes": "",
+    "stage": 9,
+    "stages_used": [
+      9
+    ],
+    "mapped_refs": [
+      "J19"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 17,
+    "inv_match_method": "pin_count_series",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-078"
+    ],
+    "shared_stock_pool": true
+  },
+  {
+    "id": "PCB-050",
+    "component": "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)",
+    "value": "SWD",
+    "package": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
+    "mpn": "",
+    "manufacturer": "",
+    "qty": 1,
+    "supplier": "Sunrom Electroncis",
+    "supplier_part_num": "",
+    "supplier_link": "",
+    "substitution": "",
+    "notes": "",
+    "stage": 9,
+    "stages_used": [
+      9
+    ],
+    "mapped_refs": [
+      "J21"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 8,
+    "inv_match_method": "value_package",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-038"
+    ],
+    "shared_stock_pool": true
+  },
+  {
+    "id": "PCB-051",
+    "component": "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)",
+    "value": "TEMP1",
+    "package": "Connector_JST:JST_GH_SM03B-GHS-TB_1x03-1MP_P1.25mm_Horizontal",
+    "mpn": "",
+    "manufacturer": "",
+    "qty": 1,
+    "supplier": "Sunrom Electroncis",
+    "supplier_part_num": "",
+    "supplier_link": "",
+    "substitution": "",
+    "notes": "",
+    "stage": 9,
+    "stages_used": [
+      9
+    ],
+    "mapped_refs": [
+      "J23"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 17,
+    "inv_match_method": "pin_count_series",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-078"
+    ],
+    "shared_stock_pool": true
+  },
+  {
+    "id": "PCB-052",
+    "component": "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)",
+    "value": "TEMP2",
+    "package": "Connector_JST:JST_GH_SM03B-GHS-TB_1x03-1MP_P1.25mm_Horizontal",
+    "mpn": "",
+    "manufacturer": "",
+    "qty": 1,
+    "supplier": "Sunrom Electroncis",
+    "supplier_part_num": "",
+    "supplier_link": "",
+    "substitution": "",
+    "notes": "",
+    "stage": 9,
+    "stages_used": [
+      9
+    ],
+    "mapped_refs": [
+      "J24"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 17,
+    "inv_match_method": "pin_count_series",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-078"
+    ],
+    "shared_stock_pool": true
+  },
+  {
+    "id": "PCB-053",
+    "component": "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)",
+    "value": "ADXL1",
+    "package": "Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+    "mpn": "",
+    "manufacturer": "",
+    "qty": 1,
+    "supplier": "Sunrom Electroncis",
+    "supplier_part_num": "",
+    "supplier_link": "",
+    "substitution": "",
+    "notes": "",
+    "stage": 9,
+    "stages_used": [
+      9
+    ],
+    "mapped_refs": [
+      "J25"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 8,
+    "inv_match_method": "pin_count_series",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-081"
+    ],
+    "shared_stock_pool": true
+  },
+  {
+    "id": "PCB-054",
+    "component": "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)",
+    "value": "ADXL2",
+    "package": "Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+    "mpn": "",
+    "manufacturer": "",
+    "qty": 1,
+    "supplier": "Sunrom Electroncis",
+    "supplier_part_num": "",
+    "supplier_link": "",
+    "substitution": "",
+    "notes": "",
+    "stage": 9,
+    "stages_used": [
+      9
+    ],
+    "mapped_refs": [
+      "J26"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 7,
+    "inv_match_method": "pin_count_series",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-080"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-055",
+    "component": "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)",
+    "value": "I2C2",
+    "package": "Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal",
+    "mpn": "",
+    "manufacturer": "",
+    "qty": 1,
+    "supplier": "Sunrom Electroncis",
+    "supplier_part_num": "",
+    "supplier_link": "",
+    "substitution": "",
+    "notes": "",
+    "stage": 9,
+    "stages_used": [
+      9
+    ],
+    "mapped_refs": [
+      "J27"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 8,
+    "inv_match_method": "pin_count_series",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-081"
+    ],
+    "shared_stock_pool": true
+  },
+  {
+    "id": "PCB-056",
+    "component": "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)",
+    "value": "SPI2",
+    "package": "Connector_JST:JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal",
+    "mpn": "",
+    "manufacturer": "",
+    "qty": 1,
+    "supplier": "Sunrom Electroncis",
+    "supplier_part_num": "",
+    "supplier_link": "",
+    "substitution": "",
+    "notes": "",
+    "stage": 9,
+    "stages_used": [
+      9
+    ],
+    "mapped_refs": [
+      "J28"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 8,
+    "inv_match_method": "pin_count_series",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-081"
+    ],
+    "shared_stock_pool": true
+  },
+  {
+    "id": "PCB-057",
+    "component": "Inductor",
+    "value": "10uH",
+    "package": "Inductor_SMD:SRR1280A101M",
+    "mpn": "SRR1280-100M",
+    "manufacturer": "BOURNS",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/srr1280-100m-bourns-srr1280-100m-inductor-shielded-10uh-6-3a-smd/",
+    "substitution": "",
+    "notes": "",
+    "stage": 2,
+    "stages_used": [
+      2
+    ],
+    "mapped_refs": [
+      "L1"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": true,
+    "hold_reason": "Inductor SRR1280-100M footprint/package requires confirmation before assembly (PDF HOLD).",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 2,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-042"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-058",
+    "component": "General Purpose PNP Transistor, 1.5A Ic, 25V Vce, SOT-23",
+    "value": "SS8550",
+    "package": "Package_TO_SOT_SMD:SOT-23",
+    "mpn": "SS8550 Y2",
+    "manufacturer": "JCET",
+    "qty": 3,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/ss8550-y2range200-350-jcet-25v-300mw-200100ma1v-1-5a-pnp-sot-23-bipolar-bjt-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 8,
+    "stages_used": [
+      8
+    ],
+    "mapped_refs": [
+      "Q1",
+      "Q2",
+      "Q3"
+    ],
+    "mapped_count": 3,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 7,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-043"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-059",
+    "component": "",
+    "value": "IRF4905STRLPBF",
+    "package": "IRF4905STRLPBF:TRAN_IRF4905STRLPBF_INF",
+    "mpn": "IRF4905STRLPBF",
+    "manufacturer": "Infineon Technologies",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/irf4905strlpbf-infineon-technologies-55v-42a-20m%cf%8910v42a-170w-1-piece-p-channel-d2pak-mosfets-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 2,
+    "stages_used": [
+      2
+    ],
+    "mapped_refs": [
+      "Q4"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": true,
+    "hold_reason": "Custom IRF4905 footprint (D2PAK candidate): confirm tab/lead mapping and thermal pad before soldering.",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 1,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-044"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-060",
+    "component": "0.1A Ic, 45V Vce, NPN Transistor, SOT-23",
+    "value": "BC847",
+    "package": "Package_TO_SOT_SMD:SOT-23",
+    "mpn": "BC847",
+    "manufacturer": "Foshan Blue Rocket Elec",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/1-month-warranty-387/",
+    "substitution": "",
+    "notes": "",
+    "stage": 8,
+    "stages_used": [
+      8
+    ],
+    "mapped_refs": [
+      "Q5"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 8,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-045"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-061",
+    "component": "Resistor",
+    "value": "5.1K",
+    "package": "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder",
+    "mpn": "0402WGJ0512TCE",
+    "manufacturer": "Uniohm/Royal-ohm",
+    "qty": 2,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/0402wgj0512tce-uniohm-royal-ohm-62-5mw-thick-film-resistors-50v-%c2%b1100ppm-%e2%84%83-%c2%b15-5-1k%cf%89-0402-chip-resistor-surface-mount-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 4,
+    "stages_used": [
+      4
+    ],
+    "mapped_refs": [
+      "R1",
+      "R2"
+    ],
+    "mapped_count": 2,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 96,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-046"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-062",
+    "component": "Resistor",
+    "value": "1M",
+    "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+    "mpn": "RT0603BRD071ML",
+    "manufacturer": "YAGEO",
+    "qty": 2,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/rt0603brd071ml-yageo-res-thin-film-0603-1m-ohm-0-1-0-1w1-10w-%c2%b125ppm-c-pad-smd-t-r/",
+    "substitution": "",
+    "notes": "",
+    "stage": 4,
+    "stages_used": [
+      4
+    ],
+    "mapped_refs": [
+      "R3",
+      "R40"
+    ],
+    "mapped_count": 2,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 3,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-047"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-063",
+    "component": "Resistor",
+    "value": "22R",
+    "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+    "mpn": "AC0603FR-0722RL",
+    "manufacturer": "YAGEO",
+    "qty": 3,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/ac0603fr-0722rl-yageo-res-thick-film-0603-22-ohm-1-0-1w1-10w-%c2%b1100ppm-c-pad-smd-t-r-automotive-aec-q200/",
+    "substitution": "",
+    "notes": "",
+    "stage": 4,
+    "stages_used": [
+      4
+    ],
+    "mapped_refs": [
+      "R27",
+      "R4",
+      "R5"
+    ],
+    "mapped_count": 3,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 14,
+    "inv_match_method": "value_package",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-069"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-064",
+    "component": "Resistor",
+    "value": "1K",
+    "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+    "mpn": "0603WAJ0102T5E",
+    "manufacturer": "Uniohm/Royal-ohm",
+    "qty": 7,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/0603waj0102t5e-uniohm-royal-ohm-100mw-thick-film-resistors-75v-%c2%b1100ppm-%e2%84%83%c2%b15-1k%cf%89-0603-chip-resistor-surface-mount-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 4,
+    "stages_used": [
+      4
+    ],
+    "mapped_refs": [
+      "R26",
+      "R57",
+      "R59",
+      "R60",
+      "R66",
+      "R8",
+      "R88"
+    ],
+    "mapped_count": 7,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 140,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-048"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-065",
+    "component": "Resistor",
+    "value": "10K",
+    "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+    "mpn": "AC0603FR-0710KL",
+    "manufacturer": "YAGEO",
+    "qty": 15,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/ac0603fr-0710kl-yageo-res-thick-film-0603-10k-ohm-1-0-1w1-10w-%c2%b1100ppm-c-pad-smd-t-r-automotive-aec-q200/",
+    "substitution": "",
+    "notes": "",
+    "stage": 4,
+    "stages_used": [
+      4
+    ],
+    "mapped_refs": [
+      "R105",
+      "R28",
+      "R29",
+      "R30",
+      "R31",
+      "R32",
+      "R33",
+      "R34",
+      "R35",
+      "R36",
+      "R37",
+      "R38",
+      "R39",
+      "R7",
+      "R9"
+    ],
+    "mapped_count": 15,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 10,
+    "inv_match_method": "value_package",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-072"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-066",
+    "component": "Resistor",
+    "value": "100R",
+    "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+    "mpn": "RT0603BRD07100RL",
+    "manufacturer": "YAGEO",
+    "qty": 15,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/rt0603brd07100rl-yageo-res-thin-film-0603-100-ohm-0-1-0-1w1-10w-%c2%b125ppm-c-pad-smd-t-r/",
+    "substitution": "",
+    "notes": "",
+    "stage": 4,
+    "stages_used": [
+      4
+    ],
+    "mapped_refs": [
+      "R101",
+      "R102",
+      "R12",
+      "R13",
+      "R14",
+      "R15",
+      "R18",
+      "R19",
+      "R22",
+      "R23",
+      "R6",
+      "R79",
+      "R86",
+      "R87"
+    ],
+    "mapped_count": 14,
+    "qty_delta": -1,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 20,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-049"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-067",
+    "component": "Resistor",
+    "value": "20k",
+    "package": "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder",
+    "mpn": "RT0402BRD0720KL",
+    "manufacturer": "YAGEO",
+    "qty": 3,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/rt0603brd0720kl-yageo-res-thin-film-0603-20k-ohm-0-1-0-1w1-10w-%c2%b125ppm-c-pad-smd-t-r/",
+    "substitution": "",
+    "notes": "",
+    "stage": 4,
+    "stages_used": [
+      4
+    ],
+    "mapped_refs": [
+      "R10",
+      "R16",
+      "R20"
+    ],
+    "mapped_count": 3,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": true,
+    "procurement_verify_reason": "Supplier description differs from BOM Value (20 k\u03a9 0402 1%); verify reel resistance before placement.",
+    "procurement_status": "",
+    "initial_on_hand": 13,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-070"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-068",
+    "component": "Resistor",
+    "value": "8.2k",
+    "package": "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder",
+    "mpn": "RT0402BRD078K2L",
+    "manufacturer": "YAGEO",
+    "qty": 3,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/rt0402brd078k2l-yageo-62-5mw-thin-film-resistor-%c2%b125ppm-%e2%84%83-%c2%b10-1-8-2k%cf%89-0402-chip-resistor-surface-mount-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 4,
+    "stages_used": [
+      4
+    ],
+    "mapped_refs": [
+      "R11",
+      "R17",
+      "R21"
+    ],
+    "mapped_count": 3,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 25,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-050"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-069",
+    "component": "Resistor",
+    "value": "150K",
+    "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+    "mpn": "RC0603FR-07150KL",
+    "manufacturer": "YAGEO",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/rc0603fr-07150kl-yageo-res-thick-film-0603-150k-ohm-1-0-1w1-10w-%c2%b1100ppm-c-pad-smd-t-r/",
+    "substitution": "",
+    "notes": "",
+    "stage": 4,
+    "stages_used": [
+      4
+    ],
+    "mapped_refs": [
+      "R24"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 96,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-051"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-070",
+    "component": "Resistor",
+    "value": "120K",
+    "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+    "mpn": "0603WAF1203T5E",
+    "manufacturer": "Uniohm/Royal-ohm",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/0603waf1203t5e-uniohm-royal-ohm-100mw-thick-film-resistors-75v-%c2%b1100ppm-%e2%84%83%c2%b11-120k%cf%89-0603-chip-resistor-surface-mount-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 4,
+    "stages_used": [
+      4
+    ],
+    "mapped_refs": [
+      "R25"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 98,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-052"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-071",
+    "component": "Resistor",
+    "value": "12K",
+    "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+    "mpn": "0603WAF1202T5E",
+    "manufacturer": "Uniohm/Royal-ohm",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/0603waf1202t5e-uniohm-royal-ohm-100mw-thick-film-resistors-75v-%c2%b1100ppm-%e2%84%83-%c2%b11-12k%cf%89-0603-chip-resistor-surface-mount-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 4,
+    "stages_used": [
+      4
+    ],
+    "mapped_refs": [
+      "R41"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 28,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-053"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-072",
+    "component": "Resistor",
+    "value": "200R",
+    "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+    "mpn": "WR06X2000FTL",
+    "manufacturer": "Walsin",
+    "qty": 2,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/wr06x2000ftl-walsin-100mw-thick-film-resistors-75v-%c2%b1100ppm-%e2%84%83-%c2%b11-200%cf%89-0603-chip-resistor-surface-mount-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 4,
+    "stages_used": [
+      4
+    ],
+    "mapped_refs": [
+      "R42",
+      "R43"
+    ],
+    "mapped_count": 2,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 23,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-054"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-073",
+    "component": "Resistor",
+    "value": "33R",
+    "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+    "mpn": "0603WAF330JT5E",
+    "manufacturer": "Uniohm/Royal-ohm",
+    "qty": 14,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/0603waf330jt5e-uniohm-royal-ohm-100mw-thick-film-resistors-75v-%c2%b1100ppm-%e2%84%83%c2%b11-33%cf%89-0603-chip-resistor-surface-mount-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 4,
+    "stages_used": [
+      4
+    ],
+    "mapped_refs": [
+      "R45",
+      "R46",
+      "R47",
+      "R48",
+      "R89",
+      "R90",
+      "R91",
+      "R92",
+      "R93",
+      "R94",
+      "R95",
+      "R96",
+      "R97",
+      "R98"
+    ],
+    "mapped_count": 14,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 20,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-055"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-074",
+    "component": "Resistor",
+    "value": "49R9 1%",
+    "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+    "mpn": "RT0603FRD0749R9L",
+    "manufacturer": "YAGEO",
+    "qty": 4,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/rt0603frd0749r9l-yageo-100mw-thin-film-resistor-%c2%b125ppm-%e2%84%83-%c2%b11-49-9%cf%89-0603-chip-resistor-surface-mount-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 4,
+    "stages_used": [
+      4
+    ],
+    "mapped_refs": [
+      "R49",
+      "R50",
+      "R52",
+      "R53"
+    ],
+    "mapped_count": 4,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 30,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-056"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-075",
+    "component": "Resistor",
+    "value": "10R 1%",
+    "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+    "mpn": "CR0603F10R0P05S",
+    "manufacturer": "Ever Ohms Tech",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/cr0603f10r0p05s-ever-ohms-tech-thick-film-resistor-%c2%b11-10%cf%89-0603-chip-resistor-surface-mount-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 4,
+    "stages_used": [
+      4
+    ],
+    "mapped_refs": [
+      "R51"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 28,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-057"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-076",
+    "component": "Resistor",
+    "value": "330R",
+    "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+    "mpn": "0603WAF3300T5E",
+    "manufacturer": "Uniohm/Royal-ohm",
+    "qty": 2,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/0603waf3300t5e-uniohm-royal-ohm-100mw-thick-film-resistors-75v-%c2%b1100ppm-%e2%84%83%c2%b11-330%cf%89-0603-chip-resistor-surface-mount-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 4,
+    "stages_used": [
+      4
+    ],
+    "mapped_refs": [
+      "R54",
+      "R55"
+    ],
+    "mapped_count": 2,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 24,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-058"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-077",
+    "component": "Resistor",
+    "value": "60R",
+    "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+    "mpn": "AC0603FR-0760R4L",
+    "manufacturer": "YAGEO",
+    "qty": 2,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/ac0603fr-0760r4l-yageo-100mw-thick-film-resistors-75v-%c2%b1100ppm-%e2%84%83-%c2%b11-60-4%cf%89-0603-chip-resistor-surface-mount-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 4,
+    "stages_used": [
+      4
+    ],
+    "mapped_refs": [
+      "R58",
+      "R61"
+    ],
+    "mapped_count": 2,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": true,
+    "procurement_verify_reason": "Supplier description differs from BOM Value (60.4 \u03a9 0603 1%); verify resistor reel before placement.",
+    "procurement_status": "",
+    "initial_on_hand": 24,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-059"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-078",
+    "component": "Resistor",
+    "value": "105K",
+    "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+    "mpn": "RT0603BRD07105KL",
+    "manufacturer": "YAGEO",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/rt0603brd07105kl-yageo-100mw-thin-film-resistor-%c2%b125ppm-%e2%84%83-%c2%b10-1-105k%cf%89-0603-chip-resistor-surface-mount-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 2,
+    "stages_used": [
+      2
+    ],
+    "mapped_refs": [
+      "R67"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 8,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-060"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-079",
+    "component": "Resistor",
+    "value": "100K",
+    "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+    "mpn": "RT0603BRD07100KL",
+    "manufacturer": "YAGEO",
+    "qty": 2,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/rt0603brd07100kl-yageo-res-thin-film-0603-100k-ohm-0-1-0-1w1-10w-%c2%b125ppm-c-pad-smd-t-r/",
+    "substitution": "",
+    "notes": "",
+    "stage": 2,
+    "stages_used": [
+      2,
+      4
+    ],
+    "mapped_refs": [
+      "R44",
+      "R68",
+      "R74"
+    ],
+    "mapped_count": 3,
+    "qty_delta": 1,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 5,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-061"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-080",
+    "component": "Resistor",
+    "value": "18k",
+    "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+    "mpn": "0603WAF1802T5E",
+    "manufacturer": "Uniohm/Royal-ohm",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/0603waf1802t5e-uniohm-royal-ohm-100mw-thick-film-resistors-75v-%c2%b1100ppm-%e2%84%83-%c2%b11-18k%cf%89-0603-chip-resistor-surface-mount-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 2,
+    "stages_used": [
+      2
+    ],
+    "mapped_refs": [
+      "R69"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 26,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-062"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-081",
+    "component": "Resistor",
+    "value": "5K",
+    "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+    "mpn": "RT0603BRD075K1L",
+    "manufacturer": "YAGEO",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/rt0603brd075k1l-yageo-res-thin-film-0603-5-1k-ohm-0-1-0-1w1-10w-%c2%b125ppm-c-pad-smd-t-r/",
+    "substitution": "",
+    "notes": "",
+    "stage": 2,
+    "stages_used": [
+      2
+    ],
+    "mapped_refs": [
+      "R70"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": true,
+    "procurement_verify_reason": "Supplier description differs from BOM Value (5.1 k\u03a9 0603); verify resistor reel before placement.",
+    "procurement_status": "",
+    "initial_on_hand": 18,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-063"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-082",
+    "component": "Resistor",
+    "value": "0R",
+    "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+    "mpn": "RC0603JR-070RL",
+    "manufacturer": "YAGEO",
+    "qty": 9,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/rc0603jr-070rl-yageo-smd-chip-resistor-jumper-0-ohm-100-mw-0603-1608-metric-thick-film-general-purpose-pack-of-10/",
+    "substitution": "",
+    "notes": "",
+    "stage": 2,
+    "stages_used": [
+      2,
+      4
+    ],
+    "mapped_refs": [
+      "R63",
+      "R64",
+      "R71",
+      "R72",
+      "R73",
+      "R80",
+      "R81",
+      "R82",
+      "R84"
+    ],
+    "mapped_count": 9,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 35,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-064"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-083",
+    "component": "Resistor",
+    "value": "4.7K",
+    "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+    "mpn": "RC0603FR-074K7L",
+    "manufacturer": "YAGEO",
+    "qty": 6,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/rc0603fr-074k7l-yageo-res-thick-film-0603-4-7k-ohm-1-0-1w1-10w-%c2%b1100ppm-c-pad-smd-t-r/",
+    "substitution": "",
+    "notes": "",
+    "stage": 4,
+    "stages_used": [
+      4
+    ],
+    "mapped_refs": [
+      "R103",
+      "R104",
+      "R75",
+      "R76",
+      "R77",
+      "R78"
+    ],
+    "mapped_count": 6,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 55,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-065"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-084",
+    "component": "Resistor",
+    "value": "700R",
+    "package": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+    "mpn": "RC0603FR-07620RL",
+    "manufacturer": "YAGEO",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/rc0603fr-07620rl-yageo-res-thick-film-0603-620-ohm-1-0-1w1-10w-%c2%b1100ppm-c-pad-smd-t-r/",
+    "substitution": "",
+    "notes": "",
+    "stage": 2,
+    "stages_used": [
+      2
+    ],
+    "mapped_refs": [
+      "R100"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": true,
+    "procurement_verify_reason": "Supplier description differs from BOM Value (620 \u03a9 0603 1%); verify resistor reel before placement.",
+    "procurement_status": "",
+    "initial_on_hand": 28,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-066"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-085",
+    "component": "test point",
+    "value": "5V",
+    "package": "TestPoint:TestPoint_Pad_D1.0mm",
+    "mpn": "",
+    "manufacturer": "",
+    "qty": 1,
+    "supplier": "pcb work",
+    "supplier_part_num": "",
+    "supplier_link": "",
+    "substitution": "",
+    "notes": "",
+    "stage": 3,
+    "stages_used": [
+      3
+    ],
+    "mapped_refs": [],
+    "mapped_count": 0,
+    "qty_delta": -1,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 0,
+    "inv_match_method": "unmatched",
+    "inv_confidence": "none",
+    "substitute_confirm": false,
+    "inv_ids": [],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-086",
+    "component": "test point",
+    "value": "3.3vM",
+    "package": "TestPoint:TestPoint_Pad_D1.0mm",
+    "mpn": "",
+    "manufacturer": "",
+    "qty": 1,
+    "supplier": "pcb work",
+    "supplier_part_num": "",
+    "supplier_link": "",
+    "substitution": "",
+    "notes": "",
+    "stage": 3,
+    "stages_used": [
+      3
+    ],
+    "mapped_refs": [],
+    "mapped_count": 0,
+    "qty_delta": -1,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 0,
+    "inv_match_method": "unmatched",
+    "inv_confidence": "none",
+    "substitute_confirm": false,
+    "inv_ids": [],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-087",
+    "component": "test point",
+    "value": "3.3vS",
+    "package": "TestPoint:TestPoint_Pad_D1.0mm",
+    "mpn": "",
+    "manufacturer": "",
+    "qty": 1,
+    "supplier": "pcb work",
+    "supplier_part_num": "",
+    "supplier_link": "",
+    "substitution": "",
+    "notes": "",
+    "stage": 3,
+    "stages_used": [
+      3
+    ],
+    "mapped_refs": [],
+    "mapped_count": 0,
+    "qty_delta": -1,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 0,
+    "inv_match_method": "unmatched",
+    "inv_confidence": "none",
+    "substitute_confirm": false,
+    "inv_ids": [],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-088",
+    "component": "test point",
+    "value": "W5500_RST_GND",
+    "package": "TestPoint:TestPoint_Pad_D1.5mm",
+    "mpn": "",
+    "manufacturer": "",
+    "qty": 1,
+    "supplier": "pcb work",
+    "supplier_part_num": "",
+    "supplier_link": "",
+    "substitution": "",
+    "notes": "",
+    "stage": 3,
+    "stages_used": [
+      3
+    ],
+    "mapped_refs": [],
+    "mapped_count": 0,
+    "qty_delta": -1,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 0,
+    "inv_match_method": "unmatched",
+    "inv_confidence": "none",
+    "substitute_confirm": false,
+    "inv_ids": [],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-089",
+    "component": "test point",
+    "value": "CAN_TX",
+    "package": "TestPoint:TestPoint_Pad_D1.0mm",
+    "mpn": "",
+    "manufacturer": "",
+    "qty": 1,
+    "supplier": "pcb work",
+    "supplier_part_num": "",
+    "supplier_link": "",
+    "substitution": "",
+    "notes": "",
+    "stage": 3,
+    "stages_used": [
+      3
+    ],
+    "mapped_refs": [],
+    "mapped_count": 0,
+    "qty_delta": -1,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 0,
+    "inv_match_method": "unmatched",
+    "inv_confidence": "none",
+    "substitute_confirm": false,
+    "inv_ids": [],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-090",
+    "component": "test point",
+    "value": "CAN_RX",
+    "package": "TestPoint:TestPoint_Pad_D1.0mm",
+    "mpn": "",
+    "manufacturer": "",
+    "qty": 1,
+    "supplier": "pcb work",
+    "supplier_part_num": "",
+    "supplier_link": "",
+    "substitution": "",
+    "notes": "",
+    "stage": 3,
+    "stages_used": [
+      3
+    ],
+    "mapped_refs": [],
+    "mapped_count": 0,
+    "qty_delta": -1,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 0,
+    "inv_match_method": "unmatched",
+    "inv_confidence": "none",
+    "substitute_confirm": false,
+    "inv_ids": [],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-091",
+    "component": "test point",
+    "value": "GND",
+    "package": "TestPoint:TestPoint_Pad_D1.0mm",
+    "mpn": "",
+    "manufacturer": "",
+    "qty": 1,
+    "supplier": "pcb work",
+    "supplier_part_num": "",
+    "supplier_link": "",
+    "substitution": "",
+    "notes": "",
+    "stage": 3,
+    "stages_used": [
+      3
+    ],
+    "mapped_refs": [],
+    "mapped_count": 0,
+    "qty_delta": -1,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 0,
+    "inv_match_method": "unmatched",
+    "inv_confidence": "none",
+    "substitute_confirm": false,
+    "inv_ids": [],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-092",
+    "component": "test point",
+    "value": "3.3VA",
+    "package": "TestPoint:TestPoint_Pad_D1.0mm",
+    "mpn": "",
+    "manufacturer": "",
+    "qty": 1,
+    "supplier": "pcb work",
+    "supplier_part_num": "",
+    "supplier_link": "",
+    "substitution": "",
+    "notes": "",
+    "stage": 3,
+    "stages_used": [
+      3
+    ],
+    "mapped_refs": [],
+    "mapped_count": 0,
+    "qty_delta": -1,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 0,
+    "inv_match_method": "unmatched",
+    "inv_confidence": "none",
+    "substitute_confirm": false,
+    "inv_ids": [],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-093",
+    "component": "test point",
+    "value": "TX",
+    "package": "TestPoint:TestPoint_Pad_D1.0mm",
+    "mpn": "",
+    "manufacturer": "",
+    "qty": 1,
+    "supplier": "pcb work",
+    "supplier_part_num": "",
+    "supplier_link": "",
+    "substitution": "",
+    "notes": "",
+    "stage": 3,
+    "stages_used": [
+      3
+    ],
+    "mapped_refs": [],
+    "mapped_count": 0,
+    "qty_delta": -1,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 0,
+    "inv_match_method": "unmatched",
+    "inv_confidence": "none",
+    "substitute_confirm": false,
+    "inv_ids": [],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-094",
+    "component": "test point",
+    "value": "RX",
+    "package": "TestPoint:TestPoint_Pad_D1.0mm",
+    "mpn": "",
+    "manufacturer": "",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/stm32f407vgt6-stmicroelectronics-arm-mcu-ethernet-mac-camera-interface-stm32-family-stm32f4-series-microcontrollers-2/",
+    "substitution": "",
+    "notes": "",
+    "stage": 3,
+    "stages_used": [
+      3
+    ],
+    "mapped_refs": [],
+    "mapped_count": 0,
+    "qty_delta": -1,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 0,
+    "inv_match_method": "unmatched",
+    "inv_confidence": "none",
+    "substitute_confirm": false,
+    "inv_ids": [],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-095",
+    "component": "STMicroelectronics Arm Cortex-M4 MCU, 1024KB flash, 192KB RAM, 168 MHz, 1.8-3.6V, 82 GPIO, LQFP100",
+    "value": "STM32F407VGTx",
+    "package": "Package_QFP:LQFP-100_14x14mm_P0.5mm",
+    "mpn": "STM32F407VGT6TR",
+    "manufacturer": "STMicroelectronics",
+    "qty": 1,
+    "supplier": "Mouser",
+    "supplier_part_num": "511-STM32F407VGT6TR",
+    "supplier_link": "",
+    "substitution": "",
+    "notes": "",
+    "stage": 5,
+    "stages_used": [
+      5
+    ],
+    "mapped_refs": [
+      "U1"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "Received",
+    "initial_on_hand": 3,
+    "inv_match_method": "value_description",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-073"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-096",
+    "component": "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6",
+    "value": "USBLC6-2SC6",
+    "package": "Package_TO_SOT_SMD:SOT-23-6",
+    "mpn": "USBLC6-2SC6",
+    "manufacturer": "MSKSEMI",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/usblc6-2sc6-ms-msksemi-4-5a-15v-150w-6v-5v-sot-23-6-esd-and-surge-protection-tvs-esd-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 7,
+    "stages_used": [
+      7
+    ],
+    "mapped_refs": [
+      "U2"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 1,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-013"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-097",
+    "component": "500mA Low Dropout Voltage Regulator, Fixed Output 3.3V, SOT-23-5",
+    "value": "TLV75533PDBV",
+    "package": "Package_TO_SOT_SMD:SOT-23-5",
+    "mpn": "TLV75533PDBVR",
+    "manufacturer": "Texas Instruments",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/tlv75533pdbvr-texas-instruments-500ma-52db1khz-fixed-3-3v-positive-electrode-5-5v-sot-23-5-voltage-regulators-linear-low-drop-out-ldo-regulators-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 2,
+    "stages_used": [
+      2
+    ],
+    "mapped_refs": [
+      "U3"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 2,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-012"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-098",
+    "component": "no ic based HX711 found buy module and take the ic",
+    "value": "HX711",
+    "package": "HX711:SOP127P600X180-16N",
+    "mpn": "HX711",
+    "manufacturer": "Avia Semiconductor",
+    "qty": 3,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/hx711-weighing-sensor-dual-channel-24-bit-precision-ad-weight-pressure-sensor/",
+    "substitution": "",
+    "notes": "",
+    "stage": 6,
+    "stages_used": [
+      6
+    ],
+    "mapped_refs": [
+      "U4",
+      "U6",
+      "U7"
+    ],
+    "mapped_count": 3,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 0,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-011"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-099",
+    "component": "",
+    "value": "TLV9062IDR",
+    "package": "TLV9062IDR:SOIC127P599X175-8N",
+    "mpn": "TLV9062IDR",
+    "manufacturer": "Texas Instruments",
+    "qty": 3,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/tlv9062idr-texas-instruments-dual-0-5pa-55v-us-1-6mv-soic-8-operational-amplifier-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 6,
+    "stages_used": [
+      6
+    ],
+    "mapped_refs": [
+      "U11",
+      "U13",
+      "U5"
+    ],
+    "mapped_count": 3,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 5,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-010"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-100",
+    "component": "",
+    "value": "LM76003RNPR",
+    "package": "LM76003RNPR:RNP0030B",
+    "mpn": "LM76003RNPR",
+    "manufacturer": "Texas Instruments",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "595-LM76003RNPR",
+    "supplier_link": "https://robu.in/product/lm76003rnpr-texas-instruments-step-down-type-adjustable-3-5a-3-5v60v-wqfn-30-ep4x6-dc-dc-converters-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 2,
+    "stages_used": [
+      2
+    ],
+    "mapped_refs": [
+      "U8"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 2,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-009"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-101",
+    "component": "",
+    "value": "W5500",
+    "package": "W5500:QFP50P900X900X160-48N",
+    "mpn": "W5500",
+    "manufacturer": "WIZnet",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/wiznet-w5500/",
+    "substitution": "",
+    "notes": "",
+    "stage": 7,
+    "stages_used": [
+      7
+    ],
+    "mapped_refs": [
+      "U10"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 1,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-008"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-102",
+    "component": "High-Speed CAN Transceiver, separate VIO, silent mode, SOIC-8",
+    "value": "TJA1051T-3",
+    "package": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+    "mpn": "MCP2562-E/SN",
+    "manufacturer": "Microchip",
+    "qty": 1,
+    "supplier": "Mouser",
+    "supplier_part_num": "579-MCP2562-E/SN",
+    "supplier_link": "",
+    "substitution": "",
+    "notes": "",
+    "stage": 7,
+    "stages_used": [
+      7
+    ],
+    "mapped_refs": [
+      "U12"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": true,
+    "hold_reason": "BOM Value specifies TJA1051T-3 while BOM MPN specifies MCP2562-E/SN; fit neither until reconciled (PDF HOLD).",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 0,
+    "inv_match_method": "unmatched",
+    "inv_confidence": "none",
+    "substitute_confirm": false,
+    "inv_ids": [],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-103",
+    "component": "Four pin crystal, GND on pins 2 and 4",
+    "value": "8Mhz",
+    "package": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm_HandSoldering",
+    "mpn": "X32258MOB4SI",
+    "manufacturer": "YXC",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/x32258mob4si-yxc-crystal-oscillators-8mhz-surface-mount-crystal-12pf-%c2%b110ppm-%c2%b120ppm-smd3225-4p-crystals-rohs/",
+    "substitution": "",
+    "notes": "",
+    "stage": 5,
+    "stages_used": [
+      5
+    ],
+    "mapped_refs": [
+      "Y1"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 2,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-007"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-104",
+    "component": "Four pin crystal, GND on pins 2 and 4",
+    "value": "W5500_CRYSTAL 25Mhz",
+    "package": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm_HandSoldering",
+    "mpn": "YSX321SL",
+    "manufacturer": "YXC",
+    "qty": 1,
+    "supplier": "Robu.in",
+    "supplier_part_num": "",
+    "supplier_link": "https://robu.in/product/ysx321sl-25mhz-10pf-10ppm-4pins-smd-smt-metal-surface-quartz-crystal-pack-of-2/",
+    "substitution": "",
+    "notes": "",
+    "stage": 7,
+    "stages_used": [
+      7
+    ],
+    "mapped_refs": [
+      "Y2"
+    ],
+    "mapped_count": 1,
+    "qty_delta": 0,
+    "hold": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 2,
+    "inv_match_method": "mpn_token",
+    "inv_confidence": "high",
+    "substitute_confirm": false,
+    "inv_ids": [
+      "INV-006"
+    ],
+    "shared_stock_pool": false
+  },
+  {
+    "id": "PCB-105",
+    "component": "CAN Interface IC Automotive fault-pro tected high-speed C",
+    "value": "",
+    "package": "",
+    "mpn": "TCAN1044VDRQ1",
+    "manufacturer": "Texas Instruments",
+    "qty": null,
+    "supplier": "Mouser",
+    "supplier_part_num": "595-TCAN1044VDRQ1",
+    "supplier_link": "",
+    "substitution": "",
+    "notes": "",
+    "stage": 7,
+    "stages_used": [
+      7
+    ],
+    "mapped_refs": [],
+    "mapped_count": 0,
+    "qty_delta": 0,
+    "hold": true,
+    "hold_reason": "Alternate TCAN1044VDRQ1 has blank package and blank quantity; fit neither until reconciled (PDF HOLD).",
+    "procurement_verify": false,
+    "procurement_verify_reason": "",
+    "procurement_status": "",
+    "initial_on_hand": 0,
+    "inv_match_method": "unmatched",
+    "inv_confidence": "none",
+    "substitute_confirm": false,
+    "inv_ids": [],
+    "shared_stock_pool": false
+  }
+]

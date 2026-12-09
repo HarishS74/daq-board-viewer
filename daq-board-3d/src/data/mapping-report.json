@@ -1,23 +1,6 @@
 {
   "workbook_sheets": [
-    "READMe",
-    "Project Requirements",
-    "Task Tracker",
-    "Procurement Tracker",
-    "Product Cost",
-    "Cost structure",
-    "Structure BOM",
-    "Design files",
-    "Calculator torque structure",
-    "DAQ board BOM",
-    "DAQ design files",
-    "Sensors  list",
-    "Inventory",
-    "Wiring IO",
-    "Test matrix",
-    "Software Setup",
-    "Document Control",
-    "NABL calibration "
+    "DAQ_board_BOM.csv"
   ],
   "bom_sheet": "DAQ board BOM",
   "sources_note": "Used Atomberg - TBD-20KG-R1.xlsx (DAQ board BOM), 4 schematic sheets (DAQ_desgin.xlsx / DAQ_schematic.pdf), 20Kg_DAQ_V1 1.STEP, DAQ_board.glb, and netlist.json (.kicad_pcb and .kicad_sch are not present in repo).",
@@ -52,12 +35,12 @@
     ],
     "translation_xy_mm": [
       1.0555,
-      172.194
+      172.1939
     ],
-    "anchor_xy_residual_mean_mm": 0.5727,
-    "anchor_xy_residual_max_mm": 3.7487,
-    "all_253_step_glb_xy_mean_mm": 0.6496,
-    "all_253_step_glb_xy_max_mm": 6.65
+    "anchor_xy_residual_mean_mm": 0.5725,
+    "anchor_xy_residual_max_mm": 3.7483,
+    "all_253_step_glb_xy_mean_mm": 0.6279,
+    "all_253_step_glb_xy_max_mm": 6.559
   },
   "summary": {
     "total_glb_parts": 253,
@@ -88,7 +71,7 @@
     {
       "id": "C001",
       "reference": "J9",
-      "xy_error_mm": 0.347,
+      "xy_error_mm": 0.348,
       "threshold_mm": 0.3
     },
     {
@@ -106,7 +89,7 @@
     {
       "id": "C004",
       "reference": "J19",
-      "xy_error_mm": 0.557,
+      "xy_error_mm": 0.556,
       "threshold_mm": 0.3
     },
     {
@@ -136,7 +119,7 @@
     {
       "id": "C009",
       "reference": "J8",
-      "xy_error_mm": 6.65,
+      "xy_error_mm": 1.162,
       "threshold_mm": 0.3
     },
     {
@@ -382,7 +365,7 @@
     {
       "id": "C070",
       "reference": "J18",
-      "xy_error_mm": 3.749,
+      "xy_error_mm": 3.748,
       "threshold_mm": 0.3
     },
     {
@@ -508,7 +491,7 @@
     {
       "id": "C100",
       "reference": "J1",
-      "xy_error_mm": 0.78,
+      "xy_error_mm": 0.781,
       "threshold_mm": 0.125
     },
     {
@@ -568,7 +551,7 @@
     {
       "id": "C114",
       "reference": "R92",
-      "xy_error_mm": 0.55,
+      "xy_error_mm": 0.551,
       "threshold_mm": 0.3
     },
     {
@@ -700,7 +683,7 @@
     {
       "id": "C149",
       "reference": "C1",
-      "xy_error_mm": 0.584,
+      "xy_error_mm": 0.585,
       "threshold_mm": 0.3
     },
     {
@@ -796,7 +779,7 @@
     {
       "id": "C170",
       "reference": "C67",
-      "xy_error_mm": 0.362,
+      "xy_error_mm": 0.363,
       "threshold_mm": 0.3
     },
     {
@@ -1150,7 +1133,7 @@
     {
       "id": "C247",
       "reference": "J11",
-      "xy_error_mm": 3.669,
+      "xy_error_mm": 3.668,
       "threshold_mm": 0.3
     },
     {
@@ -1162,13 +1145,13 @@
     {
       "id": "C249",
       "reference": "J13",
-      "xy_error_mm": 4.518,
+      "xy_error_mm": 4.517,
       "threshold_mm": 0.3
     },
     {
       "id": "C250",
       "reference": "J12",
-      "xy_error_mm": 3.836,
+      "xy_error_mm": 3.835,
       "threshold_mm": 0.3
     },
     {
@@ -1194,5 +1177,340 @@
     "BOM vs GLB qty: D_SOD-882 BOM=1 (D8) vs GLB=3 (assigned D8, D10, D11); C_1206 BOM=6 vs GLB=7 (assigned C88 to C155); D5 BZT52C15_RHG in BOM/schematic but absent in GLB.",
     "C070 (J18) and C093 (J23) sit on top side in rotated GLB (z=[1.49, 7.10]mm) while legacy build_assembly_data.py put them in Step 1; step order preserved, part side & pads corrected to top.",
     "Symmetrical passive arrays inside identical HX711/W5500/MCU blocks assigned 1-to-1 by Hungarian proximity to block targets; exact pin-level net swap verification requires .kicad_pcb."
+  ],
+  "phase1_bom_join": {
+    "total_bom_lines": 105,
+    "total_mapped_3d_parts": 253,
+    "unassigned_stage_parts": 0,
+    "stages_part_counts": {
+      "01 Preparation": 0,
+      "02 Power supply and protection": 44,
+      "03 Power supply verification": 0,
+      "04 Remaining passives": 158,
+      "05 Processing and control": 2,
+      "06 Sensor and signal conditioning": 6,
+      "07 Communication and interface": 7,
+      "08 Auxiliary circuitry": 6,
+      "09 Indication and connections": 30,
+      "10 Final inspection and testing": 0
+    },
+    "qty_differences_count": 19,
+    "qty_differences": [
+      {
+        "bom_id": "PCB-003",
+        "component": "Unpolarized capacitor",
+        "value": "10uF",
+        "bom_qty": 17,
+        "mapped_3d_count": 16,
+        "delta": -1,
+        "mapped_refs": [
+          "C13",
+          "C2",
+          "C24",
+          "C26",
+          "C28",
+          "C29",
+          "C33",
+          "C34",
+          "C38",
+          "C39",
+          "C43",
+          "C46",
+          "C5",
+          "C61",
+          "C85",
+          "C87"
+        ]
+      },
+      {
+        "bom_id": "PCB-004",
+        "component": "Unpolarized capacitor",
+        "value": "100nF",
+        "bom_qty": 40,
+        "mapped_3d_count": 43,
+        "delta": 3,
+        "mapped_refs": [
+          "C10",
+          "C11",
+          "C12",
+          "C15",
+          "C19",
+          "C23",
+          "C25",
+          "C27",
+          "C3",
+          "C30",
+          "C31",
+          "C32",
+          "C35",
+          "C36",
+          "C37",
+          "C4",
+          "C40",
+          "C41",
+          "C42",
+          "C44",
+          "C45",
+          "C47",
+          "C48",
+          "C53",
+          "C54",
+          "C55",
+          "C56",
+          "C57",
+          "C58",
+          "C59",
+          "C6",
+          "C60",
+          "C66",
+          "C67",
+          "C68",
+          "C7",
+          "C8",
+          "C86",
+          "C89",
+          "C9",
+          "C90",
+          "C91",
+          "C92"
+        ]
+      },
+      {
+        "bom_id": "PCB-008",
+        "component": "Unpolarized capacitor",
+        "value": "10nF",
+        "bom_qty": 7,
+        "mapped_3d_count": 8,
+        "delta": 1,
+        "mapped_refs": [
+          "C14",
+          "C51",
+          "C65",
+          "C69",
+          "C70",
+          "C81",
+          "C82",
+          "C84"
+        ]
+      },
+      {
+        "bom_id": "PCB-017",
+        "component": "X7R",
+        "value": "470nF",
+        "bom_qty": 1,
+        "mapped_3d_count": 2,
+        "delta": 1,
+        "mapped_refs": [
+          "C80",
+          "C88"
+        ]
+      },
+      {
+        "bom_id": "PCB-022",
+        "component": "SOT-123",
+        "value": "BZT52C15_RHG",
+        "bom_qty": 1,
+        "mapped_3d_count": 0,
+        "delta": -1,
+        "mapped_refs": []
+      },
+      {
+        "bom_id": "PCB-025",
+        "component": "SOD-882",
+        "value": "PESD3V3S1UL",
+        "bom_qty": 1,
+        "mapped_3d_count": 3,
+        "delta": 2,
+        "mapped_refs": [
+          "D10",
+          "D11",
+          "D8"
+        ]
+      },
+      {
+        "bom_id": "PCB-066",
+        "component": "Resistor",
+        "value": "100R",
+        "bom_qty": 15,
+        "mapped_3d_count": 14,
+        "delta": -1,
+        "mapped_refs": [
+          "R101",
+          "R102",
+          "R12",
+          "R13",
+          "R14",
+          "R15",
+          "R18",
+          "R19",
+          "R22",
+          "R23",
+          "R6",
+          "R79",
+          "R86",
+          "R87"
+        ]
+      },
+      {
+        "bom_id": "PCB-079",
+        "component": "Resistor",
+        "value": "100K",
+        "bom_qty": 2,
+        "mapped_3d_count": 3,
+        "delta": 1,
+        "mapped_refs": [
+          "R44",
+          "R68",
+          "R74"
+        ]
+      },
+      {
+        "bom_id": "PCB-085",
+        "component": "test point",
+        "value": "5V",
+        "bom_qty": 1,
+        "mapped_3d_count": 0,
+        "delta": -1,
+        "mapped_refs": []
+      },
+      {
+        "bom_id": "PCB-086",
+        "component": "test point",
+        "value": "3.3vM",
+        "bom_qty": 1,
+        "mapped_3d_count": 0,
+        "delta": -1,
+        "mapped_refs": []
+      },
+      {
+        "bom_id": "PCB-087",
+        "component": "test point",
+        "value": "3.3vS",
+        "bom_qty": 1,
+        "mapped_3d_count": 0,
+        "delta": -1,
+        "mapped_refs": []
+      },
+      {
+        "bom_id": "PCB-088",
+        "component": "test point",
+        "value": "W5500_RST_GND",
+        "bom_qty": 1,
+        "mapped_3d_count": 0,
+        "delta": -1,
+        "mapped_refs": []
+      },
+      {
+        "bom_id": "PCB-089",
+        "component": "test point",
+        "value": "CAN_TX",
+        "bom_qty": 1,
+        "mapped_3d_count": 0,
+        "delta": -1,
+        "mapped_refs": []
+      },
+      {
+        "bom_id": "PCB-090",
+        "component": "test point",
+        "value": "CAN_RX",
+        "bom_qty": 1,
+        "mapped_3d_count": 0,
+        "delta": -1,
+        "mapped_refs": []
+      },
+      {
+        "bom_id": "PCB-091",
+        "component": "test point",
+        "value": "GND",
+        "bom_qty": 1,
+        "mapped_3d_count": 0,
+        "delta": -1,
+        "mapped_refs": []
+      },
+      {
+        "bom_id": "PCB-092",
+        "component": "test point",
+        "value": "3.3VA",
+        "bom_qty": 1,
+        "mapped_3d_count": 0,
+        "delta": -1,
+        "mapped_refs": []
+      },
+      {
+        "bom_id": "PCB-093",
+        "component": "test point",
+        "value": "TX",
+        "bom_qty": 1,
+        "mapped_3d_count": 0,
+        "delta": -1,
+        "mapped_refs": []
+      },
+      {
+        "bom_id": "PCB-094",
+        "component": "test point",
+        "value": "RX",
+        "bom_qty": 1,
+        "mapped_3d_count": 0,
+        "delta": -1,
+        "mapped_refs": []
+      },
+      {
+        "bom_id": "PCB-105",
+        "component": "CAN Interface IC Automotive fault-pro tected high-speed C",
+        "value": "",
+        "bom_qty": null,
+        "mapped_3d_count": 0,
+        "delta": 0,
+        "mapped_refs": []
+      }
+    ]
+  },
+  "phase1_inventory_join": {
+    "source": "files/Inventory.csv",
+    "total_csv_rows": 100,
+    "electronic_stock_rows": 82,
+    "matched_electronic_rows": 74,
+    "link_stock_queue_count": 8,
+    "other_items_count": 18
+  },
+  "phase1_conflicts": [
+    {
+      "id": "CONFLICT-CONN-SERIES",
+      "topic": "Connector series (JST GH 1.25 mm vs JST PH 2.0 mm)",
+      "details": "DAQ_board_BOM.csv Package Name and DAQ ASSEMBLY GUIDE.pdf state JST GH 1.25 mm, whereas 3D STEP/GLB models (S2B/S3B/S4B/S6B-PH-SM4-TB) and Inventory \"DAQ board Connectors\" stock specify JST PH 2.0 mm.",
+      "affected_bom_ids": [
+        "PCB-039",
+        "PCB-040",
+        "PCB-041",
+        "PCB-042",
+        "PCB-043",
+        "PCB-044",
+        "PCB-045",
+        "PCB-046",
+        "PCB-048",
+        "PCB-049",
+        "PCB-051",
+        "PCB-052",
+        "PCB-053",
+        "PCB-054",
+        "PCB-055",
+        "PCB-056"
+      ]
+    },
+    {
+      "id": "CONFLICT-BOARD-ID",
+      "topic": "Board identity naming across sources",
+      "details": "DAQ ASSEMBLY GUIDE.pdf caption lists RTDX-AIO-V1.0, DAQ_schematic.pdf title block states Rev V1, and STEP/inventory/UI metadata reference 20Kg_DAQ_V1 (Thrust Bed DAQ 20kg).",
+      "affected_bom_ids": []
+    },
+    {
+      "id": "CONFLICT-CAN-IC",
+      "topic": "CAN transceiver identity (PCB-102 vs PCB-105)",
+      "details": "PCB-102 lists Value TJA1051T-3 vs MPN MCP2562-E/SN; PCB-105 lists alternate TCAN1044VDRQ1 with blank package and blank quantity.",
+      "affected_bom_ids": [
+        "PCB-102",
+        "PCB-105"
+      ]
+    }
   ]
 }

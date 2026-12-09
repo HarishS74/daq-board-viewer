@@ -123,8 +123,8 @@
     "value": "4.7 uF",
     "package_name": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
     "footprint": "C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
-    "manufacturer": "FH",
-    "mpn": "0603X475K160NT",
+    "manufacturer": "",
+    "mpn": "",
     "qty": 2,
     "supplier": "https://robu.in/product/tcc0603x7r472k251ct-cctc-smt-ceramic-capacitors-0603-x7r-472k4-7nf%c2%b110-rated-voltage250v-thickness0-80mm-tape/",
     "mapped_references": [
@@ -423,8 +423,8 @@
     "value": "GREEN",
     "package_name": "LED_SMD:LED_0805_2012Metric",
     "footprint": "0805 LED SMD",
-    "manufacturer": "Atomberg BOM",
-    "mpn": "0805-GREEN-LED",
+    "manufacturer": "",
+    "mpn": "",
     "qty": 1,
     "supplier": "https://robu.in/product/0805-surface-mount-led-green-50-pcs/",
     "mapped_references": [

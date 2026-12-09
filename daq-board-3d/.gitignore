@@ -28,3 +28,8 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
+
+# Local source backups & raw cost/PO CSVs (excluded from push/browser)
+files/
+DAQ_board_OLD.glb
+files.zip

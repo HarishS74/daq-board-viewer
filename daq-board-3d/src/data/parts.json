@@ -1,11 +1,12 @@
 [
   {
     "id": "C001",
+    "bom_id": "PCB-039",
     "reference": "J9",
     "raw_reference": "J9",
     "raw_fp": "S4B-PH-SM4-TB--3DModel-STEP-56544",
-    "name": "J9 \u00b7 JST PH 4-pin SMD \u00b7 UART",
-    "display_name": "J9 \u00b7 JST PH 4-pin SMD \u00b7 UART",
+    "name": "J9 \u00b7 JST S4B-PH-SM4-TB 4-pin \u00b7 UART",
+    "display_name": "J9 \u00b7 JST S4B-PH-SM4-TB 4-pin \u00b7 UART",
     "value": "UART",
     "mpn": "",
     "manufacturer": "",
@@ -20,7 +21,7 @@
     "x": 37.25,
     "y": -16.57,
     "z": 3.54,
-    "height_mm": 5.61,
+    "height_mm": 5.6,
     "volume_mm3": 575.3,
     "mount_type": "smd",
     "pin_names": [
@@ -33,15 +34,26 @@
       "TEMP_2"
     ],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 9,
+    "landmarks": [
+      "below J10 (14.4 mm)",
+      "right of U12 (19.8 mm)",
+      "below J27 (bottom) (14.4 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C002",
+    "bom_id": "PCB-040",
     "reference": "J10",
     "raw_reference": "J10",
     "raw_fp": "S4B-PH-SM4-TB--3DModel-STEP-56544",
-    "name": "J10 \u00b7 JST PH 4-pin SMD \u00b7 CAN",
-    "display_name": "J10 \u00b7 JST PH 4-pin SMD \u00b7 CAN",
+    "name": "J10 \u00b7 JST S4B-PH-SM4-TB 4-pin \u00b7 CAN",
+    "display_name": "J10 \u00b7 JST S4B-PH-SM4-TB 4-pin \u00b7 CAN",
     "value": "CAN",
     "mpn": "",
     "manufacturer": "",
@@ -56,7 +68,7 @@
     "x": 37.26,
     "y": -2.22,
     "z": 3.54,
-    "height_mm": 5.61,
+    "height_mm": 5.6,
     "volume_mm3": 575.3,
     "mount_type": "smd",
     "pin_names": [
@@ -69,15 +81,26 @@
       "CURR_SENSE"
     ],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 9,
+    "landmarks": [
+      "below J27 (bottom) (0.0 mm)",
+      "below J17 (12.0 mm)",
+      "above J9 (14.4 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C003",
+    "bom_id": "PCB-053",
     "reference": "J25",
     "raw_reference": "J25",
     "raw_fp": "S4B-PH-SM4-TB--3DModel-STEP-56544",
-    "name": "J25 \u00b7 JST PH 4-pin SMD \u00b7 ADXL1",
-    "display_name": "J25 \u00b7 JST PH 4-pin SMD \u00b7 ADXL1",
+    "name": "J25 \u00b7 JST S4B-PH-SM4-TB 4-pin \u00b7 ADXL1",
+    "display_name": "J25 \u00b7 JST S4B-PH-SM4-TB 4-pin \u00b7 ADXL1",
     "value": "ADXL1",
     "mpn": "",
     "manufacturer": "",
@@ -92,7 +115,7 @@
     "x": -27.7,
     "y": 64.76,
     "z": 3.54,
-    "height_mm": 5.61,
+    "height_mm": 5.6,
     "volume_mm3": 575.3,
     "mount_type": "smd",
     "pin_names": [
@@ -103,15 +126,26 @@
     ],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 9,
+    "landmarks": [
+      "above J26 (bottom) (0.0 mm)",
+      "above J23 (16.4 mm)",
+      "left of J5 (20.6 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C004",
+    "bom_id": "PCB-049",
     "reference": "J19",
     "raw_reference": "J19",
     "raw_fp": "S5B-PH-SM4-TB--3DModel-STEP-56544",
-    "name": "J19 \u00b7 JST PH 5-pin SMD \u00b7 CURRENT SENSOR",
-    "display_name": "J19 \u00b7 JST PH 5-pin SMD \u00b7 CURRENT SENSOR",
+    "name": "J19 \u00b7 JST S5B-PH-SM4-TB 5-pin \u00b7 CURRENT SENSOR",
+    "display_name": "J19 \u00b7 JST S5B-PH-SM4-TB 5-pin \u00b7 CURRENT SENSOR",
     "value": "CURRENT SENSOR",
     "mpn": "",
     "manufacturer": "",
@@ -126,7 +160,7 @@
     "x": -37.22,
     "y": 12.89,
     "z": 3.64,
-    "height_mm": 5.61,
+    "height_mm": 5.6,
     "volume_mm3": 671.9,
     "mount_type": "smd",
     "pin_names": [
@@ -138,15 +172,26 @@
     ],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 9,
+    "landmarks": [
+      "right of J12 (bottom) (0.2 mm)",
+      "left of U13 (8.8 mm)",
+      "below J18 (13.3 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C005",
+    "bom_id": "PCB-044",
     "reference": "J14",
     "raw_reference": "J14",
     "raw_fp": "S4B-PH-SM4-TB--3DModel-STEP-56544",
-    "name": "J14 \u00b7 JST PH 4-pin SMD \u00b7 HX711_1",
-    "display_name": "J14 \u00b7 JST PH 4-pin SMD \u00b7 HX711_1",
+    "name": "J14 \u00b7 JST S4B-PH-SM4-TB 4-pin \u00b7 HX711_1",
+    "display_name": "J14 \u00b7 JST S4B-PH-SM4-TB 4-pin \u00b7 HX711_1",
     "value": "HX711_1",
     "mpn": "",
     "manufacturer": "",
@@ -161,7 +206,7 @@
     "x": 28.26,
     "y": 64.73,
     "z": 3.54,
-    "height_mm": 5.61,
+    "height_mm": 5.6,
     "volume_mm3": 575.3,
     "mount_type": "smd",
     "pin_names": [
@@ -174,10 +219,21 @@
       "+3V3"
     ],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 9,
+    "landmarks": [
+      "right of J15 (14.1 mm)",
+      "above U4 (17.8 mm)",
+      "above U6 (23.0 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C006",
+    "bom_id": "PCB-099",
     "reference": "U11",
     "raw_reference": "U11",
     "raw_fp": "TLV9062IDR",
@@ -203,10 +259,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 6,
+    "landmarks": [
+      "above U13 (14.8 mm)",
+      "right of J18 (15.4 mm)",
+      "below J3 (19.1 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C007",
+    "bom_id": "PCB-099",
     "reference": "U13",
     "raw_reference": "U13",
     "raw_fp": "TLV9062IDR",
@@ -232,15 +299,26 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 6,
+    "landmarks": [
+      "right of J19 (8.8 mm)",
+      "left of U5 (bottom) (4.3 mm)",
+      "below U11 (14.8 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C008",
+    "bom_id": "PCB-046",
     "reference": "J16",
     "raw_reference": "J16",
     "raw_fp": "S4B-PH-SM4-TB--3DModel-STEP-56544",
-    "name": "J16 \u00b7 JST PH 4-pin SMD \u00b7 HX711_3",
-    "display_name": "J16 \u00b7 JST PH 4-pin SMD \u00b7 HX711_3",
+    "name": "J16 \u00b7 JST S4B-PH-SM4-TB 4-pin \u00b7 HX711_3",
+    "display_name": "J16 \u00b7 JST S4B-PH-SM4-TB 4-pin \u00b7 HX711_3",
     "value": "HX711_3",
     "mpn": "",
     "manufacturer": "",
@@ -255,7 +333,7 @@
     "x": 0.24,
     "y": 64.73,
     "z": 3.54,
-    "height_mm": 5.61,
+    "height_mm": 5.6,
     "volume_mm3": 575.3,
     "mount_type": "smd",
     "pin_names": [
@@ -266,13 +344,24 @@
     ],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 9,
+    "landmarks": [
+      "left of J15 (14.0 mm)",
+      "above J5 (15.7 mm)",
+      "above U7 (18.1 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C009",
+    "bom_id": "PCB-038",
     "reference": "J8",
     "raw_reference": "J8",
-    "raw_fp": "XT60PW-F--3DModel-STEP-510211",
+    "raw_fp": "XT60PW-M--3DModel-STEP-740395",
     "name": "J8 \u00b7 XT60 2-pin TH \u00b7 XT60PW-M",
     "display_name": "J8 \u00b7 XT60 2-pin TH \u00b7 XT60PW-M",
     "value": "XT60PW-M",
@@ -286,10 +375,10 @@
     "sheet": "Sheet 4: Buck Converter",
     "category": "Connectors",
     "side": "top",
-    "x": 35.17,
-    "y": -44.48,
-    "z": 3.77,
-    "height_mm": 10.97,
+    "x": 35.67,
+    "y": -44.38,
+    "z": 3.68,
+    "height_mm": 10.95,
     "volume_mm3": 2931.8,
     "mount_type": "through_hole",
     "pin_names": [
@@ -301,15 +390,26 @@
       "GND"
     ],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 2,
+    "landmarks": [
+      "above J7 (14.8 mm)",
+      "right of Q4 (18.6 mm)",
+      "right of BZ1 (25.4 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C010",
+    "bom_id": "PCB-045",
     "reference": "J15",
     "raw_reference": "J15",
     "raw_fp": "S4B-PH-SM4-TB--3DModel-STEP-56544",
-    "name": "J15 \u00b7 JST PH 4-pin SMD \u00b7 HX711_2",
-    "display_name": "J15 \u00b7 JST PH 4-pin SMD \u00b7 HX711_2",
+    "name": "J15 \u00b7 JST S4B-PH-SM4-TB 4-pin \u00b7 HX711_2",
+    "display_name": "J15 \u00b7 JST S4B-PH-SM4-TB 4-pin \u00b7 HX711_2",
     "value": "HX711_2",
     "mpn": "",
     "manufacturer": "",
@@ -324,7 +424,7 @@
     "x": 14.21,
     "y": 64.73,
     "z": 3.54,
-    "height_mm": 5.61,
+    "height_mm": 5.6,
     "volume_mm3": 575.3,
     "mount_type": "smd",
     "pin_names": [
@@ -337,10 +437,21 @@
       "+3V3"
     ],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 9,
+    "landmarks": [
+      "right of J16 (14.0 mm)",
+      "left of J14 (14.1 mm)",
+      "above U6 (18.2 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C011",
+    "bom_id": "PCB-036",
     "reference": "J6",
     "raw_reference": "J6",
     "raw_fp": "HR911105A--3DModel-STEP-56544",
@@ -360,7 +471,7 @@
     "x": -30.82,
     "y": -13.84,
     "z": 6.07,
-    "height_mm": 16.58,
+    "height_mm": 16.56,
     "volume_mm3": 5677.0,
     "mount_type": "through_hole",
     "pin_names": [
@@ -388,10 +499,21 @@
       "GND"
     ],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 9,
+    "landmarks": [
+      "below U13 (27.2 mm)",
+      "below J19 (27.5 mm)",
+      "left of U10 (34.0 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C012",
+    "bom_id": "PCB-099",
     "reference": "U5",
     "raw_reference": "U5",
     "raw_fp": "TLV9062IDR",
@@ -420,15 +542,26 @@
       "BATT_SENSE"
     ],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 6,
+    "landmarks": [
+      "right of U13 (top) (4.3 mm)",
+      "right of J12 (13.3 mm)",
+      "right of J19 (top) (13.1 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C013",
+    "bom_id": "PCB-055",
     "reference": "J27",
     "raw_reference": "J27",
     "raw_fp": "S4B-PH-SM4-TB--3DModel-STEP-56544",
-    "name": "J27 \u00b7 JST PH 4-pin SMD \u00b7 I2C2",
-    "display_name": "J27 \u00b7 JST PH 4-pin SMD \u00b7 I2C2",
+    "name": "J27 \u00b7 JST S4B-PH-SM4-TB 4-pin \u00b7 I2C2",
+    "display_name": "J27 \u00b7 JST S4B-PH-SM4-TB 4-pin \u00b7 I2C2",
     "value": "I2C2",
     "mpn": "",
     "manufacturer": "",
@@ -443,7 +576,7 @@
     "x": 37.25,
     "y": -2.21,
     "z": -3.54,
-    "height_mm": 5.61,
+    "height_mm": 5.6,
     "volume_mm3": 575.3,
     "mount_type": "smd",
     "pin_names": [
@@ -454,15 +587,26 @@
     ],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 9,
+    "landmarks": [
+      "above J10 (top) (0.0 mm)",
+      "below J17 (top) (12.0 mm)",
+      "above J9 (top) (14.4 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C014",
+    "bom_id": "PCB-056",
     "reference": "J28",
     "raw_reference": "J28",
     "raw_fp": "S6B-PH-SM4-TB (LF)(SN)--3DModel-STEP-56544",
-    "name": "J28 \u00b7 JST PH 6-pin SMD \u00b7 SPI2",
-    "display_name": "J28 \u00b7 JST PH 6-pin SMD \u00b7 SPI2",
+    "name": "J28 \u00b7 JST S6B-PH-SM4-TB 6-pin \u00b7 SPI2",
+    "display_name": "J28 \u00b7 JST S6B-PH-SM4-TB 6-pin \u00b7 SPI2",
     "value": "SPI2",
     "mpn": "",
     "manufacturer": "",
@@ -477,7 +621,7 @@
     "x": 37.2,
     "y": 36.84,
     "z": -3.54,
-    "height_mm": 5.61,
+    "height_mm": 5.6,
     "volume_mm3": 769.0,
     "mount_type": "smd",
     "pin_names": [
@@ -490,15 +634,26 @@
     ],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 9,
+    "landmarks": [
+      "right of J21 (top) (12.7 mm)",
+      "below U4 (top) (13.8 mm)",
+      "above J1 (top) (14.4 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C015",
+    "bom_id": "PCB-054",
     "reference": "J26",
     "raw_reference": "J26",
     "raw_fp": "S4B-PH-SM4-TB--3DModel-STEP-56544",
-    "name": "J26 \u00b7 JST PH 4-pin SMD \u00b7 ADXL2",
-    "display_name": "J26 \u00b7 JST PH 4-pin SMD \u00b7 ADXL2",
+    "name": "J26 \u00b7 JST S4B-PH-SM4-TB 4-pin \u00b7 ADXL2",
+    "display_name": "J26 \u00b7 JST S4B-PH-SM4-TB 4-pin \u00b7 ADXL2",
     "value": "ADXL2",
     "mpn": "",
     "manufacturer": "",
@@ -513,7 +668,7 @@
     "x": -27.7,
     "y": 64.73,
     "z": -3.54,
-    "height_mm": 5.61,
+    "height_mm": 5.6,
     "volume_mm3": 575.3,
     "mount_type": "smd",
     "pin_names": [
@@ -524,10 +679,21 @@
     ],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 9,
+    "landmarks": [
+      "below J25 (top) (0.0 mm)",
+      "left of J13 (12.9 mm)",
+      "above J24 (16.4 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C016",
+    "bom_id": "PCB-103",
     "reference": "Y1",
     "raw_reference": "Y1",
     "raw_fp": "Crystal_SMD_3225-4Pin_3.2x2.5mm",
@@ -553,10 +719,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 5,
+    "landmarks": [
+      "left of U1 (15.5 mm)",
+      "right of U11 (17.7 mm)",
+      "below J3 (21.1 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C017",
+    "bom_id": "PCB-064",
     "reference": "R57",
     "raw_reference": "R57",
     "raw_fp": "R_0603_1608Metric",
@@ -582,10 +759,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "below J9 (11.5 mm)",
+      "above J8 (16.8 mm)",
+      "right of BZ1 (22.5 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C018",
+    "bom_id": "PCB-066",
     "reference": "R86",
     "raw_reference": "R86",
     "raw_fp": "R_0603_1608Metric",
@@ -611,10 +799,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of J18 (6.9 mm)",
+      "left of U11 (8.5 mm)",
+      "above U13 (13.2 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C019",
+    "bom_id": "PCB-003",
     "reference": "C87",
     "raw_reference": "C87",
     "raw_fp": "C_0603_1608Metric",
@@ -640,10 +839,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "above BZ1 (11.5 mm)",
+      "below U10 (12.7 mm)",
+      "below U12 (21.9 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C020",
+    "bom_id": "PCB-004",
     "reference": "C45",
     "raw_reference": "C45",
     "raw_fp": "C_0603_1608Metric",
@@ -669,10 +879,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 2,
+    "landmarks": [
+      "below IC1 (5.7 mm)",
+      "right of IC2 (7.0 mm)",
+      "left of L1 (17.1 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C021",
+    "bom_id": "PCB-065",
     "reference": "R28",
     "raw_reference": "R28",
     "raw_fp": "R_0603_1608Metric",
@@ -698,10 +919,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of U1 (15.0 mm)",
+      "right of U11 (25.1 mm)",
+      "above U10 (25.7 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C022",
+    "bom_id": "PCB-004",
     "reference": "C54",
     "raw_reference": "C54",
     "raw_fp": "C_0603_1608Metric",
@@ -727,10 +959,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "below U10 (8.7 mm)",
+      "above BZ1 (18.0 mm)",
+      "above U3 (18.6 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C023",
+    "bom_id": "PCB-066",
     "reference": "R13",
     "raw_reference": "R13",
     "raw_fp": "R_0603_1608Metric",
@@ -756,10 +999,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of U4 (7.2 mm)",
+      "above J21 (13.0 mm)",
+      "above J28 (bottom) (6.6 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C024",
+    "bom_id": "PCB-065",
     "reference": "R38",
     "raw_reference": "R38",
     "raw_fp": "R_0603_1608Metric",
@@ -785,10 +1039,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of U12 (10.3 mm)",
+      "right of U10 (12.0 mm)",
+      "left of J10 (25.4 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C025",
+    "bom_id": "PCB-004",
     "reference": "C19",
     "raw_reference": "C19",
     "raw_fp": "C_0603_1608Metric",
@@ -814,10 +1079,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of U1 (16.7 mm)",
+      "right of U11 (22.6 mm)",
+      "right of U13 (24.3 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C026",
+    "bom_id": "PCB-058",
     "reference": "Q1",
     "raw_reference": "Q1",
     "raw_fp": "SOT-23",
@@ -843,10 +1119,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 8,
+    "landmarks": [
+      "above U4 (8.5 mm)",
+      "below J14 (11.7 mm)",
+      "right of U6 (20.0 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C027",
+    "bom_id": "PCB-064",
     "reference": "R26",
     "raw_reference": "R26",
     "raw_fp": "R_0603_1608Metric",
@@ -872,10 +1159,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of J3 (10.1 mm)",
+      "left of J2 (10.4 mm)",
+      "left of J4 (12.1 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C028",
+    "bom_id": "PCB-083",
     "reference": "R78",
     "raw_reference": "R78",
     "raw_fp": "R_0603_1608Metric",
@@ -901,10 +1199,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "above U6 (9.1 mm)",
+      "right of U7 (11.7 mm)",
+      "below J15 (11.9 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C029",
+    "bom_id": "PCB-058",
     "reference": "Q2",
     "raw_reference": "Q2",
     "raw_fp": "SOT-23",
@@ -930,10 +1239,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 8,
+    "landmarks": [
+      "above U6 (8.3 mm)",
+      "left of U4 (11.0 mm)",
+      "below J15 (12.3 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C030",
+    "bom_id": "PCB-073",
     "reference": "R90",
     "raw_reference": "R90",
     "raw_fp": "R_0603_1608Metric",
@@ -959,10 +1279,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "above U4 (9.6 mm)",
+      "below J14 (11.3 mm)",
+      "right of U6 (11.9 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C031",
+    "bom_id": "PCB-029",
     "reference": "FB1",
     "raw_reference": "FB1",
     "raw_fp": "R_0603_1608Metric",
@@ -990,10 +1321,21 @@
       "+3V3A"
     ],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 2,
+    "landmarks": [
+      "above U1 (12.0 mm)",
+      "below U7 (16.2 mm)",
+      "below U6 (16.4 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C032",
+    "bom_id": "PCB-027",
     "reference": "D14",
     "raw_reference": "D14",
     "raw_fp": "LED_0805_2012Metric",
@@ -1019,10 +1361,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 9,
+    "landmarks": [
+      "above J8 (11.9 mm)",
+      "below J9 (16.0 mm)",
+      "right of BZ1 (25.1 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C033",
+    "bom_id": "PCB-004",
     "reference": "C31",
     "raw_reference": "C31",
     "raw_fp": "C_0603_1608Metric",
@@ -1048,10 +1401,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of U4 (6.6 mm)",
+      "above J21 (16.0 mm)",
+      "above J28 (bottom) (8.6 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C034",
+    "bom_id": "PCB-076",
     "reference": "R55",
     "raw_reference": "R55",
     "raw_fp": "R_0603_1608Metric",
@@ -1077,10 +1441,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of U10 (15.0 mm)",
+      "right of J6 (20.0 mm)",
+      "above U3 (22.5 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C035",
+    "bom_id": "PCB-030",
     "reference": "IC1",
     "raw_reference": "IC1",
     "raw_fp": "AP2114H-3.3TRG1",
@@ -1110,10 +1485,21 @@
       "GND"
     ],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 2,
+    "landmarks": [
+      "above IC2 (11.8 mm)",
+      "left of L1 (16.4 mm)",
+      "left of U3 (25.2 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C036",
+    "bom_id": "PCB-028",
     "reference": "F1",
     "raw_reference": "F1",
     "raw_fp": "R_0603_1608Metric",
@@ -1139,10 +1525,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 2,
+    "landmarks": [
+      "right of U4 (8.8 mm)",
+      "below J14 (17.7 mm)",
+      "above J28 (bottom) (12.2 mm)"
+    ],
+    "hold_blocking": true,
+    "hold_reason": "Fuse 0467003.NRHF package/footprint requires confirmation before assembly (PDF HOLD).",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C037",
+    "bom_id": "PCB-017",
     "reference": "C80",
     "raw_reference": "C80",
     "raw_fp": "C_1206_3216Metric",
@@ -1168,10 +1565,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 2,
+    "landmarks": [
+      "left of L1 (9.6 mm)",
+      "below IC1 (12.0 mm)",
+      "right of IC2 (14.7 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C038",
+    "bom_id": "PCB-078",
     "reference": "R67",
     "raw_reference": "R67",
     "raw_fp": "R_0603_1608Metric",
@@ -1197,10 +1605,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 2,
+    "landmarks": [
+      "below U8 (9.0 mm)",
+      "right of L1 (13.1 mm)",
+      "left of Q4 (24.3 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C039",
+    "bom_id": "PCB-008",
     "reference": "C81",
     "raw_reference": "C81",
     "raw_fp": "C_0603_1608Metric",
@@ -1226,10 +1645,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of J10 (7.9 mm)",
+      "right of U12 (9.9 mm)",
+      "below J17 (10.1 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C040",
+    "bom_id": "PCB-082",
     "reference": "R63",
     "raw_reference": "R63",
     "raw_fp": "R_0603_1608Metric",
@@ -1255,10 +1685,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "above U12 (6.8 mm)",
+      "left of J10 (12.5 mm)",
+      "left of J17 (13.4 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C041",
+    "bom_id": "PCB-010",
     "reference": "C64",
     "raw_reference": "C64",
     "raw_fp": "C_0603_1608Metric",
@@ -1284,10 +1725,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of J6 (12.9 mm)",
+      "left of U10 (21.1 mm)",
+      "above U3 (28.9 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C042",
+    "bom_id": "PCB-062",
     "reference": "R3",
     "raw_reference": "R3",
     "raw_fp": "R_0603_1608Metric",
@@ -1313,10 +1765,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "above U2 (4.9 mm)",
+      "right of J21 (6.6 mm)",
+      "left of J1 (8.2 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C043",
+    "bom_id": "PCB-102",
     "reference": "U12",
     "raw_reference": "U12",
     "raw_fp": "SOIC-8_3.9x4.9mm_P1.27mm",
@@ -1349,10 +1812,21 @@
       "GND"
     ],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 7,
+    "landmarks": [
+      "left of J10 (15.1 mm)",
+      "left of J17 (19.7 mm)",
+      "left of J9 (19.8 mm)"
+    ],
+    "hold_blocking": true,
+    "hold_reason": "BOM Value specifies TJA1051T-3 while BOM MPN specifies MCP2562-E/SN; fit neither until reconciled (PDF HOLD).",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C044",
+    "bom_id": "PCB-060",
     "reference": "Q5",
     "raw_reference": "Q5",
     "raw_fp": "SOT-23",
@@ -1378,10 +1852,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 8,
+    "landmarks": [
+      "right of BZ1 (9.1 mm)",
+      "left of J8 (18.7 mm)",
+      "above Q4 (20.7 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C045",
+    "bom_id": "PCB-004",
     "reference": "C11",
     "raw_reference": "C11",
     "raw_fp": "C_0603_1608Metric",
@@ -1407,10 +1892,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of U1 (12.2 mm)",
+      "left of U2 (15.6 mm)",
+      "above U12 (15.9 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C046",
+    "bom_id": "PCB-010",
     "reference": "C63",
     "raw_reference": "C63",
     "raw_fp": "C_0603_1608Metric",
@@ -1436,10 +1932,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of U10 (11.2 mm)",
+      "above U3 (19.0 mm)",
+      "left of BZ1 (22.7 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C047",
+    "bom_id": "PCB-004",
     "reference": "C23",
     "raw_reference": "C23",
     "raw_fp": "C_0603_1608Metric",
@@ -1465,10 +1972,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of J3 (5.7 mm)",
+      "left of J2 (6.9 mm)",
+      "below J4 (9.6 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C048",
+    "bom_id": "PCB-082",
     "reference": "R73",
     "raw_reference": "R73",
     "raw_fp": "R_0603_1608Metric",
@@ -1494,10 +2012,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 2,
+    "landmarks": [
+      "below U8 (10.6 mm)",
+      "left of Q4 (15.5 mm)",
+      "right of L1 (22.2 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C049",
+    "bom_id": "PCB-073",
     "reference": "R46",
     "raw_reference": "R46",
     "raw_fp": "R_0603_1608Metric",
@@ -1523,10 +2052,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of U10 (11.1 mm)",
+      "right of J6 (23.6 mm)",
+      "above U3 (29.1 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C050",
+    "bom_id": "PCB-082",
     "reference": "R80",
     "raw_reference": "R80",
     "raw_fp": "R_0603_1608Metric",
@@ -1552,10 +2092,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "above J21 (7.8 mm)",
+      "below U4 (8.7 mm)",
+      "above U2 (15.9 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C051",
+    "bom_id": "PCB-003",
     "reference": "C29",
     "raw_reference": "C29",
     "raw_fp": "C_0603_1608Metric",
@@ -1581,10 +2132,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "above U4 (6.3 mm)",
+      "below J14 (11.9 mm)",
+      "right of U6 (13.7 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C052",
+    "bom_id": "PCB-074",
     "reference": "R53",
     "raw_reference": "R53",
     "raw_fp": "R_0603_1608Metric",
@@ -1610,10 +2172,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "above J6 (10.2 mm)",
+      "below J19 (17.3 mm)",
+      "below U13 (18.0 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C053",
+    "bom_id": "PCB-029",
     "reference": "FB3",
     "raw_reference": "FB3",
     "raw_fp": "R_0603_1608Metric",
@@ -1639,10 +2212,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 2,
+    "landmarks": [
+      "above J21 (6.4 mm)",
+      "below U4 (10.2 mm)",
+      "above U2 (14.4 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C054",
+    "bom_id": "PCB-008",
     "reference": "C14",
     "raw_reference": "C14",
     "raw_fp": "C_0603_1608Metric",
@@ -1668,10 +2252,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of U1 (11.1 mm)",
+      "below J3 (20.7 mm)",
+      "right of U11 (22.1 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C055",
+    "bom_id": "PCB-098",
     "reference": "U4",
     "raw_reference": "U4",
     "raw_fp": "HX711--3DModel-STEP-56544",
@@ -1702,10 +2297,21 @@
       "PD_SCK_1"
     ],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 6,
+    "landmarks": [
+      "right of U6 (13.7 mm)",
+      "above J21 (16.0 mm)",
+      "below J14 (17.8 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C056",
+    "bom_id": "PCB-082",
     "reference": "R64",
     "raw_reference": "R64",
     "raw_fp": "R_0603_1608Metric",
@@ -1731,10 +2337,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "above U12 (5.5 mm)",
+      "left of J10 (12.0 mm)",
+      "left of J17 (14.3 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C057",
+    "bom_id": "PCB-057",
     "reference": "L1",
     "raw_reference": "L1",
     "raw_fp": "SRR1280A",
@@ -1754,7 +2371,7 @@
     "x": -12.22,
     "y": -54.97,
     "z": 4.76,
-    "height_mm": 7.84,
+    "height_mm": 7.83,
     "volume_mm3": 1227.0,
     "mount_type": "smd",
     "pin_names": [],
@@ -1762,10 +2379,21 @@
       "+5V"
     ],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 2,
+    "landmarks": [
+      "left of U8 (13.5 mm)",
+      "right of IC1 (16.4 mm)",
+      "below U3 (17.2 mm)"
+    ],
+    "hold_blocking": true,
+    "hold_reason": "Inductor SRR1280-100M footprint/package requires confirmation before assembly (PDF HOLD).",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C058",
+    "bom_id": "PCB-021",
     "reference": "D4",
     "raw_reference": "D4",
     "raw_fp": "SOT-23",
@@ -1791,10 +2419,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 8,
+    "landmarks": [
+      "right of U11 (6.5 mm)",
+      "below J3 (14.1 mm)",
+      "below J2 (17.7 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C059",
+    "bom_id": "PCB-081",
     "reference": "R70",
     "raw_reference": "R70",
     "raw_fp": "R_0603_1608Metric",
@@ -1820,10 +2459,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 2,
+    "landmarks": [
+      "right of U8 (5.3 mm)",
+      "left of Q4 (14.4 mm)",
+      "right of L1 (18.4 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": true,
+    "procurement_verify_reason": "Supplier description differs from BOM Value (5.1 k\u03a9 0603); verify resistor reel before placement."
   },
   {
     "id": "C060",
+    "bom_id": "PCB-035",
     "reference": "J5",
     "raw_reference": "J5",
     "raw_fp": "PinHeader_1x01_P2.54mm_Vertical",
@@ -1843,7 +2493,7 @@
     "x": -10.55,
     "y": 53.28,
     "z": 3.61,
-    "height_mm": 11.55,
+    "height_mm": 11.54,
     "volume_mm3": 74.5,
     "mount_type": "through_hole",
     "pin_names": [
@@ -1853,10 +2503,21 @@
       "TEMP_1"
     ],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 9,
+    "landmarks": [
+      "above J4 (3.7 mm)",
+      "above J2 (7.5 mm)",
+      "above J3 (11.3 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C061",
+    "bom_id": "PCB-012",
     "reference": "C74",
     "raw_reference": "C74",
     "raw_fp": "C_1206_3216Metric",
@@ -1882,10 +2543,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 2,
+    "landmarks": [
+      "right of U8 (5.5 mm)",
+      "left of Q4 (12.7 mm)",
+      "below U3 (18.4 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C062",
+    "bom_id": "PCB-066",
     "reference": "R18",
     "raw_reference": "R18",
     "raw_fp": "R_0603_1608Metric",
@@ -1911,10 +2583,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "below U7 (5.2 mm)",
+      "right of J3 (12.3 mm)",
+      "right of J2 (12.9 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C063",
+    "bom_id": "PCB-084",
     "reference": "R100",
     "raw_reference": "R100",
     "raw_fp": "R_0603_1608Metric",
@@ -1940,10 +2623,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 2,
+    "landmarks": [
+      "right of U8 (6.4 mm)",
+      "left of Q4 (15.2 mm)",
+      "right of L1 (18.8 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": true,
+    "procurement_verify_reason": "Supplier description differs from BOM Value (620 \u03a9 0603 1%); verify resistor reel before placement."
   },
   {
     "id": "C064",
+    "bom_id": "PCB-067",
     "reference": "R20",
     "raw_reference": "R20",
     "raw_fp": "R_0402_1005Metric",
@@ -1969,10 +2663,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 4,
+    "landmarks": [
+      "above U7 (8.1 mm)",
+      "below J16 (9.9 mm)",
+      "right of J5 (10.7 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": true,
+    "procurement_verify_reason": "Supplier description differs from BOM Value (20 k\u03a9 0402 1%); verify reel resistance before placement."
   },
   {
     "id": "C065",
+    "bom_id": "PCB-065",
     "reference": "R32",
     "raw_reference": "R32",
     "raw_fp": "R_0603_1608Metric",
@@ -1998,18 +2703,29 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "above U10 (8.8 mm)",
+      "left of U12 (18.8 mm)",
+      "below U1 (26.2 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C066",
+    "bom_id": "PCB-024",
     "reference": "D7",
     "raw_reference": "D7",
     "raw_fp": "LED_0805_2012Metric",
-    "name": "D7 \u00b7 0805-GREEN-LED \u00b7 Green power status LED (POWER)",
-    "display_name": "D7 \u00b7 0805-GREEN-LED \u00b7 Green power status LED (POWER)",
+    "name": "D7 \u00b7 GREEN \u00b7 Green power status LED (POWER)",
+    "display_name": "D7 \u00b7 GREEN \u00b7 Green power status LED (POWER)",
     "value": "GREEN",
-    "mpn": "0805-GREEN-LED",
-    "manufacturer": "Atomberg BOM",
+    "mpn": "",
+    "manufacturer": "",
     "description": "Green power status LED (POWER)",
     "type": "LED",
     "package": "0805 LED SMD",
@@ -2027,10 +2743,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 9,
+    "landmarks": [
+      "below J9 (10.9 mm)",
+      "above J8 (17.0 mm)",
+      "below J10 (25.3 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C067",
+    "bom_id": "PCB-100",
     "reference": "U8",
     "raw_reference": "U8",
     "raw_fp": "LM76003RNPR",
@@ -2050,7 +2777,7 @@
     "x": 1.29,
     "y": -55.77,
     "z": 1.24,
-    "height_mm": 0.81,
+    "height_mm": 0.8,
     "volume_mm3": 19.5,
     "mount_type": "smd",
     "pin_names": [],
@@ -2060,10 +2787,21 @@
       "GND"
     ],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 2,
+    "landmarks": [
+      "right of L1 (13.5 mm)",
+      "below U3 (17.5 mm)",
+      "left of Q4 (18.1 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C068",
+    "bom_id": "PCB-080",
     "reference": "R69",
     "raw_reference": "R69",
     "raw_fp": "R_0603_1608Metric",
@@ -2089,10 +2827,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 2,
+    "landmarks": [
+      "below U8 (5.7 mm)",
+      "right of L1 (12.6 mm)",
+      "below U3 (21.8 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C069",
+    "bom_id": "PCB-065",
     "reference": "R39",
     "raw_reference": "R39",
     "raw_fp": "R_0603_1608Metric",
@@ -2118,15 +2867,26 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "above BZ1 (11.5 mm)",
+      "right of U10 (13.8 mm)",
+      "below U12 (21.2 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C070",
+    "bom_id": "PCB-048",
     "reference": "J18",
     "raw_reference": "J18",
     "raw_fp": "S2B-PH-SM4-TB--3DModel-STEP-269445",
-    "name": "J18 \u00b7 JST PH 2-pin SMD \u00b7 VOLTAGE_SENSE",
-    "display_name": "J18 \u00b7 JST PH 2-pin SMD \u00b7 VOLTAGE_SENSE",
+    "name": "J18 \u00b7 JST S2B-PH-SM4-TB 2-pin \u00b7 VOLTAGE_SENSE",
+    "display_name": "J18 \u00b7 JST S2B-PH-SM4-TB 2-pin \u00b7 VOLTAGE_SENSE",
     "value": "VOLTAGE_SENSE",
     "mpn": "",
     "manufacturer": "",
@@ -2141,7 +2901,7 @@
     "x": -37.42,
     "y": 26.23,
     "z": 3.54,
-    "height_mm": 5.61,
+    "height_mm": 5.6,
     "volume_mm3": 382.1,
     "mount_type": "smd",
     "pin_names": [
@@ -2150,10 +2910,21 @@
     ],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 9,
+    "landmarks": [
+      "above J19 (13.3 mm)",
+      "left of U11 (15.4 mm)",
+      "above U13 (15.8 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C071",
+    "bom_id": "PCB-065",
     "reference": "R33",
     "raw_reference": "R33",
     "raw_fp": "R_0603_1608Metric",
@@ -2179,10 +2950,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "above U10 (9.0 mm)",
+      "left of U12 (17.3 mm)",
+      "below U1 (25.9 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C072",
+    "bom_id": "PCB-065",
     "reference": "R31",
     "raw_reference": "R31",
     "raw_fp": "R_0603_1608Metric",
@@ -2208,10 +2990,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "above U10 (8.9 mm)",
+      "left of U12 (20.5 mm)",
+      "below U1 (26.7 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C073",
+    "bom_id": "PCB-004",
     "reference": "C60",
     "raw_reference": "C60",
     "raw_fp": "C_0603_1608Metric",
@@ -2237,10 +3030,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of U10 (14.2 mm)",
+      "right of J6 (19.8 mm)",
+      "above U3 (25.5 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C074",
+    "bom_id": "PCB-073",
     "reference": "R47",
     "raw_reference": "R47",
     "raw_fp": "R_0603_1608Metric",
@@ -2266,10 +3070,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of U10 (14.2 mm)",
+      "right of J6 (19.8 mm)",
+      "above U3 (27.3 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C075",
+    "bom_id": "PCB-067",
     "reference": "R10",
     "raw_reference": "R10",
     "raw_fp": "R_0402_1005Metric",
@@ -2295,10 +3110,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 4,
+    "landmarks": [
+      "above U4 (8.3 mm)",
+      "below J14 (9.6 mm)",
+      "right of U6 (16.5 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": true,
+    "procurement_verify_reason": "Supplier description differs from BOM Value (20 k\u03a9 0402 1%); verify reel resistance before placement."
   },
   {
     "id": "C076",
+    "bom_id": "PCB-065",
     "reference": "R35",
     "raw_reference": "R35",
     "raw_fp": "R_0603_1608Metric",
@@ -2324,10 +3150,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "above U10 (6.8 mm)",
+      "left of U12 (15.1 mm)",
+      "above BZ1 (26.2 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C077",
+    "bom_id": "PCB-082",
     "reference": "R71",
     "raw_reference": "R71",
     "raw_fp": "R_0603_1608Metric",
@@ -2353,10 +3190,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 2,
+    "landmarks": [
+      "below U8 (8.1 mm)",
+      "right of L1 (16.0 mm)",
+      "left of Q4 (21.2 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C078",
+    "bom_id": "PCB-004",
     "reference": "C15",
     "raw_reference": "C15",
     "raw_fp": "C_0603_1608Metric",
@@ -2382,10 +3230,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of U1 (12.9 mm)",
+      "right of U11 (22.7 mm)",
+      "right of U13 (27.0 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C079",
+    "bom_id": "PCB-077",
     "reference": "R58",
     "raw_reference": "R58",
     "raw_fp": "R_0603_1608Metric",
@@ -2411,10 +3270,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of U12 (6.0 mm)",
+      "left of J10 (9.2 mm)",
+      "below J17 (14.7 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": true,
+    "procurement_verify_reason": "Supplier description differs from BOM Value (60.4 \u03a9 0603 1%); verify resistor reel before placement."
   },
   {
     "id": "C080",
+    "bom_id": "PCB-004",
     "reference": "C9",
     "raw_reference": "C9",
     "raw_fp": "C_0603_1608Metric",
@@ -2440,10 +3310,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of U1 (13.5 mm)",
+      "right of U11 (23.4 mm)",
+      "right of U13 (26.9 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C081",
+    "bom_id": "PCB-066",
     "reference": "R79",
     "raw_reference": "R79",
     "raw_fp": "R_0603_1608Metric",
@@ -2469,10 +3350,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of U1 (10.1 mm)",
+      "left of U2 (10.7 mm)",
+      "below J21 (13.0 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C082",
+    "bom_id": "PCB-101",
     "reference": "U10",
     "raw_reference": "U10",
     "raw_fp": "W5500--3DModel-STEP-56544",
@@ -2513,10 +3405,21 @@
       "W_SCSN"
     ],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 7,
+    "landmarks": [
+      "left of U12 (21.4 mm)",
+      "above BZ1 (22.8 mm)",
+      "above U3 (27.2 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C083",
+    "bom_id": "PCB-004",
     "reference": "C37",
     "raw_reference": "C37",
     "raw_fp": "C_0603_1608Metric",
@@ -2542,10 +3445,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of U7 (6.5 mm)",
+      "left of U6 (8.3 mm)",
+      "right of J4 (16.7 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C084",
+    "bom_id": "PCB-003",
     "reference": "C34",
     "raw_reference": "C34",
     "raw_fp": "C_0603_1608Metric",
@@ -2571,10 +3485,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "above U6 (6.5 mm)",
+      "right of U7 (11.0 mm)",
+      "below J15 (14.1 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C085",
+    "bom_id": "PCB-059",
     "reference": "Q4",
     "raw_reference": "Q4",
     "raw_fp": "IRF4905STRLPBF",
@@ -2594,7 +3519,7 @@
     "x": 19.15,
     "y": -52.9,
     "z": 3.19,
-    "height_mm": 4.96,
+    "height_mm": 4.95,
     "volume_mm3": 769.3,
     "mount_type": "smd",
     "pin_names": [],
@@ -2602,10 +3527,21 @@
       "+12V"
     ],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 2,
+    "landmarks": [
+      "left of J7 (16.9 mm)",
+      "right of U8 (18.1 mm)",
+      "left of J8 (18.6 mm)"
+    ],
+    "hold_blocking": true,
+    "hold_reason": "Custom IRF4905 footprint (D2PAK candidate): confirm tab/lead mapping and thermal pad before soldering.",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C086",
+    "bom_id": "PCB-004",
     "reference": "C53",
     "raw_reference": "C53",
     "raw_fp": "C_0603_1608Metric",
@@ -2631,10 +3567,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of U10 (6.6 mm)",
+      "above BZ1 (21.5 mm)",
+      "above U3 (21.7 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C087",
+    "bom_id": "PCB-072",
     "reference": "R42",
     "raw_reference": "R42",
     "raw_fp": "R_0603_1608Metric",
@@ -2660,10 +3607,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "below U10 (9.8 mm)",
+      "above U3 (18.5 mm)",
+      "left of BZ1 (20.4 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C088",
+    "bom_id": "PCB-096",
     "reference": "U2",
     "raw_reference": "U2",
     "raw_fp": "SOT-23-6",
@@ -2692,10 +3650,21 @@
       "CURR_SENSE"
     ],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 7,
+    "landmarks": [
+      "left of J1 (7.2 mm)",
+      "below J21 (9.8 mm)",
+      "above J17 (14.2 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C089",
+    "bom_id": "PCB-073",
     "reference": "R97",
     "raw_reference": "R97",
     "raw_fp": "R_0603_1608Metric",
@@ -2721,10 +3690,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "below U1 (9.7 mm)",
+      "above U12 (18.3 mm)",
+      "left of U2 (22.7 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C090",
+    "bom_id": "PCB-104",
     "reference": "Y2",
     "raw_reference": "Y2",
     "raw_fp": "Crystal_SMD_3225-4Pin_3.2x2.5mm",
@@ -2750,10 +3730,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 7,
+    "landmarks": [
+      "right of U10 (10.7 mm)",
+      "below U12 (13.6 mm)",
+      "above BZ1 (20.0 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C091",
+    "bom_id": "PCB-003",
     "reference": "C24",
     "raw_reference": "C24",
     "raw_fp": "C_0603_1608Metric",
@@ -2779,10 +3770,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 2,
+    "landmarks": [
+      "above IC2 (6.4 mm)",
+      "left of IC1 (10.3 mm)",
+      "left of L1 (25.5 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C092",
+    "bom_id": "PCB-006",
     "reference": "C18",
     "raw_reference": "C18",
     "raw_fp": "C_0603_1608Metric",
@@ -2808,15 +3810,26 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "below U1 (12.9 mm)",
+      "above U12 (14.4 mm)",
+      "left of U2 (17.7 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C093",
+    "bom_id": "PCB-051",
     "reference": "J23",
     "raw_reference": "J23",
     "raw_fp": "S3B-PH-SM4-TB--3DModel-STEP-269445",
-    "name": "J23 \u00b7 JST PH 3-pin SMD \u00b7 TEMP1",
-    "display_name": "J23 \u00b7 JST PH 3-pin SMD \u00b7 TEMP1",
+    "name": "J23 \u00b7 JST S3B-PH-SM4-TB 3-pin \u00b7 TEMP1",
+    "display_name": "J23 \u00b7 JST S3B-PH-SM4-TB 3-pin \u00b7 TEMP1",
     "value": "TEMP1",
     "mpn": "",
     "manufacturer": "",
@@ -2831,7 +3844,7 @@
     "x": -37.42,
     "y": 51.5,
     "z": 3.54,
-    "height_mm": 5.61,
+    "height_mm": 5.6,
     "volume_mm3": 478.7,
     "mount_type": "smd",
     "pin_names": [
@@ -2841,10 +3854,21 @@
     ],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 9,
+    "landmarks": [
+      "left of J24 (bottom) (0.0 mm)",
+      "below J25 (16.4 mm)",
+      "above J11 (bottom) (13.0 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C094",
+    "bom_id": "PCB-098",
     "reference": "U6",
     "raw_reference": "U6",
     "raw_fp": "HX711--3DModel-STEP-56544",
@@ -2875,18 +3899,29 @@
       "PD_SCK_2"
     ],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 6,
+    "landmarks": [
+      "left of U4 (13.7 mm)",
+      "right of U7 (14.2 mm)",
+      "below J15 (18.2 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C095",
+    "bom_id": "PCB-005",
     "reference": "C52",
     "raw_reference": "C52",
     "raw_fp": "C_0603_1608Metric",
     "name": "C52 \u00b7 4.7 uF \u00b7 0603 capacitor",
     "display_name": "C52 \u00b7 4.7 uF \u00b7 0603 capacitor",
     "value": "4.7 uF",
-    "mpn": "0603X475K160NT",
-    "manufacturer": "FH",
+    "mpn": "",
+    "manufacturer": "",
     "description": "W5500 1V2O 4.7 uF internal regulator capacitor",
     "type": "Capacitor",
     "package": "0603 SMD",
@@ -2904,10 +3939,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "below U10 (8.4 mm)",
+      "above BZ1 (14.8 mm)",
+      "above U3 (20.1 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": true,
+    "procurement_verify_reason": "Supplier link references TCC0603X7R472K251CT (4.7 nF) instead of BOM Value 4.7 uF 0603; verify reel before fitting."
   },
   {
     "id": "C096",
+    "bom_id": "PCB-004",
     "reference": "C86",
     "raw_reference": "C86",
     "raw_fp": "C_0603_1608Metric",
@@ -2933,10 +3979,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of U4 (10.9 mm)",
+      "below J14 (16.7 mm)",
+      "above J28 (bottom) (14.3 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C097",
+    "bom_id": "PCB-008",
     "reference": "C51",
     "raw_reference": "C51",
     "raw_fp": "C_0603_1608Metric",
@@ -2962,10 +4019,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "below U10 (8.0 mm)",
+      "above BZ1 (16.0 mm)",
+      "above U3 (19.6 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C098",
+    "bom_id": "PCB-004",
     "reference": "C25",
     "raw_reference": "C25",
     "raw_fp": "C_0603_1608Metric",
@@ -2991,10 +4059,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 2,
+    "landmarks": [
+      "above IC2 (5.0 mm)",
+      "left of IC1 (10.9 mm)",
+      "left of L1 (25.4 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C099",
+    "bom_id": "PCB-007",
     "reference": "C50",
     "raw_reference": "C50",
     "raw_fp": "C_0603_1608Metric",
@@ -3020,10 +4099,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of U10 (11.7 mm)",
+      "below U12 (16.4 mm)",
+      "above BZ1 (16.5 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C100",
+    "bom_id": "PCB-031",
     "reference": "J1",
     "raw_reference": "J1",
     "raw_fp": "USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
@@ -3040,10 +4130,10 @@
     "sheet": "Sheet 1: MCU & IO",
     "category": "Connectors",
     "side": "top",
-    "x": 37.88,
+    "x": 37.87,
     "y": 22.42,
     "z": 2.02,
-    "height_mm": 4.27,
+    "height_mm": 4.26,
     "volume_mm3": 297.3,
     "mount_type": "smd",
     "pin_names": [
@@ -3061,10 +4151,21 @@
       "USB_D-"
     ],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 9,
+    "landmarks": [
+      "right of U2 (7.2 mm)",
+      "above J17 (12.7 mm)",
+      "right of J21 (14.8 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C101",
+    "bom_id": "PCB-079",
     "reference": "R68",
     "raw_reference": "R68",
     "raw_fp": "R_0603_1608Metric",
@@ -3090,10 +4191,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 2,
+    "landmarks": [
+      "below U8 (6.5 mm)",
+      "right of L1 (11.2 mm)",
+      "below U3 (21.6 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C102",
+    "bom_id": "PCB-003",
     "reference": "C39",
     "raw_reference": "C39",
     "raw_fp": "C_0603_1608Metric",
@@ -3119,10 +4231,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of J5 (6.4 mm)",
+      "right of J4 (6.4 mm)",
+      "above U7 (6.5 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C103",
+    "bom_id": "PCB-067",
     "reference": "R16",
     "raw_reference": "R16",
     "raw_fp": "R_0402_1005Metric",
@@ -3148,10 +4271,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 4,
+    "landmarks": [
+      "above U6 (8.0 mm)",
+      "below J15 (10.2 mm)",
+      "left of U4 (15.5 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": true,
+    "procurement_verify_reason": "Supplier description differs from BOM Value (20 k\u03a9 0402 1%); verify reel resistance before placement."
   },
   {
     "id": "C104",
+    "bom_id": "PCB-066",
     "reference": "R14",
     "raw_reference": "R14",
     "raw_fp": "R_0603_1608Metric",
@@ -3177,10 +4311,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "below U6 (5.1 mm)",
+      "left of U4 (12.8 mm)",
+      "above J21 (14.7 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C105",
+    "bom_id": "PCB-066",
     "reference": "R12",
     "raw_reference": "R12",
     "raw_fp": "R_0603_1608Metric",
@@ -3206,10 +4351,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "below U4 (5.3 mm)",
+      "above J21 (11.5 mm)",
+      "right of U6 (16.2 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C106",
+    "bom_id": "PCB-003",
     "reference": "C85",
     "raw_reference": "C85",
     "raw_fp": "C_0603_1608Metric",
@@ -3235,10 +4391,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of U4 (10.0 mm)",
+      "above J28 (bottom) (10.6 mm)",
+      "below J14 (19.7 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C107",
+    "bom_id": "PCB-006",
     "reference": "C71",
     "raw_reference": "C71",
     "raw_fp": "C_0603_1608Metric",
@@ -3264,10 +4431,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 2,
+    "landmarks": [
+      "below U8 (10.6 mm)",
+      "below L1 (14.4 mm)",
+      "left of Q4 (25.2 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C108",
+    "bom_id": "PCB-014",
     "reference": "C76",
     "raw_reference": "C76",
     "raw_fp": "C_0805_2012Metric",
@@ -3293,10 +4471,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 2,
+    "landmarks": [
+      "below L1 (9.4 mm)",
+      "left of U8 (15.9 mm)",
+      "right of IC1 (21.4 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C109",
+    "bom_id": "PCB-069",
     "reference": "R24",
     "raw_reference": "R24",
     "raw_fp": "R_0603_1608Metric",
@@ -3322,10 +4511,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of U11 (6.9 mm)",
+      "right of J18 (8.6 mm)",
+      "above U13 (13.0 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C110",
+    "bom_id": "PCB-004",
     "reference": "C6",
     "raw_reference": "C6",
     "raw_fp": "C_0603_1608Metric",
@@ -3351,10 +4551,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "above U1 (13.3 mm)",
+      "below U7 (15.2 mm)",
+      "right of J3 (17.2 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C111",
+    "bom_id": "PCB-003",
     "reference": "C5",
     "raw_reference": "C5",
     "raw_fp": "C_0603_1608Metric",
@@ -3380,10 +4591,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 2,
+    "landmarks": [
+      "right of U3 (5.1 mm)",
+      "left of BZ1 (13.2 mm)",
+      "above U8 (16.6 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C112",
+    "bom_id": "PCB-008",
     "reference": "C69",
     "raw_reference": "C69",
     "raw_fp": "C_0603_1608Metric",
@@ -3409,10 +4631,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of U13 (3.7 mm)",
+      "below U5 (bottom) (1.1 mm)",
+      "right of J19 (12.3 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C113",
+    "bom_id": "PCB-008",
     "reference": "C65",
     "raw_reference": "C65",
     "raw_fp": "C_0603_1608Metric",
@@ -3438,10 +4671,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "above U10 (10.0 mm)",
+      "left of U12 (14.3 mm)",
+      "below U1 (25.4 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C114",
+    "bom_id": "PCB-073",
     "reference": "R92",
     "raw_reference": "R92",
     "raw_fp": "R_0603_1608Metric",
@@ -3467,10 +4711,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of U2 (8.2 mm)",
+      "below J21 (9.0 mm)",
+      "right of U1 (12.2 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C115",
+    "bom_id": "PCB-004",
     "reference": "C32",
     "raw_reference": "C32",
     "raw_fp": "C_0603_1608Metric",
@@ -3496,10 +4751,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of U6 (6.5 mm)",
+      "left of U4 (7.7 mm)",
+      "below J15 (17.2 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C116",
+    "bom_id": "PCB-082",
     "reference": "R82",
     "raw_reference": "R82",
     "raw_fp": "R_0603_1608Metric",
@@ -3525,10 +4791,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "above U6 (8.2 mm)",
+      "below J15 (11.2 mm)",
+      "right of U7 (13.1 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C117",
+    "bom_id": "PCB-003",
     "reference": "C2",
     "raw_reference": "C2",
     "raw_fp": "C_0603_1608Metric",
@@ -3554,10 +4831,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 2,
+    "landmarks": [
+      "left of U3 (5.0 mm)",
+      "above L1 (17.8 mm)",
+      "above U8 (21.3 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C118",
+    "bom_id": "PCB-003",
     "reference": "C61",
     "raw_reference": "C61",
     "raw_fp": "C_0603_1608Metric",
@@ -3583,10 +4871,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of U10 (14.5 mm)",
+      "right of J6 (19.9 mm)",
+      "above U3 (24.1 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C119",
+    "bom_id": "PCB-079",
     "reference": "R74",
     "raw_reference": "R74",
     "raw_fp": "R_0603_1608Metric",
@@ -3612,10 +4911,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 2,
+    "landmarks": [
+      "below Q4 (12.0 mm)",
+      "right of U8 (15.1 mm)",
+      "left of J7 (21.3 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C120",
+    "bom_id": "PCB-073",
     "reference": "R45",
     "raw_reference": "R45",
     "raw_fp": "R_0603_1608Metric",
@@ -3641,10 +4951,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of U10 (10.5 mm)",
+      "right of J6 (23.6 mm)",
+      "above U3 (24.9 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C121",
+    "bom_id": "PCB-033",
     "reference": "J3",
     "raw_reference": "J3",
     "raw_fp": "PinHeader_1x01_P2.54mm_Vertical",
@@ -3664,7 +4985,7 @@
     "x": -10.55,
     "y": 41.97,
     "z": 3.61,
-    "height_mm": 11.55,
+    "height_mm": 11.54,
     "volume_mm3": 74.5,
     "mount_type": "through_hole",
     "pin_names": [
@@ -3674,10 +4995,21 @@
       "RPM_2"
     ],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 9,
+    "landmarks": [
+      "below J2 (3.8 mm)",
+      "below J4 (7.6 mm)",
+      "below J5 (11.3 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C122",
+    "bom_id": "PCB-003",
     "reference": "C43",
     "raw_reference": "C43",
     "raw_fp": "C_0603_1608Metric",
@@ -3703,10 +5035,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 2,
+    "landmarks": [
+      "above IC1 (4.6 mm)",
+      "above IC2 (16.1 mm)",
+      "left of L1 (17.3 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C123",
+    "bom_id": "PCB-019",
     "reference": "D2",
     "raw_reference": "D2",
     "raw_fp": "D_0805_2012Metric",
@@ -3732,10 +5075,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 9,
+    "landmarks": [
+      "left of IC1 (9.8 mm)",
+      "above IC2 (11.6 mm)",
+      "left of L1 (26.2 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C124",
+    "bom_id": "PCB-004",
     "reference": "C92",
     "raw_reference": "C92",
     "raw_fp": "C_0603_1608Metric",
@@ -3761,10 +5115,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "below J14 (8.3 mm)",
+      "above U4 (9.9 mm)",
+      "right of J15 (17.7 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C125",
+    "bom_id": "PCB-004",
     "reference": "C36",
     "raw_reference": "C36",
     "raw_fp": "C_0603_1608Metric",
@@ -3790,10 +5155,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "below J15 (8.7 mm)",
+      "above U6 (9.9 mm)",
+      "left of J14 (14.8 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C126",
+    "bom_id": "PCB-029",
     "reference": "FB2",
     "raw_reference": "FB2",
     "raw_fp": "R_0603_1608Metric",
@@ -3821,10 +5197,21 @@
       "+3V3"
     ],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 2,
+    "landmarks": [
+      "left of U10 (11.5 mm)",
+      "right of J6 (23.8 mm)",
+      "left of U12 (30.2 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C127",
+    "bom_id": "PCB-008",
     "reference": "C70",
     "raw_reference": "C70",
     "raw_fp": "C_0603_1608Metric",
@@ -3850,10 +5237,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of U13 (7.2 mm)",
+      "right of U5 (bottom) (3.1 mm)",
+      "below U11 (15.1 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C128",
+    "bom_id": "PCB-066",
     "reference": "R19",
     "raw_reference": "R19",
     "raw_fp": "R_0603_1608Metric",
@@ -3879,10 +5277,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of U7 (7.2 mm)",
+      "left of U6 (10.1 mm)",
+      "right of J3 (15.8 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C129",
+    "bom_id": "PCB-065",
     "reference": "R29",
     "raw_reference": "R29",
     "raw_fp": "R_0603_1608Metric",
@@ -3908,10 +5317,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of U1 (12.5 mm)",
+      "above U10 (26.3 mm)",
+      "right of U11 (26.7 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C130",
+    "bom_id": "PCB-073",
     "reference": "R48",
     "raw_reference": "R48",
     "raw_fp": "R_0603_1608Metric",
@@ -3937,10 +5357,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of U10 (10.8 mm)",
+      "above U3 (23.4 mm)",
+      "right of J6 (23.7 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C131",
+    "bom_id": "PCB-064",
     "reference": "R88",
     "raw_reference": "R88",
     "raw_fp": "R_0603_1608Metric",
@@ -3966,10 +5397,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of IC1 (9.5 mm)",
+      "above IC2 (9.7 mm)",
+      "left of L1 (25.7 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C132",
+    "bom_id": "PCB-004",
     "reference": "C91",
     "raw_reference": "C91",
     "raw_fp": "C_0603_1608Metric",
@@ -3995,10 +5437,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of U13 (7.2 mm)",
+      "right of U5 (bottom) (3.4 mm)",
+      "below U11 (11.5 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C133",
+    "bom_id": "PCB-047",
     "reference": "J17",
     "raw_reference": "J17",
     "raw_fp": "PinSocket_1x03_P2.54mm_Horizontal",
@@ -4018,7 +5471,7 @@
     "x": 36.75,
     "y": 9.73,
     "z": 0.46,
-    "height_mm": 5.85,
+    "height_mm": 5.84,
     "volume_mm3": 452.6,
     "mount_type": "through_hole",
     "pin_names": [
@@ -4028,10 +5481,21 @@
     ],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 9,
+    "landmarks": [
+      "above J10 (12.0 mm)",
+      "below J1 (12.7 mm)",
+      "below U2 (14.2 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C134",
+    "bom_id": "PCB-073",
     "reference": "R94",
     "raw_reference": "R94",
     "raw_fp": "R_0603_1608Metric",
@@ -4057,10 +5521,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "above U12 (10.8 mm)",
+      "below U1 (16.2 mm)",
+      "left of J17 (20.4 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C135",
+    "bom_id": "PCB-013",
     "reference": "C75",
     "raw_reference": "C75",
     "raw_fp": "C_0603_1608Metric",
@@ -4086,10 +5561,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 2,
+    "landmarks": [
+      "left of U8 (5.6 mm)",
+      "right of L1 (8.0 mm)",
+      "below U3 (15.3 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C136",
+    "bom_id": "PCB-073",
     "reference": "R96",
     "raw_reference": "R96",
     "raw_fp": "R_0603_1608Metric",
@@ -4115,10 +5601,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "below U1 (13.2 mm)",
+      "left of U12 (16.7 mm)",
+      "above U10 (21.8 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C137",
+    "bom_id": "PCB-050",
     "reference": "J21",
     "raw_reference": "J21",
     "raw_fp": "PinHeader_1x04_P2.54mm_Vertical",
@@ -4138,7 +5635,7 @@
     "x": 25.9,
     "y": 31.05,
     "z": 3.61,
-    "height_mm": 11.55,
+    "height_mm": 11.54,
     "volume_mm3": 299.5,
     "mount_type": "through_hole",
     "pin_names": [
@@ -4149,10 +5646,21 @@
     ],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 9,
+    "landmarks": [
+      "above U2 (9.8 mm)",
+      "left of J1 (14.8 mm)",
+      "below U4 (16.0 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C138",
+    "bom_id": "PCB-004",
     "reference": "C55",
     "raw_reference": "C55",
     "raw_fp": "C_0603_1608Metric",
@@ -4178,10 +5686,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "below U10 (8.2 mm)",
+      "above BZ1 (16.9 mm)",
+      "above U3 (19.1 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C139",
+    "bom_id": "PCB-003",
     "reference": "C33",
     "raw_reference": "C33",
     "raw_fp": "C_0603_1608Metric",
@@ -4207,10 +5726,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "above U6 (5.9 mm)",
+      "below J15 (12.6 mm)",
+      "right of U7 (13.8 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C140",
+    "bom_id": "PCB-003",
     "reference": "C38",
     "raw_reference": "C38",
     "raw_fp": "C_0603_1608Metric",
@@ -4236,10 +5766,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "above U7 (6.0 mm)",
+      "right of J5 (8.8 mm)",
+      "right of J4 (9.2 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C141",
+    "bom_id": "PCB-004",
     "reference": "C27",
     "raw_reference": "C27",
     "raw_fp": "C_0603_1608Metric",
@@ -4265,10 +5806,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 2,
+    "landmarks": [
+      "left of IC1 (5.3 mm)",
+      "above IC2 (7.8 mm)",
+      "left of L1 (20.9 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C142",
+    "bom_id": "PCB-026",
     "reference": "D9",
     "raw_reference": "D9",
     "raw_fp": "LED_0805_2012Metric",
@@ -4294,10 +5846,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 9,
+    "landmarks": [
+      "below J9 (13.5 mm)",
+      "above J8 (14.5 mm)",
+      "right of BZ1 (25.4 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C143",
+    "bom_id": "PCB-082",
     "reference": "R84",
     "raw_reference": "R84",
     "raw_fp": "R_0603_1608Metric",
@@ -4323,10 +5886,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of J5 (7.0 mm)",
+      "above U7 (8.1 mm)",
+      "right of J4 (8.3 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C144",
+    "bom_id": "PCB-068",
     "reference": "R11",
     "raw_reference": "R11",
     "raw_fp": "R_0402_1005Metric",
@@ -4352,10 +5926,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 4,
+    "landmarks": [
+      "above U4 (8.7 mm)",
+      "below J14 (9.8 mm)",
+      "right of U6 (18.5 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C145",
+    "bom_id": "PCB-064",
     "reference": "R66",
     "raw_reference": "R66",
     "raw_fp": "R_0603_1608Metric",
@@ -4381,10 +5966,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of BZ1 (8.9 mm)",
+      "left of J9 (21.6 mm)",
+      "right of U10 (22.4 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C146",
+    "bom_id": "PCB-016",
     "reference": "C79",
     "raw_reference": "C79",
     "raw_fp": "C_1206_3216Metric",
@@ -4410,10 +6006,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 2,
+    "landmarks": [
+      "below IC1 (10.6 mm)",
+      "left of L1 (11.9 mm)",
+      "right of IC2 (12.1 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": true,
+    "procurement_verify_reason": "Supplier description differs from BOM Value (47 uF 1206); verify capacitance, package, and voltage rating."
   },
   {
     "id": "C147",
+    "bom_id": "PCB-064",
     "reference": "R60",
     "raw_reference": "R60",
     "raw_fp": "R_0603_1608Metric",
@@ -4439,10 +6046,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "above J8 (11.9 mm)",
+      "below J9 (16.4 mm)",
+      "right of BZ1 (21.7 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C148",
+    "bom_id": "PCB-003",
     "reference": "C26",
     "raw_reference": "C26",
     "raw_fp": "C_0603_1608Metric",
@@ -4468,10 +6086,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 2,
+    "landmarks": [
+      "left of IC1 (6.8 mm)",
+      "above IC2 (7.4 mm)",
+      "left of L1 (22.4 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C149",
+    "bom_id": "PCB-002",
     "reference": "C1",
     "raw_reference": "C1",
     "raw_fp": "C_0402_1005Metric",
@@ -4497,10 +6126,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 4,
+    "landmarks": [
+      "above U2 (3.6 mm)",
+      "below J21 (6.9 mm)",
+      "left of J1 (8.0 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C150",
+    "bom_id": "PCB-003",
     "reference": "C13",
     "raw_reference": "C13",
     "raw_fp": "C_0603_1608Metric",
@@ -4526,10 +6166,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of J21 (5.5 mm)",
+      "left of U2 (10.3 mm)",
+      "right of U1 (13.1 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C151",
+    "bom_id": "PCB-064",
     "reference": "R59",
     "raw_reference": "R59",
     "raw_fp": "R_0603_1608Metric",
@@ -4555,10 +6206,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "below J9 (13.8 mm)",
+      "above J8 (14.4 mm)",
+      "right of BZ1 (22.0 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C152",
+    "bom_id": "PCB-004",
     "reference": "C41",
     "raw_reference": "C41",
     "raw_fp": "C_0603_1608Metric",
@@ -4584,10 +6246,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "below J16 (8.5 mm)",
+      "above U7 (9.9 mm)",
+      "right of J5 (12.9 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C153",
+    "bom_id": "PCB-079",
     "reference": "R44",
     "raw_reference": "R44",
     "raw_fp": "R_0603_1608Metric",
@@ -4613,10 +6286,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of J5 (5.3 mm)",
+      "right of J4 (6.9 mm)",
+      "above U7 (9.0 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C154",
+    "bom_id": "PCB-001",
     "reference": "BZ1",
     "raw_reference": "BZ1",
     "raw_fp": "Buzzer_12x9.5RM7.6",
@@ -4636,16 +6320,27 @@
     "x": 12.43,
     "y": -34.23,
     "z": 4.11,
-    "height_mm": 12.54,
+    "height_mm": 12.53,
     "volume_mm3": 1808.8,
     "mount_type": "smd",
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 9,
+    "landmarks": [
+      "right of U3 (18.0 mm)",
+      "above Q4 (19.8 mm)",
+      "below U10 (22.8 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C155",
+    "bom_id": "PCB-017",
     "reference": "C88",
     "raw_reference": "C88",
     "raw_fp": "C_1206_3216Metric",
@@ -4671,10 +6366,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 4,
+    "landmarks": [
+      "above J6 (12.0 mm)",
+      "below U13 (16.1 mm)",
+      "below J19 (19.0 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C156",
+    "bom_id": "PCB-068",
     "reference": "R21",
     "raw_reference": "R21",
     "raw_fp": "R_0402_1005Metric",
@@ -4700,10 +6406,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 4,
+    "landmarks": [
+      "above U7 (8.5 mm)",
+      "below J16 (10.2 mm)",
+      "right of J5 (13.1 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C157",
+    "bom_id": "PCB-020",
     "reference": "D3",
     "raw_reference": "D3",
     "raw_fp": "D_SMA",
@@ -4723,7 +6440,7 @@
     "x": 19.88,
     "y": -64.75,
     "z": 1.95,
-    "height_mm": 2.23,
+    "height_mm": 2.22,
     "volume_mm3": 30.1,
     "mount_type": "smd",
     "pin_names": [],
@@ -4732,10 +6449,21 @@
       "GND"
     ],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 2,
+    "landmarks": [
+      "below Q4 (11.9 mm)",
+      "left of J7 (16.0 mm)",
+      "right of U8 (20.6 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C158",
+    "bom_id": "PCB-004",
     "reference": "C68",
     "raw_reference": "C68",
     "raw_fp": "C_0603_1608Metric",
@@ -4761,10 +6489,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of U12 (6.7 mm)",
+      "left of J10 (8.4 mm)",
+      "above J9 (15.4 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C159",
+    "bom_id": "PCB-095",
     "reference": "U1",
     "raw_reference": "U1",
     "raw_fp": "LQFP-100_14x14mm_P0.5mm",
@@ -4784,7 +6523,7 @@
     "x": 10.53,
     "y": 20.64,
     "z": 1.59,
-    "height_mm": 1.52,
+    "height_mm": 1.5,
     "volume_mm3": 390.1,
     "mount_type": "smd",
     "pin_names": [],
@@ -4817,10 +6556,21 @@
       "W_SCSN"
     ],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 5,
+    "landmarks": [
+      "left of J21 (18.6 mm)",
+      "left of U2 (20.3 mm)",
+      "below U6 (26.2 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C160",
+    "bom_id": "PCB-097",
     "reference": "U3",
     "raw_reference": "U3",
     "raw_fp": "SOT-23-5",
@@ -4850,10 +6600,21 @@
       "GND"
     ],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 2,
+    "landmarks": [
+      "above L1 (17.2 mm)",
+      "above U8 (17.5 mm)",
+      "left of BZ1 (18.0 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C161",
+    "bom_id": "PCB-075",
     "reference": "R51",
     "raw_reference": "R51",
     "raw_fp": "R_0603_1608Metric",
@@ -4879,10 +6640,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of J6 (12.9 mm)",
+      "left of U10 (21.2 mm)",
+      "below U13 (27.5 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C162",
+    "bom_id": "PCB-071",
     "reference": "R41",
     "raw_reference": "R41",
     "raw_fp": "R_0603_1608Metric",
@@ -4908,10 +6680,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of U10 (8.7 mm)",
+      "above U3 (20.0 mm)",
+      "left of BZ1 (21.4 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C163",
+    "bom_id": "PCB-065",
     "reference": "R36",
     "raw_reference": "R36",
     "raw_fp": "R_0603_1608Metric",
@@ -4937,10 +6720,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "below U1 (15.4 mm)",
+      "left of U12 (16.7 mm)",
+      "above U10 (19.4 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C164",
+    "bom_id": "PCB-066",
     "reference": "R23",
     "raw_reference": "R23",
     "raw_fp": "R_0603_1608Metric",
@@ -4966,10 +6760,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of U13 (7.5 mm)",
+      "below U11 (9.0 mm)",
+      "above U5 (bottom) (4.9 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C165",
+    "bom_id": "PCB-009",
     "reference": "C62",
     "raw_reference": "C62",
     "raw_fp": "C_0603_1608Metric",
@@ -4995,10 +6800,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of U10 (15.5 mm)",
+      "right of J6 (20.6 mm)",
+      "above U3 (20.9 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C166",
+    "bom_id": "PCB-063",
     "reference": "R27",
     "raw_reference": "R27",
     "raw_fp": "R_0603_1608Metric",
@@ -5024,10 +6840,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of U11 (3.9 mm)",
+      "below J3 (15.9 mm)",
+      "above U13 (17.9 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C167",
+    "bom_id": "PCB-070",
     "reference": "R25",
     "raw_reference": "R25",
     "raw_fp": "R_0603_1608Metric",
@@ -5053,10 +6880,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of U11 (5.1 mm)",
+      "right of J18 (10.4 mm)",
+      "above U13 (13.0 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C168",
+    "bom_id": "PCB-004",
     "reference": "C12",
     "raw_reference": "C12",
     "raw_fp": "C_0603_1608Metric",
@@ -5082,18 +6920,29 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "below J21 (6.6 mm)",
+      "left of U2 (9.6 mm)",
+      "right of U1 (12.4 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C169",
+    "bom_id": "PCB-005",
     "reference": "C16",
     "raw_reference": "C16",
     "raw_fp": "C_0603_1608Metric",
     "name": "C16 \u00b7 4.7 uF \u00b7 0603 capacitor",
     "display_name": "C16 \u00b7 4.7 uF \u00b7 0603 capacitor",
     "value": "4.7 uF",
-    "mpn": "0603X475K160NT",
-    "manufacturer": "FH",
+    "mpn": "",
+    "manufacturer": "",
     "description": "STM32 VDDA 4.7 uF bulk capacitor",
     "type": "Capacitor",
     "package": "0603 SMD",
@@ -5111,10 +6960,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "below U1 (13.1 mm)",
+      "left of U12 (21.3 mm)",
+      "above U10 (22.3 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": true,
+    "procurement_verify_reason": "Supplier link references TCC0603X7R472K251CT (4.7 nF) instead of BOM Value 4.7 uF 0603; verify reel before fitting."
   },
   {
     "id": "C170",
+    "bom_id": "PCB-004",
     "reference": "C67",
     "raw_reference": "C67",
     "raw_fp": "C_0603_1608Metric",
@@ -5140,10 +7000,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "below U12 (3.7 mm)",
+      "left of J10 (14.8 mm)",
+      "left of J9 (16.8 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C171",
+    "bom_id": "PCB-073",
     "reference": "R91",
     "raw_reference": "R91",
     "raw_fp": "R_0603_1608Metric",
@@ -5169,10 +7040,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "below J21 (7.6 mm)",
+      "left of U2 (8.3 mm)",
+      "right of U1 (12.6 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C172",
+    "bom_id": "PCB-004",
     "reference": "C47",
     "raw_reference": "C47",
     "raw_fp": "C_0603_1608Metric",
@@ -5198,10 +7080,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of U11 (4.1 mm)",
+      "above U13 (15.1 mm)",
+      "right of J18 (19.1 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C173",
+    "bom_id": "PCB-072",
     "reference": "R43",
     "raw_reference": "R43",
     "raw_fp": "R_0603_1608Metric",
@@ -5227,10 +7120,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "below U10 (11.1 mm)",
+      "above U3 (17.0 mm)",
+      "left of BZ1 (19.4 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C174",
+    "bom_id": "PCB-032",
     "reference": "J2",
     "raw_reference": "J2",
     "raw_fp": "PinHeader_1x01_P2.54mm_Vertical",
@@ -5250,7 +7154,7 @@
     "x": -10.55,
     "y": 45.78,
     "z": 3.61,
-    "height_mm": 11.55,
+    "height_mm": 11.54,
     "volume_mm3": 74.5,
     "mount_type": "through_hole",
     "pin_names": [
@@ -5260,10 +7164,21 @@
       "RPM_1"
     ],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 9,
+    "landmarks": [
+      "above J3 (3.8 mm)",
+      "below J4 (3.8 mm)",
+      "below J5 (7.5 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C175",
+    "bom_id": "PCB-004",
     "reference": "C3",
     "raw_reference": "C3",
     "raw_fp": "C_0603_1608Metric",
@@ -5289,10 +7204,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 2,
+    "landmarks": [
+      "left of U3 (3.7 mm)",
+      "above L1 (18.1 mm)",
+      "above U8 (20.5 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C176",
+    "bom_id": "PCB-007",
     "reference": "C20",
     "raw_reference": "C20",
     "raw_fp": "C_0603_1608Metric",
@@ -5318,10 +7244,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of U11 (14.9 mm)",
+      "left of U1 (18.2 mm)",
+      "below J3 (18.5 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C177",
+    "bom_id": "PCB-065",
     "reference": "R34",
     "raw_reference": "R34",
     "raw_fp": "R_0603_1608Metric",
@@ -5347,10 +7284,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "above U10 (9.4 mm)",
+      "left of U12 (15.8 mm)",
+      "below U1 (25.6 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C178",
+    "bom_id": "PCB-073",
     "reference": "R89",
     "raw_reference": "R89",
     "raw_fp": "R_0603_1608Metric",
@@ -5376,10 +7324,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of J21 (6.6 mm)",
+      "above U1 (13.6 mm)",
+      "left of U2 (14.3 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C179",
+    "bom_id": "PCB-083",
     "reference": "R77",
     "raw_reference": "R77",
     "raw_fp": "R_0603_1608Metric",
@@ -5405,10 +7364,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "above U1 (11.4 mm)",
+      "below U6 (15.3 mm)",
+      "left of J21 (16.3 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C180",
+    "bom_id": "PCB-083",
     "reference": "R75",
     "raw_reference": "R75",
     "raw_fp": "R_0603_1608Metric",
@@ -5434,10 +7404,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "above U1 (12.6 mm)",
+      "below U7 (15.6 mm)",
+      "below U6 (17.2 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C181",
+    "bom_id": "PCB-068",
     "reference": "R17",
     "raw_reference": "R17",
     "raw_fp": "R_0402_1005Metric",
@@ -5463,10 +7444,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 4,
+    "landmarks": [
+      "above U6 (8.4 mm)",
+      "below J15 (10.5 mm)",
+      "left of U4 (13.5 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C182",
+    "bom_id": "PCB-004",
     "reference": "C35",
     "raw_reference": "C35",
     "raw_fp": "C_0603_1608Metric",
@@ -5492,10 +7484,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of U6 (6.5 mm)",
+      "left of U4 (7.9 mm)",
+      "above J21 (14.6 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C183",
+    "bom_id": "PCB-064",
     "reference": "R8",
     "raw_reference": "R8",
     "raw_fp": "R_0603_1608Metric",
@@ -5521,10 +7524,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of U3 (7.7 mm)",
+      "left of BZ1 (10.5 mm)",
+      "above U8 (17.5 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C184",
+    "bom_id": "PCB-004",
     "reference": "C10",
     "raw_reference": "C10",
     "raw_fp": "C_0603_1608Metric",
@@ -5550,10 +7564,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of U1 (14.2 mm)",
+      "right of U11 (24.2 mm)",
+      "right of U13 (26.8 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C185",
+    "bom_id": "PCB-074",
     "reference": "R52",
     "raw_reference": "R52",
     "raw_fp": "R_0603_1608Metric",
@@ -5579,10 +7604,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "above J6 (13.9 mm)",
+      "below U13 (14.0 mm)",
+      "below J19 (17.2 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C186",
+    "bom_id": "PCB-074",
     "reference": "R49",
     "raw_reference": "R49",
     "raw_fp": "R_0603_1608Metric",
@@ -5608,10 +7644,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of U10 (12.4 mm)",
+      "right of J6 (24.1 mm)",
+      "right of U13 (29.3 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C187",
+    "bom_id": "PCB-058",
     "reference": "Q3",
     "raw_reference": "Q3",
     "raw_fp": "SOT-23",
@@ -5637,10 +7684,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 8,
+    "landmarks": [
+      "above U7 (8.3 mm)",
+      "left of U6 (11.5 mm)",
+      "below J16 (12.2 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C188",
+    "bom_id": "PCB-065",
     "reference": "R37",
     "raw_reference": "R37",
     "raw_fp": "R_0603_1608Metric",
@@ -5666,10 +7724,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "below U1 (13.8 mm)",
+      "left of U12 (19.1 mm)",
+      "above U10 (21.1 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C189",
+    "bom_id": "PCB-004",
     "reference": "C4",
     "raw_reference": "C4",
     "raw_fp": "C_0603_1608Metric",
@@ -5695,10 +7764,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 2,
+    "landmarks": [
+      "right of U3 (3.3 mm)",
+      "left of BZ1 (14.8 mm)",
+      "above U8 (16.8 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C190",
+    "bom_id": "PCB-037",
     "reference": "J7",
     "raw_reference": "J7",
     "raw_fp": "BarrelJack_GCT_DCJ200-10-A_Horizontal",
@@ -5718,7 +7798,7 @@
     "x": 34.84,
     "y": -59.14,
     "z": 4.55,
-    "height_mm": 14.61,
+    "height_mm": 14.59,
     "volume_mm3": 2000.8,
     "mount_type": "through_hole",
     "pin_names": [
@@ -5731,10 +7811,21 @@
       "GND"
     ],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 2,
+    "landmarks": [
+      "below J8 (14.8 mm)",
+      "right of Q4 (16.9 mm)",
+      "below BZ1 (33.5 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C191",
+    "bom_id": "PCB-004",
     "reference": "C57",
     "raw_reference": "C57",
     "raw_fp": "C_0603_1608Metric",
@@ -5760,10 +7851,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "below U10 (9.2 mm)",
+      "above BZ1 (14.2 mm)",
+      "below U12 (21.4 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C192",
+    "bom_id": "PCB-073",
     "reference": "R95",
     "raw_reference": "R95",
     "raw_fp": "R_0603_1608Metric",
@@ -5789,10 +7891,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "below U1 (11.7 mm)",
+      "above U12 (15.5 mm)",
+      "left of U2 (21.5 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C193",
+    "bom_id": "PCB-065",
     "reference": "R105",
     "raw_reference": "R105",
     "raw_fp": "R_0603_1608Metric",
@@ -5818,10 +7931,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of J3 (13.2 mm)",
+      "left of J2 (13.5 mm)",
+      "left of J4 (14.8 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C194",
+    "bom_id": "PCB-004",
     "reference": "C40",
     "raw_reference": "C40",
     "raw_fp": "C_0603_1608Metric",
@@ -5847,10 +7971,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of U7 (6.6 mm)",
+      "left of U6 (8.2 mm)",
+      "right of J2 (16.7 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C195",
+    "bom_id": "PCB-004",
     "reference": "C59",
     "raw_reference": "C59",
     "raw_fp": "C_0603_1608Metric",
@@ -5876,10 +8011,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of U10 (10.8 mm)",
+      "right of J6 (23.4 mm)",
+      "above U3 (27.6 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C196",
+    "bom_id": "PCB-083",
     "reference": "R76",
     "raw_reference": "R76",
     "raw_fp": "R_0603_1608Metric",
@@ -5905,10 +8051,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "above U1 (11.6 mm)",
+      "below U6 (15.8 mm)",
+      "below U7 (16.9 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C197",
+    "bom_id": "PCB-004",
     "reference": "C42",
     "raw_reference": "C42",
     "raw_fp": "C_0603_1608Metric",
@@ -5934,10 +8091,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of J4 (3.9 mm)",
+      "left of J2 (4.8 mm)",
+      "below J5 (5.9 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C198",
+    "bom_id": "PCB-063",
     "reference": "R4",
     "raw_reference": "R4",
     "raw_fp": "R_0603_1608Metric",
@@ -5963,10 +8131,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "below U2 (3.8 mm)",
+      "left of J1 (8.2 mm)",
+      "above J17 (10.9 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C199",
+    "bom_id": "PCB-004",
     "reference": "C56",
     "raw_reference": "C56",
     "raw_fp": "C_0603_1608Metric",
@@ -5992,10 +8171,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "below U10 (8.9 mm)",
+      "above BZ1 (13.9 mm)",
+      "above U3 (21.6 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C200",
+    "bom_id": "PCB-065",
     "reference": "R30",
     "raw_reference": "R30",
     "raw_fp": "R_0603_1608Metric",
@@ -6021,10 +8211,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "above U12 (12.9 mm)",
+      "below U1 (15.2 mm)",
+      "above U10 (21.5 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C201",
+    "bom_id": "PCB-011",
     "reference": "C73",
     "raw_reference": "C73",
     "raw_fp": "C_1206_3216Metric",
@@ -6050,10 +8251,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 2,
+    "landmarks": [
+      "left of Q4 (7.4 mm)",
+      "right of U8 (10.7 mm)",
+      "below BZ1 (19.7 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": true,
+    "procurement_verify_reason": "Supplier description differs from BOM Value (4.7 uF 1206 X5R); verify capacitor dielectric and rating."
   },
   {
     "id": "C202",
+    "bom_id": "PCB-007",
     "reference": "C21",
     "raw_reference": "C21",
     "raw_fp": "C_0603_1608Metric",
@@ -6079,10 +8291,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of U11 (16.0 mm)",
+      "left of U1 (18.3 mm)",
+      "right of U13 (21.6 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C203",
+    "bom_id": "PCB-004",
     "reference": "C7",
     "raw_reference": "C7",
     "raw_fp": "C_0603_1608Metric",
@@ -6108,10 +8331,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of U1 (12.2 mm)",
+      "below J3 (18.6 mm)",
+      "below U7 (20.1 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C204",
+    "bom_id": "PCB-004",
     "reference": "C90",
     "raw_reference": "C90",
     "raw_fp": "C_0603_1608Metric",
@@ -6137,10 +8371,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "below U11 (4.8 mm)",
+      "above U13 (11.5 mm)",
+      "right of J18 (17.1 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C205",
+    "bom_id": "PCB-066",
     "reference": "R15",
     "raw_reference": "R15",
     "raw_fp": "R_0603_1608Metric",
@@ -6166,10 +8411,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of U6 (7.1 mm)",
+      "left of U4 (9.8 mm)",
+      "above J21 (12.6 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C206",
+    "bom_id": "PCB-077",
     "reference": "R61",
     "raw_reference": "R61",
     "raw_fp": "R_0603_1608Metric",
@@ -6195,10 +8451,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of U12 (6.1 mm)",
+      "left of J10 (9.7 mm)",
+      "above J9 (14.6 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": true,
+    "procurement_verify_reason": "Supplier description differs from BOM Value (60.4 \u03a9 0603 1%); verify resistor reel before placement."
   },
   {
     "id": "C207",
+    "bom_id": "PCB-007",
     "reference": "C49",
     "raw_reference": "C49",
     "raw_fp": "C_0603_1608Metric",
@@ -6224,10 +8491,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of U12 (10.9 mm)",
+      "right of U10 (11.2 mm)",
+      "above BZ1 (23.6 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C208",
+    "bom_id": "PCB-004",
     "reference": "C44",
     "raw_reference": "C44",
     "raw_fp": "C_0603_1608Metric",
@@ -6253,10 +8531,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 2,
+    "landmarks": [
+      "above IC1 (6.1 mm)",
+      "above IC2 (17.4 mm)",
+      "left of L1 (18.2 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C209",
+    "bom_id": "PCB-004",
     "reference": "C48",
     "raw_reference": "C48",
     "raw_fp": "C_0603_1608Metric",
@@ -6282,10 +8571,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "above BZ1 (11.7 mm)",
+      "right of U10 (14.9 mm)",
+      "below U12 (20.6 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C210",
+    "bom_id": "PCB-098",
     "reference": "U7",
     "raw_reference": "U7",
     "raw_fp": "HX711--3DModel-STEP-56544",
@@ -6316,10 +8616,21 @@
       "PD_SCK_3"
     ],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 6,
+    "landmarks": [
+      "right of J2 (10.4 mm)",
+      "right of J4 (10.8 mm)",
+      "right of J3 (11.4 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C211",
+    "bom_id": "PCB-004",
     "reference": "C66",
     "raw_reference": "C66",
     "raw_fp": "C_0603_1608Metric",
@@ -6345,10 +8656,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "above U12 (3.6 mm)",
+      "left of J10 (15.3 mm)",
+      "left of J17 (17.6 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C212",
+    "bom_id": "PCB-061",
     "reference": "R2",
     "raw_reference": "R2",
     "raw_fp": "R_0402_1005Metric",
@@ -6374,10 +8696,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 4,
+    "landmarks": [
+      "below U2 (2.3 mm)",
+      "left of J1 (7.3 mm)",
+      "below J21 (11.9 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C213",
+    "bom_id": "PCB-065",
     "reference": "R9",
     "raw_reference": "R9",
     "raw_fp": "R_0603_1608Metric",
@@ -6403,10 +8736,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of J3 (2.7 mm)",
+      "below J2 (4.7 mm)",
+      "below J4 (8.2 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C214",
+    "bom_id": "PCB-003",
     "reference": "C28",
     "raw_reference": "C28",
     "raw_fp": "C_0603_1608Metric",
@@ -6432,10 +8776,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "above U4 (6.7 mm)",
+      "right of U6 (10.9 mm)",
+      "below J14 (13.6 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C215",
+    "bom_id": "PCB-063",
     "reference": "R5",
     "raw_reference": "R5",
     "raw_fp": "R_0603_1608Metric",
@@ -6461,10 +8816,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "above J21 (5.0 mm)",
+      "below U4 (11.7 mm)",
+      "above U2 (12.9 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C216",
+    "bom_id": "PCB-034",
     "reference": "J4",
     "raw_reference": "J4",
     "raw_fp": "PinHeader_1x01_P2.54mm_Vertical",
@@ -6484,7 +8850,7 @@
     "x": -10.55,
     "y": 49.59,
     "z": 3.61,
-    "height_mm": 11.55,
+    "height_mm": 11.54,
     "volume_mm3": 74.5,
     "mount_type": "through_hole",
     "pin_names": [
@@ -6494,10 +8860,21 @@
       "RPM_3"
     ],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 9,
+    "landmarks": [
+      "below J5 (3.7 mm)",
+      "above J2 (3.8 mm)",
+      "above J3 (7.6 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C217",
+    "bom_id": "PCB-066",
     "reference": "R6",
     "raw_reference": "R6",
     "raw_fp": "R_0603_1608Metric",
@@ -6523,10 +8900,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of J4 (3.9 mm)",
+      "left of J5 (4.9 mm)",
+      "above J2 (5.9 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C218",
+    "bom_id": "PCB-030",
     "reference": "IC2",
     "raw_reference": "IC2",
     "raw_fp": "AP2114H-3.3TRG1",
@@ -6556,10 +8944,21 @@
       "GND"
     ],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 2,
+    "landmarks": [
+      "below IC1 (11.8 mm)",
+      "left of L1 (23.4 mm)",
+      "left of U3 (36.2 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C219",
+    "bom_id": "PCB-065",
     "reference": "R7",
     "raw_reference": "R7",
     "raw_fp": "R_0603_1608Metric",
@@ -6585,10 +8984,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of J3 (4.2 mm)",
+      "left of J2 (5.7 mm)",
+      "below J4 (8.8 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C220",
+    "bom_id": "PCB-011",
     "reference": "C72",
     "raw_reference": "C72",
     "raw_fp": "C_1206_3216Metric",
@@ -6614,10 +9024,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 2,
+    "landmarks": [
+      "right of U8 (8.0 mm)",
+      "left of Q4 (10.1 mm)",
+      "below BZ1 (20.0 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": true,
+    "procurement_verify_reason": "Supplier description differs from BOM Value (4.7 uF 1206 X5R); verify capacitor dielectric and rating."
   },
   {
     "id": "C221",
+    "bom_id": "PCB-062",
     "reference": "R40",
     "raw_reference": "R40",
     "raw_fp": "R_0603_1608Metric",
@@ -6643,10 +9064,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of U10 (7.6 mm)",
+      "left of U12 (15.9 mm)",
+      "above BZ1 (19.7 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C222",
+    "bom_id": "PCB-003",
     "reference": "C46",
     "raw_reference": "C46",
     "raw_fp": "C_0603_1608Metric",
@@ -6672,10 +9104,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 2,
+    "landmarks": [
+      "right of IC2 (6.3 mm)",
+      "below IC1 (7.3 mm)",
+      "left of L1 (17.2 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C223",
+    "bom_id": "PCB-061",
     "reference": "R1",
     "raw_reference": "R1",
     "raw_fp": "R_0402_1005Metric",
@@ -6701,10 +9144,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 4,
+    "landmarks": [
+      "above U2 (2.3 mm)",
+      "left of J1 (7.3 mm)",
+      "below J21 (8.0 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C224",
+    "bom_id": "PCB-018",
     "reference": "D1",
     "raw_reference": "D1",
     "raw_fp": "D_0805_2012Metric",
@@ -6732,10 +9186,21 @@
       "+3V3"
     ],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 9,
+    "landmarks": [
+      "right of U3 (8.0 mm)",
+      "left of BZ1 (11.3 mm)",
+      "above U8 (15.3 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C225",
+    "bom_id": "PCB-004",
     "reference": "C8",
     "raw_reference": "C8",
     "raw_fp": "C_0603_1608Metric",
@@ -6761,10 +9226,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of U1 (11.0 mm)",
+      "right of U11 (23.5 mm)",
+      "below J3 (26.2 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C226",
+    "bom_id": "PCB-074",
     "reference": "R50",
     "raw_reference": "R50",
     "raw_fp": "R_0603_1608Metric",
@@ -6790,10 +9266,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of J6 (15.8 mm)",
+      "left of U10 (18.2 mm)",
+      "above U3 (28.4 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C227",
+    "bom_id": "PCB-016",
     "reference": "C78",
     "raw_reference": "C78",
     "raw_fp": "C_1206_3216Metric",
@@ -6819,10 +9306,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 2,
+    "landmarks": [
+      "right of IC2 (9.5 mm)",
+      "below IC1 (9.8 mm)",
+      "left of L1 (14.3 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": true,
+    "procurement_verify_reason": "Supplier description differs from BOM Value (47 uF 1206); verify capacitance, package, and voltage rating."
   },
   {
     "id": "C228",
+    "bom_id": "PCB-076",
     "reference": "R54",
     "raw_reference": "R54",
     "raw_fp": "R_0603_1608Metric",
@@ -6848,10 +9346,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "below J6 (10.2 mm)",
+      "above IC1 (26.5 mm)",
+      "left of U3 (32.1 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C229",
+    "bom_id": "PCB-083",
     "reference": "R103",
     "raw_reference": "R103",
     "raw_fp": "R_0603_1608Metric",
@@ -6877,10 +9386,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of J23 (7.4 mm)",
+      "below J25 (13.3 mm)",
+      "right of J24 (bottom) (7.4 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C230",
+    "bom_id": "PCB-006",
     "reference": "C17",
     "raw_reference": "C17",
     "raw_fp": "C_0603_1608Metric",
@@ -6906,10 +9426,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "below U1 (13.8 mm)",
+      "above U10 (22.2 mm)",
+      "left of U12 (22.5 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C231",
+    "bom_id": "PCB-004",
     "reference": "C30",
     "raw_reference": "C30",
     "raw_fp": "C_0603_1608Metric",
@@ -6935,10 +9466,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of U4 (6.6 mm)",
+      "below J14 (16.7 mm)",
+      "above J21 (19.8 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C232",
+    "bom_id": "PCB-004",
     "reference": "C58",
     "raw_reference": "C58",
     "raw_fp": "C_0603_1608Metric",
@@ -6964,10 +9506,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of U10 (6.8 mm)",
+      "above BZ1 (16.7 mm)",
+      "below U12 (20.2 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C233",
+    "bom_id": "PCB-066",
     "reference": "R87",
     "raw_reference": "R87",
     "raw_fp": "R_0603_1608Metric",
@@ -6993,10 +9546,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of U13 (7.5 mm)",
+      "below U5 (bottom) (4.4 mm)",
+      "right of J19 (15.4 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C234",
+    "bom_id": "PCB-073",
     "reference": "R93",
     "raw_reference": "R93",
     "raw_fp": "R_0603_1608Metric",
@@ -7022,10 +9586,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "below U1 (12.2 mm)",
+      "above U12 (14.7 mm)",
+      "left of U2 (20.3 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C235",
+    "bom_id": "PCB-015",
     "reference": "C77",
     "raw_reference": "C77",
     "raw_fp": "C_0603_1608Metric",
@@ -7051,10 +9626,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 2,
+    "landmarks": [
+      "left of U8 (6.4 mm)",
+      "right of L1 (8.4 mm)",
+      "below U3 (19.0 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C236",
+    "bom_id": "PCB-082",
     "reference": "R72",
     "raw_reference": "R72",
     "raw_fp": "R_0603_1608Metric",
@@ -7080,10 +9666,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 2,
+    "landmarks": [
+      "below U8 (8.7 mm)",
+      "left of Q4 (18.2 mm)",
+      "right of L1 (19.0 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C237",
+    "bom_id": "PCB-082",
     "reference": "R81",
     "raw_reference": "R81",
     "raw_fp": "R_0603_1608Metric",
@@ -7109,10 +9706,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "above U4 (8.7 mm)",
+      "below J14 (10.4 mm)",
+      "right of U6 (13.4 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C238",
+    "bom_id": "PCB-025",
     "reference": "D8",
     "raw_reference": "D8",
     "raw_fp": "D_SOD-882",
@@ -7138,10 +9746,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 7,
+    "landmarks": [
+      "left of U11 (3.6 mm)",
+      "right of J18 (11.9 mm)",
+      "above U13 (13.1 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C239",
+    "bom_id": "PCB-083",
     "reference": "R104",
     "raw_reference": "R104",
     "raw_fp": "R_0603_1608Metric",
@@ -7167,10 +9786,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of J24 (7.4 mm)",
+      "below J26 (13.3 mm)",
+      "above J11 (15.1 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C240",
+    "bom_id": "PCB-073",
     "reference": "R98",
     "raw_reference": "R98",
     "raw_fp": "R_0603_1608Metric",
@@ -7196,10 +9826,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of U1 (top) (11.8 mm)",
+      "right of U5 (24.1 mm)",
+      "right of U11 (top) (24.5 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C241",
+    "bom_id": "PCB-004",
     "reference": "C89",
     "raw_reference": "C89",
     "raw_fp": "C_0603_1608Metric",
@@ -7225,10 +9866,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "below U1 (top) (4.7 mm)",
+      "left of U2 (top) (21.0 mm)",
+      "left of J21 (top) (21.4 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C242",
+    "bom_id": "PCB-008",
     "reference": "C82",
     "raw_reference": "C82",
     "raw_fp": "C_0603_1608Metric",
@@ -7254,10 +9906,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of U5 (4.9 mm)",
+      "right of J12 (8.5 mm)",
+      "below U13 (top) (1.1 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C243",
+    "bom_id": "PCB-025",
     "reference": "D10",
     "raw_reference": "D10",
     "raw_fp": "D_SOD-882",
@@ -7283,15 +9946,26 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 7,
+    "landmarks": [
+      "right of J11 (7.5 mm)",
+      "below J24 (11.3 mm)",
+      "below J23 (top) (11.3 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C244",
+    "bom_id": "PCB-052",
     "reference": "J24",
     "raw_reference": "J24",
     "raw_fp": "S3B-PH-SM4-TB--3DModel-STEP-269445",
-    "name": "J24 \u00b7 JST PH 3-pin SMD \u00b7 TEMP2",
-    "display_name": "J24 \u00b7 JST PH 3-pin SMD \u00b7 TEMP2",
+    "name": "J24 \u00b7 JST S3B-PH-SM4-TB 3-pin \u00b7 TEMP2",
+    "display_name": "J24 \u00b7 JST S3B-PH-SM4-TB 3-pin \u00b7 TEMP2",
     "value": "TEMP2",
     "mpn": "",
     "manufacturer": "",
@@ -7306,7 +9980,7 @@
     "x": -37.42,
     "y": 51.5,
     "z": -3.54,
-    "height_mm": 5.61,
+    "height_mm": 5.6,
     "volume_mm3": 478.7,
     "mount_type": "smd",
     "pin_names": [
@@ -7316,10 +9990,21 @@
     ],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 9,
+    "landmarks": [
+      "left of J23 (top) (0.0 mm)",
+      "above J11 (13.0 mm)",
+      "below J26 (16.4 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C245",
+    "bom_id": "PCB-025",
     "reference": "D11",
     "raw_reference": "D11",
     "raw_fp": "D_SOD-882",
@@ -7345,10 +10030,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 7,
+    "landmarks": [
+      "below J13 (7.1 mm)",
+      "above J5 (top) (5.3 mm)",
+      "right of J26 (16.4 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C246",
+    "bom_id": "PCB-008",
     "reference": "C84",
     "raw_reference": "C84",
     "raw_fp": "C_0603_1608Metric",
@@ -7374,15 +10070,26 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "right of U5 (4.8 mm)",
+      "right of U13 (top) (9.1 mm)",
+      "right of J12 (18.0 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C247",
+    "bom_id": "PCB-041",
     "reference": "J11",
     "raw_reference": "J11",
     "raw_fp": "S3B-PH-SM4-TB--3DModel-STEP-269445",
-    "name": "J11 \u00b7 JST PH 3-pin SMD \u00b7 RPM_D",
-    "display_name": "J11 \u00b7 JST PH 3-pin SMD \u00b7 RPM_D",
+    "name": "J11 \u00b7 JST S3B-PH-SM4-TB 3-pin \u00b7 RPM_D",
+    "display_name": "J11 \u00b7 JST S3B-PH-SM4-TB 3-pin \u00b7 RPM_D",
     "value": "RPM_D",
     "mpn": "",
     "manufacturer": "",
@@ -7397,7 +10104,7 @@
     "x": -37.48,
     "y": 38.55,
     "z": -3.54,
-    "height_mm": 5.61,
+    "height_mm": 5.6,
     "volume_mm3": 478.7,
     "mount_type": "smd",
     "pin_names": [
@@ -7409,10 +10116,21 @@
       "BATT_SENSE"
     ],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 9,
+    "landmarks": [
+      "below J24 (13.0 mm)",
+      "above J18 (top) (12.3 mm)",
+      "below J23 (top) (13.0 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C248",
+    "bom_id": "PCB-066",
     "reference": "R101",
     "raw_reference": "R101",
     "raw_fp": "R_0603_1608Metric",
@@ -7438,15 +10156,26 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "below U1 (top) (5.7 mm)",
+      "right of U5 (31.6 mm)",
+      "left of J21 (top) (23.9 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C249",
+    "bom_id": "PCB-043",
     "reference": "J13",
     "raw_reference": "J13",
     "raw_fp": "S3B-PH-SM4-TB--3DModel-STEP-269445",
-    "name": "J13 \u00b7 JST PH 3-pin SMD \u00b7 RPM_2",
-    "display_name": "J13 \u00b7 JST PH 3-pin SMD \u00b7 RPM_2",
+    "name": "J13 \u00b7 JST S3B-PH-SM4-TB 3-pin \u00b7 RPM_2",
+    "display_name": "J13 \u00b7 JST S3B-PH-SM4-TB 3-pin \u00b7 RPM_2",
     "value": "RPM_2",
     "mpn": "",
     "manufacturer": "",
@@ -7461,7 +10190,7 @@
     "x": -14.79,
     "y": 64.94,
     "z": -3.54,
-    "height_mm": 5.61,
+    "height_mm": 5.6,
     "volume_mm3": 478.7,
     "mount_type": "smd",
     "pin_names": [
@@ -7474,15 +10203,26 @@
       "CAN_L"
     ],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 9,
+    "landmarks": [
+      "right of J26 (12.9 mm)",
+      "above J5 (top) (12.4 mm)",
+      "right of J25 (top) (12.9 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C250",
+    "bom_id": "PCB-042",
     "reference": "J12",
     "raw_reference": "J12",
     "raw_fp": "S3B-PH-SM4-TB--3DModel-STEP-269445",
-    "name": "J12 \u00b7 JST PH 3-pin SMD \u00b7 RPM_A",
-    "display_name": "J12 \u00b7 JST PH 3-pin SMD \u00b7 RPM_A",
+    "name": "J12 \u00b7 JST S3B-PH-SM4-TB 3-pin \u00b7 RPM_A",
+    "display_name": "J12 \u00b7 JST S3B-PH-SM4-TB 3-pin \u00b7 RPM_A",
     "value": "RPM_A",
     "mpn": "",
     "manufacturer": "",
@@ -7497,7 +10237,7 @@
     "x": -37.44,
     "y": 12.89,
     "z": -3.54,
-    "height_mm": 5.61,
+    "height_mm": 5.6,
     "volume_mm3": 478.7,
     "mount_type": "smd",
     "pin_names": [
@@ -7509,10 +10249,21 @@
       "+3V3"
     ],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 9,
+    "landmarks": [
+      "left of J19 (top) (0.2 mm)",
+      "left of U5 (13.3 mm)",
+      "left of U13 (top) (9.0 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C251",
+    "bom_id": "PCB-023",
     "reference": "D6",
     "raw_reference": "D6",
     "raw_fp": "D_SOD-523",
@@ -7538,10 +10289,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic + GLB/STEP"
+    "mapping_source": "DAQ BOM CSV + Schematic + GLB/STEP",
+    "stage": 8,
+    "landmarks": [
+      "left of BZ1 (top) (0.1 mm)",
+      "right of U3 (top) (17.9 mm)",
+      "above Q4 (top) (19.9 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C252",
+    "bom_id": "PCB-066",
     "reference": "R102",
     "raw_reference": "R102",
     "raw_fp": "R_0603_1608Metric",
@@ -7567,10 +10329,21 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "above U1 (top) (5.0 mm)",
+      "left of J21 (top) (16.4 mm)",
+      "left of U2 (top) (20.5 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   },
   {
     "id": "C253",
+    "bom_id": "PCB-066",
     "reference": "R22",
     "raw_reference": "R22",
     "raw_fp": "R_0603_1608Metric",
@@ -7596,6 +10369,16 @@
     "pin_names": [],
     "nets": [],
     "status": "VERIFIED",
-    "mapping_source": "Atomberg BOM + Schematic block Hungarian assignment"
+    "mapping_source": "DAQ BOM CSV + Schematic block Hungarian assignment",
+    "stage": 4,
+    "landmarks": [
+      "left of U5 (6.0 mm)",
+      "right of J12 (7.8 mm)",
+      "above U13 (top) (2.1 mm)"
+    ],
+    "hold_blocking": false,
+    "hold_reason": "",
+    "procurement_verify": false,
+    "procurement_verify_reason": ""
   }
 ]

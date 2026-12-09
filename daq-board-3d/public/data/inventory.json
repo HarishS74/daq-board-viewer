@@ -1,0 +1,1575 @@
+{
+  "metadata": {
+    "source": "files/Inventory.csv",
+    "total_csv_rows": 100,
+    "electronic_stock_rows": 82,
+    "matched_electronic_rows": 74,
+    "link_stock_queue_count": 8,
+    "other_items_count": 18
+  },
+  "stock_rows": [
+    {
+      "inv_id": "INV-006",
+      "section": "DAQ board",
+      "sno": "1",
+      "item": "YXC - YSX321SL 25MHZ 10PF 10PPM 4pins SMD/SMT Metal Surface Quartz Crystal",
+      "on_hand": 2,
+      "on_hand_num": 2,
+      "on_hand_text": "2",
+      "matched_bom_ids": [
+        "PCB-104"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-007",
+      "section": "DAQ board",
+      "sno": "2",
+      "item": "X32258MOB4SI-YXC Crystal Oscillators-8MHz Surface Mount Crystal 12pF \u00b110ppm \u00b120ppm SMD3225-4P Crystals ROHS",
+      "on_hand": 2,
+      "on_hand_num": 2,
+      "on_hand_text": "2",
+      "matched_bom_ids": [
+        "PCB-103"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-008",
+      "section": "DAQ board",
+      "sno": "3",
+      "item": "WIZnet W5500",
+      "on_hand": 1,
+      "on_hand_num": 1,
+      "on_hand_text": "1",
+      "matched_bom_ids": [
+        "PCB-101"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-009",
+      "section": "DAQ board",
+      "sno": "4",
+      "item": "LM76003RNPR-Texas Instruments-Step-down type Adjustable 3.5A 3.5V~60V WQFN-30-EP(4x6) DC-DC Converters ROHS",
+      "on_hand": 2,
+      "on_hand_num": 2,
+      "on_hand_text": "2",
+      "matched_bom_ids": [
+        "PCB-100"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-010",
+      "section": "DAQ board",
+      "sno": "5",
+      "item": "TLV9062IDR-Texas Instruments-Dual 0.5pA 55V/us 1.6mV SOIC-8 Operational Amplifier ROHS",
+      "on_hand": 5,
+      "on_hand_num": 5,
+      "on_hand_text": "5",
+      "matched_bom_ids": [
+        "PCB-099"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-011",
+      "section": "DAQ board",
+      "sno": "6",
+      "item": "HX711 24-Bit Dual Channel Load Cell Amplifier Weight Sensor",
+      "on_hand": 0,
+      "on_hand_num": 0,
+      "on_hand_text": "0",
+      "matched_bom_ids": [
+        "PCB-098"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-012",
+      "section": "DAQ board",
+      "sno": "7",
+      "item": "TLV75533PDBVR-Texas Instruments-500mA 52dB@(1kHz) Fixed 3.3V Positive electrode 5.5V SOT-23-5 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS",
+      "on_hand": 2,
+      "on_hand_num": 2,
+      "on_hand_text": "2",
+      "matched_bom_ids": [
+        "PCB-097"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-013",
+      "section": "DAQ board",
+      "sno": "8",
+      "item": "USBLC6-2SC6-MS-MSKSEMI-4.5A 15V 150W 6V 5V SOT-23-6 ESD and Surge Protection (TVS/ESD) ROHS",
+      "on_hand": 1,
+      "on_hand_num": 1,
+      "on_hand_text": "1",
+      "matched_bom_ids": [
+        "PCB-096"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-014",
+      "section": "DAQ board",
+      "sno": "9",
+      "item": "TCC0402X7R472K500AT-CCTC-SMT ceramic capacitors 0402 X7R 472K(4.7nF)\u00b110% Rated voltage:50V thickness:0.50mm tape",
+      "on_hand": 25,
+      "on_hand_num": 25,
+      "on_hand_text": "25",
+      "matched_bom_ids": [
+        "PCB-002"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-015",
+      "section": "DAQ board",
+      "sno": "10",
+      "item": "0603X106M160NT-FH -16V 10uF X5R\u00b120% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+      "on_hand": 0,
+      "on_hand_num": 0,
+      "on_hand_text": "0",
+      "matched_bom_ids": [
+        "PCB-003"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-016",
+      "section": "DAQ board",
+      "sno": "11",
+      "item": "GRM188C71E225KE11D-Murata Electronics-25V 2.2uF X7S \u00b110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+      "on_hand": 3,
+      "on_hand_num": 3,
+      "on_hand_text": "3",
+      "matched_bom_ids": [
+        "PCB-006"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-017",
+      "section": "DAQ board",
+      "sno": "12",
+      "item": "GRM1885C1H180GA01D-Murata-Cap Ceramic 18pF 50V C0G 2% Pad SMD 0603 125\u00b0C T/R",
+      "on_hand": 30,
+      "on_hand_num": 30,
+      "on_hand_text": "30",
+      "matched_bom_ids": [
+        "PCB-007"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-018",
+      "section": "DAQ board",
+      "sno": "13",
+      "item": "GRM188R72A103KA01D-Murata Electronics-100V 10nF X7R \u00b110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+      "on_hand": 16,
+      "on_hand_num": 16,
+      "on_hand_text": "16",
+      "matched_bom_ids": [
+        "PCB-008"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-019",
+      "section": "DAQ board",
+      "sno": "14",
+      "item": "GCJ188R71H223KA01D-Murata Electronics-50V 22nF X7R \u00b110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+      "on_hand": 35,
+      "on_hand_num": 35,
+      "on_hand_text": "35",
+      "matched_bom_ids": [
+        "PCB-009"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-020",
+      "section": "DAQ board",
+      "sno": "15",
+      "item": "GCM188R72A682KA37D-Murata Electronics-100V 6.8nF X7R \u00b110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+      "on_hand": 25,
+      "on_hand_num": 25,
+      "on_hand_text": "25",
+      "matched_bom_ids": [
+        "PCB-010"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-021",
+      "section": "DAQ board",
+      "sno": "16",
+      "item": "GRM319R61H475KA12D-Murata Electronics-50V 4.7uF X5R \u00b110% 1206 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+      "on_hand": 6,
+      "on_hand_num": 6,
+      "on_hand_text": "6",
+      "matched_bom_ids": [
+        "PCB-011"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-022",
+      "section": "DAQ board",
+      "sno": "17",
+      "item": "1206B474K101NT-FH -100V 470nF X7R\u00b110% 1206 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+      "on_hand": 14,
+      "on_hand_num": 14,
+      "on_hand_text": "14",
+      "matched_bom_ids": [
+        "PCB-012",
+        "PCB-017"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-023",
+      "section": "DAQ board",
+      "sno": "18",
+      "item": "CS1608X7R474K250NRB-SAMWHA-25V 470nF X7R 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+      "on_hand": 45,
+      "on_hand_num": 45,
+      "on_hand_text": "45",
+      "matched_bom_ids": [
+        "PCB-013"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-024",
+      "section": "DAQ board",
+      "sno": "19",
+      "item": "GCM21BR71E105KA56K-Murata Electronics-25V 1uF X7R \u00b110% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+      "on_hand": 8,
+      "on_hand_num": 8,
+      "on_hand_text": "8",
+      "matched_bom_ids": [
+        "PCB-014"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-025",
+      "section": "DAQ board",
+      "sno": "20",
+      "item": "TCC0603COG120G500CT-CCTC-SMT ceramic capacitors 0603 COG 120G(12pF)\u00b12.0% Rated voltage:50V thickness:0.80mm tape",
+      "on_hand": 45,
+      "on_hand_num": 45,
+      "on_hand_text": "45",
+      "matched_bom_ids": [
+        "PCB-015"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-026",
+      "section": "DAQ board",
+      "sno": "21",
+      "item": "GRM31CR61E476ME44L-Murata-25V 47uF X5R \u00b120% 1206 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+      "on_hand": 0,
+      "on_hand_num": 0,
+      "on_hand_text": "0",
+      "matched_bom_ids": [
+        "PCB-016"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-027",
+      "section": "DAQ board",
+      "sno": "22",
+      "item": "BAT54S-7-F-Diodes Incorporated-30V 1 Pair Series Connection 800mV@100mA 200mA SOT-23 Schottky Diodes ROHS",
+      "on_hand": 28,
+      "on_hand_num": 28,
+      "on_hand_text": "28",
+      "matched_bom_ids": [
+        "PCB-021"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-028",
+      "section": "DAQ board",
+      "sno": "23",
+      "item": "BZT52C15-Slkor-Independent Type 13.8V~15.6V 500mW 15V SOD-123 Zener Diodes ROHS",
+      "on_hand": 8,
+      "on_hand_num": 8,
+      "on_hand_text": "8",
+      "matched_bom_ids": [
+        "PCB-022"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-029",
+      "section": "DAQ board",
+      "sno": "24",
+      "item": "1N4148WT-SEMTECH-100V Independent Type 1V@50mA 4ns 125mA SOD-523 Switching Diodes ROHS",
+      "on_hand": 8,
+      "on_hand_num": 8,
+      "on_hand_text": "8",
+      "matched_bom_ids": [
+        "PCB-023"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-030",
+      "section": "DAQ board",
+      "sno": "25",
+      "item": "0805 Surface Mount LED Green",
+      "on_hand": 1,
+      "on_hand_num": 1,
+      "on_hand_text": "1",
+      "matched_bom_ids": [
+        "PCB-024"
+      ],
+      "match_method": "value_package",
+      "confidence": "medium",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-031",
+      "section": "DAQ board",
+      "sno": "26",
+      "item": "PESD3V3S1UL,315-NEXPERIA-PESD3V3S1UL,315-ESD Protection Device, 20 V, SOD-882, 2 Pins, 3.3 V, PESDxS1UL",
+      "on_hand": 1,
+      "on_hand_num": 1,
+      "on_hand_text": "1",
+      "matched_bom_ids": [
+        "PCB-025"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-032",
+      "section": "DAQ board",
+      "sno": "27",
+      "item": "17-21/BHC-AP1Q2/3T-EVERLIGHT-Blue 471nm LED Indication - Discrete 3.3V 0805 (2012 Metric)",
+      "on_hand": 0,
+      "on_hand_num": 0,
+      "on_hand_text": "0",
+      "matched_bom_ids": [
+        "PCB-026"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-033",
+      "section": "DAQ board",
+      "sno": "28",
+      "item": "17-215SURC/S530-A2/TR8-EVERLIGHT-Red 624nm LED Indication - Discrete 2V 0805 (2012 Metric)",
+      "on_hand": 8,
+      "on_hand_num": 8,
+      "on_hand_text": "8",
+      "matched_bom_ids": [
+        "PCB-027"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-034",
+      "section": "DAQ board",
+      "sno": "29",
+      "item": "0467003.NRHF-LITTELFUSE-0467003.NR-Fuse, Surface Mount, 3 A, Very Fast Acting, 32 VAC, 32 VDC, 0603 [1608 Metric], 467",
+      "on_hand": 0,
+      "on_hand_num": 0,
+      "on_hand_text": "0",
+      "matched_bom_ids": [
+        "PCB-028"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-035",
+      "section": "DAQ board",
+      "sno": "30",
+      "item": "BLM18PG121SN1D-MURATA-Ferrite Bead, 0603 [1608 Metric], 120 ohm, 2 A, BLM18P, 0.05 ohm, \u00b1 25%",
+      "on_hand": 24,
+      "on_hand_num": 24,
+      "on_hand_text": "24",
+      "matched_bom_ids": [
+        "PCB-029"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-036",
+      "section": "DAQ board",
+      "sno": "31",
+      "item": "AMS1117-3.3V-HXY MOSFET-1A Fixed 3.3V 12V SOT-223 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS",
+      "on_hand": 6,
+      "on_hand_num": 6,
+      "on_hand_text": "6",
+      "matched_bom_ids": [
+        "PCB-030"
+      ],
+      "match_method": "substitute_note",
+      "confidence": "medium",
+      "substitute_confirm": true
+    },
+    {
+      "inv_id": "INV-037",
+      "section": "DAQ board",
+      "sno": "32",
+      "item": "TYPE-C-31-M-12-Hroparts-5A 1 16P Female Type-C SMD USB Connectors ROHS",
+      "on_hand": 1,
+      "on_hand_num": 1,
+      "on_hand_text": "1",
+      "matched_bom_ids": [
+        "PCB-031"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-038",
+      "section": "DAQ board",
+      "sno": "33",
+      "item": "2.54mm 1x40 Pin Male Single Row Straight Short Header Strip",
+      "on_hand": 8,
+      "on_hand_num": 8,
+      "on_hand_text": "8",
+      "matched_bom_ids": [
+        "PCB-032",
+        "PCB-033",
+        "PCB-034",
+        "PCB-035",
+        "PCB-050"
+      ],
+      "match_method": "value_package",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-039",
+      "section": "DAQ board",
+      "sno": "34",
+      "item": "HR911105A-HANRUN-RJ45Receptacle 1 WithLED Plugin Ethernet Connectors / Modular Connectors (RJ45 RJ11) ROHS",
+      "on_hand": 2,
+      "on_hand_num": 2,
+      "on_hand_text": "2",
+      "matched_bom_ids": [
+        "PCB-036"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-040",
+      "section": "DAQ board",
+      "sno": "35",
+      "item": "DC-005 5.5x2.1mm Female DC Power Jack Supply Socket -4Pcs.",
+      "on_hand": 3,
+      "on_hand_num": 3,
+      "on_hand_text": "3",
+      "matched_bom_ids": [
+        "PCB-037"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-041",
+      "section": "DAQ board",
+      "sno": "36",
+      "item": "Amass XT60PW30 Male Connector - XT60PW-M.G.Y",
+      "on_hand": 1,
+      "on_hand_num": 1,
+      "on_hand_text": "1",
+      "matched_bom_ids": [
+        "PCB-038"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-042",
+      "section": "DAQ board",
+      "sno": "37",
+      "item": "SRR1280-100M-BOURNS-SRR1280-100M-INDUCTOR, SHIELDED, 10UH, 6.3A, SMD",
+      "on_hand": 2,
+      "on_hand_num": 2,
+      "on_hand_text": "2",
+      "matched_bom_ids": [
+        "PCB-057"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-043",
+      "section": "DAQ board",
+      "sno": "38",
+      "item": "SS8550 Y2(RANGE:200-350)-JCET-25V 300mW 200@100mA,1V 1.5A PNP SOT-23 Bipolar (BJT) ROHS",
+      "on_hand": 7,
+      "on_hand_num": 7,
+      "on_hand_text": "7",
+      "matched_bom_ids": [
+        "PCB-058"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-044",
+      "section": "DAQ board",
+      "sno": "39",
+      "item": "IRF4905STRLPBF-Infineon Technologies-55V 42A 20m\u03a9@10V,42A 170W 1 piece P-channel D2PAK MOSFETs ROHS",
+      "on_hand": 1,
+      "on_hand_num": 1,
+      "on_hand_text": "1",
+      "matched_bom_ids": [
+        "PCB-059"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-045",
+      "section": "DAQ board",
+      "sno": "40",
+      "item": "BC847-Foshan Blue Rocket Elec-45V 350mW 100mA NPN SOT-23 Bipolar (BJT) ROHS",
+      "on_hand": 8,
+      "on_hand_num": 8,
+      "on_hand_text": "8",
+      "matched_bom_ids": [
+        "PCB-060"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-046",
+      "section": "DAQ board",
+      "sno": "41",
+      "item": "0402WGJ0512TCE-Uniohm/Royal-ohm-62.5mW Thick Film Resistors 50V \u00b1100ppm/\u2103 \u00b15% 5.1k\u03a9 0402 Chip Resistor - Surface Mount ROHS",
+      "on_hand": 96,
+      "on_hand_num": 96,
+      "on_hand_text": "96",
+      "matched_bom_ids": [
+        "PCB-061"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-047",
+      "section": "DAQ board",
+      "sno": "42",
+      "item": "RT0603BRD071ML-YAGEO-Res Thin Film 0603 1M Ohm 0.1% 0.1W(1/10W) \u00b125ppm/\u00b0C Pad SMD T/R",
+      "on_hand": 3,
+      "on_hand_num": 3,
+      "on_hand_text": "3",
+      "matched_bom_ids": [
+        "PCB-062"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-048",
+      "section": "DAQ board",
+      "sno": "43",
+      "item": "0603WAJ0102T5E-Uniohm/Royal-ohm-100mW Thick Film Resistors 75V \u00b1100ppm/\u2103\u00b15% 1k\u03a9 0603 Chip Resistor - Surface Mount ROHS",
+      "on_hand": 140,
+      "on_hand_num": 140,
+      "on_hand_text": "140",
+      "matched_bom_ids": [
+        "PCB-064"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-049",
+      "section": "DAQ board",
+      "sno": "44",
+      "item": "RT0603BRD07100RL-YAGEO-Res Thin Film 0603 100 Ohm 0.1% 0.1W(1/10W) \u00b125ppm/\u00b0C Pad SMD T/R",
+      "on_hand": 20,
+      "on_hand_num": 20,
+      "on_hand_text": "20",
+      "matched_bom_ids": [
+        "PCB-066"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-050",
+      "section": "DAQ board",
+      "sno": "45",
+      "item": "RT0402BRD078K2L-YAGEO-62.5mW Thin Film Resistor \u00b125ppm/\u2103 \u00b10.1% 8.2k\u03a9 0402 Chip Resistor - Surface Mount ROHS",
+      "on_hand": 25,
+      "on_hand_num": 25,
+      "on_hand_text": "25",
+      "matched_bom_ids": [
+        "PCB-068"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-051",
+      "section": "DAQ board",
+      "sno": "46",
+      "item": "RC0603FR-07150KL-YAGEO-Res Thick Film 0603 150K Ohm 1% 0.1W(1/10W) \u00b1100ppm/\u00b0C Pad SMD T/R",
+      "on_hand": 96,
+      "on_hand_num": 96,
+      "on_hand_text": "96",
+      "matched_bom_ids": [
+        "PCB-069"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-052",
+      "section": "DAQ board",
+      "sno": "47",
+      "item": "0603WAF1203T5E-Uniohm/Royal-ohm-100mW Thick Film Resistors 75V \u00b1100ppm/\u2103\u00b11% 120k\u03a9 0603 Chip Resistor - Surface Mount ROHS",
+      "on_hand": 98,
+      "on_hand_num": 98,
+      "on_hand_text": "98",
+      "matched_bom_ids": [
+        "PCB-070"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-053",
+      "section": "DAQ board",
+      "sno": "48",
+      "item": "0603WAF1202T5E-Uniohm/Royal-ohm-100mW Thick Film Resistors 75V \u00b1100ppm/\u2103 \u00b11% 12k\u03a9 0603 Chip Resistor - Surface Mount ROHS",
+      "on_hand": 28,
+      "on_hand_num": 28,
+      "on_hand_text": "28",
+      "matched_bom_ids": [
+        "PCB-071"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-054",
+      "section": "DAQ board",
+      "sno": "49",
+      "item": "WR06X2000FTL-Walsin-100mW Thick Film Resistors 75V \u00b1100ppm/\u2103 \u00b11% 200\u03a9 0603 Chip Resistor - Surface Mount ROHS",
+      "on_hand": 23,
+      "on_hand_num": 23,
+      "on_hand_text": "23",
+      "matched_bom_ids": [
+        "PCB-072"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-055",
+      "section": "DAQ board",
+      "sno": "50",
+      "item": "0603WAF330JT5E-Uniohm/Royal-ohm-100mW Thick Film Resistors 75V \u00b1100ppm/\u2103\u00b11% 33\u03a9 0603 Chip Resistor - Surface Mount ROHS",
+      "on_hand": 20,
+      "on_hand_num": 20,
+      "on_hand_text": "20",
+      "matched_bom_ids": [
+        "PCB-073"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-056",
+      "section": "DAQ board",
+      "sno": "51",
+      "item": "RT0603FRD0749R9L-YAGEO-100mW Thin Film Resistor \u00b125ppm/\u2103 \u00b11% 49.9\u03a9 0603 Chip Resistor - Surface Mount ROHS",
+      "on_hand": 30,
+      "on_hand_num": 30,
+      "on_hand_text": "30",
+      "matched_bom_ids": [
+        "PCB-074"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-057",
+      "section": "DAQ board",
+      "sno": "52",
+      "item": "CR0603F10R0P05S-Ever Ohms Tech-Thick Film Resistor \u00b11% 10\u03a9 0603 Chip Resistor - Surface Mount ROHS",
+      "on_hand": 28,
+      "on_hand_num": 28,
+      "on_hand_text": "28",
+      "matched_bom_ids": [
+        "PCB-075"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-058",
+      "section": "DAQ board",
+      "sno": "53",
+      "item": "0603WAF3300T5E-Uniohm/Royal-ohm-100mW Thick Film Resistors 75V \u00b1100ppm/\u2103\u00b11% 330\u03a9 0603 Chip Resistor - Surface Mount ROHS",
+      "on_hand": 24,
+      "on_hand_num": 24,
+      "on_hand_text": "24",
+      "matched_bom_ids": [
+        "PCB-076"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-059",
+      "section": "DAQ board",
+      "sno": "54",
+      "item": "AC0603FR-0760R4L-YAGEO-100mW Thick Film Resistors 75V \u00b1100ppm/\u2103 \u00b11% 60.4\u03a9 0603 Chip Resistor - Surface Mount ROHS",
+      "on_hand": 24,
+      "on_hand_num": 24,
+      "on_hand_text": "24",
+      "matched_bom_ids": [
+        "PCB-077"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-060",
+      "section": "DAQ board",
+      "sno": "55",
+      "item": "RT0603BRD07105KL-YAGEO-100mW Thin Film Resistor \u00b125ppm/\u2103 \u00b10.1% 105k\u03a9 0603 Chip Resistor - Surface Mount ROHS",
+      "on_hand": 8,
+      "on_hand_num": 8,
+      "on_hand_text": "8",
+      "matched_bom_ids": [
+        "PCB-078"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-061",
+      "section": "DAQ board",
+      "sno": "56",
+      "item": "RT0603BRD07100KL-YAGEO-Res Thin Film 0603 100K Ohm 0.1% 0.1W(1/10W) \u00b125ppm/\u00b0C Pad SMD T/R",
+      "on_hand": 5,
+      "on_hand_num": 5,
+      "on_hand_text": "5",
+      "matched_bom_ids": [
+        "PCB-079"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-062",
+      "section": "DAQ board",
+      "sno": "57",
+      "item": "0603WAF1802T5E-Uniohm/Royal-ohm-100mW Thick Film Resistors 75V \u00b1100ppm/\u2103 \u00b11% 18k\u03a9 0603 Chip Resistor - Surface Mount ROHS",
+      "on_hand": 26,
+      "on_hand_num": 26,
+      "on_hand_text": "26",
+      "matched_bom_ids": [
+        "PCB-080"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-063",
+      "section": "DAQ board",
+      "sno": "58",
+      "item": "RT0603BRD075K1L-YAGEO-Res Thin Film 0603 5.1K Ohm 0.1% 0.1W(1/10W) \u00b125ppm/\u00b0C Pad SMD T/R",
+      "on_hand": 18,
+      "on_hand_num": 18,
+      "on_hand_text": "18",
+      "matched_bom_ids": [
+        "PCB-081"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-064",
+      "section": "DAQ board",
+      "sno": "59",
+      "item": "RC0603JR-070RL, Yageo, SMD Chip Resistor, Jumper, 0 ohm, 100 mW, 0603 [1608 Metric], Thick Film, General Purpose",
+      "on_hand": 35,
+      "on_hand_num": 35,
+      "on_hand_text": "35",
+      "matched_bom_ids": [
+        "PCB-082"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-065",
+      "section": "DAQ board",
+      "sno": "60",
+      "item": "RC0603FR-074K7L-YAGEO-Res Thick Film 0603 4.7K Ohm 1% 0.1W(1/10W) \u00b1100ppm/\u00b0C Pad SMD T/R",
+      "on_hand": 55,
+      "on_hand_num": 55,
+      "on_hand_text": "55",
+      "matched_bom_ids": [
+        "PCB-083"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-066",
+      "section": "DAQ board",
+      "sno": "61",
+      "item": "RC0603FR-07620RL-YAGEO-Res Thick Film 0603 620 Ohm 1% 0.1W(1/10W) \u00b1100ppm/\u00b0C Pad SMD T/R",
+      "on_hand": 28,
+      "on_hand_num": 28,
+      "on_hand_text": "28",
+      "matched_bom_ids": [
+        "PCB-084"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-067",
+      "section": "DAQ board",
+      "sno": "62",
+      "item": "0603B104J500NT-FH -50V 100nF X7R\u00b15% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+      "on_hand": 20,
+      "on_hand_num": 20,
+      "on_hand_text": "20",
+      "matched_bom_ids": [
+        "PCB-004"
+      ],
+      "match_method": "value_package",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-068",
+      "section": "DAQ board",
+      "sno": "63",
+      "item": "0603X475K160NT-FH -16V 4.7uF X5R\u00b110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+      "on_hand": 16,
+      "on_hand_num": 16,
+      "on_hand_text": "16",
+      "matched_bom_ids": [
+        "PCB-005"
+      ],
+      "match_method": "value_package",
+      "confidence": "medium",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-069",
+      "section": "DAQ board",
+      "sno": "64",
+      "item": "CR0603-FX-22R0ELF-BOURNS-SMD Chip Resistor, 22 ohm, \u00b1 1%, 100 mW, 0603 [1608 Metric], Thick Film, General Purpose",
+      "on_hand": 14,
+      "on_hand_num": 14,
+      "on_hand_text": "14",
+      "matched_bom_ids": [
+        "PCB-063"
+      ],
+      "match_method": "value_package",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-070",
+      "section": "DAQ board",
+      "sno": "65",
+      "item": "RT0402BRD0720KL-YAGEO-Res Thin Film 0402 20K Ohm 0.1% 0.063W(1/16W) \u00b125ppm/\u00b0C Pad SMD T/R",
+      "on_hand": 13,
+      "on_hand_num": 13,
+      "on_hand_text": "13",
+      "matched_bom_ids": [
+        "PCB-067"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-071",
+      "section": "DAQ board",
+      "sno": "66",
+      "item": "TMB12D05-CLDZ-Electromagnetic active integrated buzzer-5V (12x7.5mm)",
+      "on_hand": 1,
+      "on_hand_num": 1,
+      "on_hand_text": "1",
+      "matched_bom_ids": [
+        "PCB-001"
+      ],
+      "match_method": "mpn_token",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-072",
+      "section": "DAQ board",
+      "sno": "67",
+      "item": "RC0603FR-0710KL-YAGEO-100mW Thick Film Resistors 75V \u00b1100ppm/\u2103 \u00b11% 10k\u03a9 0603 Chip Resistor - Surface Mount ROHS",
+      "on_hand": 10,
+      "on_hand_num": 10,
+      "on_hand_text": "10",
+      "matched_bom_ids": [
+        "PCB-065"
+      ],
+      "match_method": "value_package",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-073",
+      "section": "DAQ board",
+      "sno": "68",
+      "item": "ARM Microcontrollers - MCU ARM Cortex M4 1024kB 210DMIPs 4kB Flash",
+      "on_hand": 3,
+      "on_hand_num": 3,
+      "on_hand_text": "3",
+      "matched_bom_ids": [
+        "PCB-095"
+      ],
+      "match_method": "value_description",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-074",
+      "section": "DAQ board",
+      "sno": "69",
+      "item": "CAN Interface IC CAN Tranceiver",
+      "on_hand": 3,
+      "on_hand_num": 3,
+      "on_hand_text": "3",
+      "matched_bom_ids": [],
+      "candidate_bom_ids": [
+        "PCB-102",
+        "PCB-105"
+      ],
+      "match_method": "ambiguous_queue",
+      "confidence": "low",
+      "queue_reason": "CAN transceiver stock row matches multiple CAN BOM lines",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-075",
+      "section": "DAQ board",
+      "sno": "70",
+      "item": "LDO Voltage Regulators 1.5MHz CMOS LDO 2.5V to 5V 600mV",
+      "on_hand": 15,
+      "on_hand_num": 15,
+      "on_hand_text": "15",
+      "matched_bom_ids": [],
+      "candidate_bom_ids": [
+        "PCB-030",
+        "PCB-097"
+      ],
+      "match_method": "ambiguous_queue",
+      "confidence": "low",
+      "queue_reason": "Generic LDO stock row matches multiple LDO BOM lines",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-076",
+      "section": "DAQ board",
+      "sno": "71",
+      "item": "Bourns 36volts 5uA 6.9 Amps / ESD Protection Diodes / TVS Diodes",
+      "on_hand": 18,
+      "on_hand_num": 18,
+      "on_hand_text": "18",
+      "matched_bom_ids": [
+        "PCB-020"
+      ],
+      "match_method": "value_description",
+      "confidence": "medium",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-077",
+      "section": "DAQ board Connectors",
+      "sno": "1",
+      "item": "3 pin JST PH 2.0mm SMT Header Horizontal Right Angle Side Entry",
+      "on_hand": 7,
+      "on_hand_num": 7,
+      "on_hand_text": "7",
+      "matched_bom_ids": [
+        "PCB-039",
+        "PCB-048"
+      ],
+      "match_method": "pin_count_series",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-078",
+      "section": "DAQ board Connectors",
+      "sno": "2",
+      "item": "4 pin JST PH 2.0mm SMT Header Horizontal Right Angle Side Entry",
+      "on_hand": 17,
+      "on_hand_num": 17,
+      "on_hand_text": "17",
+      "matched_bom_ids": [
+        "PCB-041",
+        "PCB-042",
+        "PCB-043",
+        "PCB-044",
+        "PCB-049",
+        "PCB-051",
+        "PCB-052"
+      ],
+      "match_method": "pin_count_series",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-079",
+      "section": "DAQ board Connectors",
+      "sno": "3",
+      "item": "2 pin JST PH 2.0mm SMT Header Horizontal Right Angle Side Entry",
+      "on_hand": 8,
+      "on_hand_num": 8,
+      "on_hand_text": "8",
+      "matched_bom_ids": [
+        "PCB-045",
+        "PCB-046"
+      ],
+      "match_method": "pin_count_series",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-080",
+      "section": "DAQ board Connectors",
+      "sno": "4",
+      "item": "5 pin JST PH 2.0mm SMT Header Horizontal Right Angle Side Entry",
+      "on_hand": 7,
+      "on_hand_num": 7,
+      "on_hand_text": "7",
+      "matched_bom_ids": [
+        "PCB-054"
+      ],
+      "match_method": "pin_count_series",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-081",
+      "section": "DAQ board Connectors",
+      "sno": "5",
+      "item": "6 pin JST PH 2.0mm SMT Header Horizontal Right Angle Side Entry",
+      "on_hand": 8,
+      "on_hand_num": 8,
+      "on_hand_text": "8",
+      "matched_bom_ids": [
+        "PCB-040",
+        "PCB-053",
+        "PCB-055",
+        "PCB-056"
+      ],
+      "match_method": "pin_count_series",
+      "confidence": "high",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-082",
+      "section": "DAQ board Connectors",
+      "sno": "6",
+      "item": "2 pin JST PH 2.0mm Housing",
+      "on_hand": 6,
+      "on_hand_num": 6,
+      "on_hand_text": "6",
+      "matched_bom_ids": [],
+      "candidate_bom_ids": [],
+      "match_method": "ambiguous_queue",
+      "confidence": "low",
+      "queue_reason": "Cable housing (not directly a soldered PCB BOM header)",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-083",
+      "section": "DAQ board Connectors",
+      "sno": "7",
+      "item": "3 pin JST PH 2.0mm Housing",
+      "on_hand": 8,
+      "on_hand_num": 8,
+      "on_hand_text": "8",
+      "matched_bom_ids": [],
+      "candidate_bom_ids": [],
+      "match_method": "ambiguous_queue",
+      "confidence": "low",
+      "queue_reason": "Cable housing (not directly a soldered PCB BOM header)",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-084",
+      "section": "DAQ board Connectors",
+      "sno": "8",
+      "item": "4 pin JST PH 2.0mm Housing",
+      "on_hand": 18,
+      "on_hand_num": 18,
+      "on_hand_text": "18",
+      "matched_bom_ids": [],
+      "candidate_bom_ids": [],
+      "match_method": "ambiguous_queue",
+      "confidence": "low",
+      "queue_reason": "Cable housing (not directly a soldered PCB BOM header)",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-085",
+      "section": "DAQ board Connectors",
+      "sno": "9",
+      "item": "5 pin JST PH 2.0mm Housing",
+      "on_hand": 5,
+      "on_hand_num": 5,
+      "on_hand_text": "5",
+      "matched_bom_ids": [],
+      "candidate_bom_ids": [],
+      "match_method": "ambiguous_queue",
+      "confidence": "low",
+      "queue_reason": "Cable housing (not directly a soldered PCB BOM header)",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-086",
+      "section": "DAQ board Connectors",
+      "sno": "10",
+      "item": "6 pin JST PH 2.0mm Housing",
+      "on_hand": 10,
+      "on_hand_num": 10,
+      "on_hand_text": "10",
+      "matched_bom_ids": [],
+      "candidate_bom_ids": [],
+      "match_method": "ambiguous_queue",
+      "confidence": "low",
+      "queue_reason": "Cable housing (not directly a soldered PCB BOM header)",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-087",
+      "section": "DAQ board Connectors",
+      "sno": "11",
+      "item": "Crimping Pins for JST PH 2.0mm",
+      "on_hand": 45,
+      "on_hand_num": 45,
+      "on_hand_text": "45",
+      "matched_bom_ids": [],
+      "candidate_bom_ids": [],
+      "match_method": "ambiguous_queue",
+      "confidence": "low",
+      "queue_reason": "Crimp terminals for cable harnesses",
+      "substitute_confirm": false
+    }
+  ],
+  "link_stock_queue": [
+    {
+      "inv_id": "INV-074",
+      "section": "DAQ board",
+      "sno": "69",
+      "item": "CAN Interface IC CAN Tranceiver",
+      "on_hand": 3,
+      "on_hand_num": 3,
+      "on_hand_text": "3",
+      "matched_bom_ids": [],
+      "candidate_bom_ids": [
+        "PCB-102",
+        "PCB-105"
+      ],
+      "match_method": "ambiguous_queue",
+      "confidence": "low",
+      "queue_reason": "CAN transceiver stock row matches multiple CAN BOM lines",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-075",
+      "section": "DAQ board",
+      "sno": "70",
+      "item": "LDO Voltage Regulators 1.5MHz CMOS LDO 2.5V to 5V 600mV",
+      "on_hand": 15,
+      "on_hand_num": 15,
+      "on_hand_text": "15",
+      "matched_bom_ids": [],
+      "candidate_bom_ids": [
+        "PCB-030",
+        "PCB-097"
+      ],
+      "match_method": "ambiguous_queue",
+      "confidence": "low",
+      "queue_reason": "Generic LDO stock row matches multiple LDO BOM lines",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-082",
+      "section": "DAQ board Connectors",
+      "sno": "6",
+      "item": "2 pin JST PH 2.0mm Housing",
+      "on_hand": 6,
+      "on_hand_num": 6,
+      "on_hand_text": "6",
+      "matched_bom_ids": [],
+      "candidate_bom_ids": [],
+      "match_method": "ambiguous_queue",
+      "confidence": "low",
+      "queue_reason": "Cable housing (not directly a soldered PCB BOM header)",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-083",
+      "section": "DAQ board Connectors",
+      "sno": "7",
+      "item": "3 pin JST PH 2.0mm Housing",
+      "on_hand": 8,
+      "on_hand_num": 8,
+      "on_hand_text": "8",
+      "matched_bom_ids": [],
+      "candidate_bom_ids": [],
+      "match_method": "ambiguous_queue",
+      "confidence": "low",
+      "queue_reason": "Cable housing (not directly a soldered PCB BOM header)",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-084",
+      "section": "DAQ board Connectors",
+      "sno": "8",
+      "item": "4 pin JST PH 2.0mm Housing",
+      "on_hand": 18,
+      "on_hand_num": 18,
+      "on_hand_text": "18",
+      "matched_bom_ids": [],
+      "candidate_bom_ids": [],
+      "match_method": "ambiguous_queue",
+      "confidence": "low",
+      "queue_reason": "Cable housing (not directly a soldered PCB BOM header)",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-085",
+      "section": "DAQ board Connectors",
+      "sno": "9",
+      "item": "5 pin JST PH 2.0mm Housing",
+      "on_hand": 5,
+      "on_hand_num": 5,
+      "on_hand_text": "5",
+      "matched_bom_ids": [],
+      "candidate_bom_ids": [],
+      "match_method": "ambiguous_queue",
+      "confidence": "low",
+      "queue_reason": "Cable housing (not directly a soldered PCB BOM header)",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-086",
+      "section": "DAQ board Connectors",
+      "sno": "10",
+      "item": "6 pin JST PH 2.0mm Housing",
+      "on_hand": 10,
+      "on_hand_num": 10,
+      "on_hand_text": "10",
+      "matched_bom_ids": [],
+      "candidate_bom_ids": [],
+      "match_method": "ambiguous_queue",
+      "confidence": "low",
+      "queue_reason": "Cable housing (not directly a soldered PCB BOM header)",
+      "substitute_confirm": false
+    },
+    {
+      "inv_id": "INV-087",
+      "section": "DAQ board Connectors",
+      "sno": "11",
+      "item": "Crimping Pins for JST PH 2.0mm",
+      "on_hand": 45,
+      "on_hand_num": 45,
+      "on_hand_text": "45",
+      "matched_bom_ids": [],
+      "candidate_bom_ids": [],
+      "match_method": "ambiguous_queue",
+      "confidence": "low",
+      "queue_reason": "Crimp terminals for cable harnesses",
+      "substitute_confirm": false
+    }
+  ],
+  "other_items": [
+    {
+      "inv_id": "INV-001",
+      "section": "Sensors",
+      "sno": "1",
+      "item": "Current sensor - LEM HO 150S-1106",
+      "on_hand": 3,
+      "on_hand_num": 3,
+      "on_hand_text": "3",
+      "group": "other_items"
+    },
+    {
+      "inv_id": "INV-002",
+      "section": "Sensors",
+      "sno": "2",
+      "item": "RPM sensor - QRD1114",
+      "on_hand": 4,
+      "on_hand_num": 4,
+      "on_hand_text": "4",
+      "group": "other_items"
+    },
+    {
+      "inv_id": "INV-003",
+      "section": "Sensors",
+      "sno": "3",
+      "item": "Temp sensor - DS18B20 IC type",
+      "on_hand": 1,
+      "on_hand_num": 1,
+      "on_hand_text": "1",
+      "group": "other_items"
+    },
+    {
+      "inv_id": "INV-004",
+      "section": "Sensors",
+      "sno": "4",
+      "item": "Vibration sensor - ADXL345",
+      "on_hand": 0,
+      "on_hand_num": 0,
+      "on_hand_text": "0",
+      "group": "other_items"
+    },
+    {
+      "inv_id": "INV-005",
+      "section": "Sensors",
+      "sno": "5",
+      "item": "Shear beam load cell - 50kg",
+      "on_hand": 3,
+      "on_hand_num": 3,
+      "on_hand_text": "3",
+      "group": "other_items"
+    },
+    {
+      "inv_id": "INV-088",
+      "section": "Miscellaneous",
+      "sno": "1",
+      "item": "Heat Shrink Sleeve 6mm Black Industrial Grade WOER (HST)",
+      "on_hand": "4m",
+      "on_hand_num": null,
+      "on_hand_text": "4m",
+      "group": "other_items"
+    },
+    {
+      "inv_id": "INV-089",
+      "section": "Miscellaneous",
+      "sno": "2",
+      "item": "Wire Sleeve 6mm",
+      "on_hand": "0.5m",
+      "on_hand_num": null,
+      "on_hand_text": "0.5m",
+      "group": "other_items"
+    },
+    {
+      "inv_id": "INV-090",
+      "section": "Miscellaneous",
+      "sno": "3",
+      "item": "12AWG Solid core insulated wire Silicone-Black",
+      "on_hand": 2,
+      "on_hand_num": 2,
+      "on_hand_text": "2",
+      "group": "other_items"
+    },
+    {
+      "inv_id": "INV-091",
+      "section": "Miscellaneous",
+      "sno": "4",
+      "item": "12AWG Solid core insulated wire Silicone-Red",
+      "on_hand": 2,
+      "on_hand_num": 2,
+      "on_hand_text": "2",
+      "group": "other_items"
+    },
+    {
+      "inv_id": "INV-092",
+      "section": "Miscellaneous",
+      "sno": "5",
+      "item": "Heat shrink -6mm 1m",
+      "on_hand": 1,
+      "on_hand_num": 1,
+      "on_hand_text": "1",
+      "group": "other_items"
+    },
+    {
+      "inv_id": "INV-093",
+      "section": "Miscellaneous",
+      "sno": "6",
+      "item": "Sleeves 6mm 2m",
+      "on_hand": 1,
+      "on_hand_num": 1,
+      "on_hand_text": "1",
+      "group": "other_items"
+    },
+    {
+      "inv_id": "INV-094",
+      "section": "Miscellaneous",
+      "sno": "7",
+      "item": "USB A to USB C Data Cable 2.5m",
+      "on_hand": 1,
+      "on_hand_num": 1,
+      "on_hand_text": "1",
+      "group": "other_items"
+    },
+    {
+      "inv_id": "INV-095",
+      "section": "Miscellaneous",
+      "sno": "8",
+      "item": "Ethernet RJ45 cable - 5m",
+      "on_hand": 1,
+      "on_hand_num": 1,
+      "on_hand_text": "1",
+      "group": "other_items"
+    },
+    {
+      "inv_id": "INV-096",
+      "section": "Miscellaneous",
+      "sno": "9",
+      "item": "12V DC power adapter",
+      "on_hand": 0,
+      "on_hand_num": 0,
+      "on_hand_text": "0",
+      "group": "other_items"
+    },
+    {
+      "inv_id": "INV-097",
+      "section": "Miscellaneous",
+      "sno": "10",
+      "item": "24AWG Wire 6 color each 10m",
+      "on_hand": 1,
+      "on_hand_num": 1,
+      "on_hand_text": "1",
+      "group": "other_items"
+    },
+    {
+      "inv_id": "INV-098",
+      "section": "Miscellaneous",
+      "sno": "11",
+      "item": "Thermal paste syringe",
+      "on_hand": 1,
+      "on_hand_num": 1,
+      "on_hand_text": "1",
+      "group": "other_items"
+    },
+    {
+      "inv_id": "INV-099",
+      "section": "Miscellaneous",
+      "sno": "12",
+      "item": "ST-Link",
+      "on_hand": 1,
+      "on_hand_num": 1,
+      "on_hand_text": "1",
+      "group": "other_items"
+    },
+    {
+      "inv_id": "INV-100",
+      "section": "PCB",
+      "sno": "1",
+      "item": "20Kg_DAQ_V1-B_PCB1_Y3",
+      "on_hand": 3,
+      "on_hand_num": 3,
+      "on_hand_text": "3",
+      "group": "other_items",
+      "note": "Bare PCB stock displayed on Stage 01 Preparation"
+    }
+  ]
+}

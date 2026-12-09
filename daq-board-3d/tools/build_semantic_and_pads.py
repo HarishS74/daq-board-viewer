@@ -3,14 +3,15 @@
 build_semantic_and_pads.py
 
 Generates for Thrust bed DAQ 20kg F407 (20Kg_DAQ_V1):
-  1. public/data/parts.json & src/data/parts.json (semantic records for all 253 parts, zero blank/or labels)
-  2. public/data/part-map.json & src/data/part-map.json (complete 253/253 one-to-one mapping)
-  3. public/data/assembly-steps.json & src/data/assembly-steps.json (same step order/counts, corrected part fields)
-  4. public/data/mapping-report.json & src/data/mapping-report.json (BOM mapping, STEP<->GLB residuals, Hungarian assignment stats, threshold checks)
-  5. public/data/pads.json & src/data/pads.json (per-part footprint pads, soldering order, pitch, thermal pad flag, alignment)
-  6. public/data/atomberg-bom.json & src/data/atomberg-bom.json (strict BOM table from Atomberg - TBD-20KG-R1.xlsx)
+  1. bom-lines.json (105 BOM lines from DAQ_board_BOM.csv + DAQ ASSEMBLY GUIDE.pdf; zero costs/POs)
+  2. parts.json & part-map.json & mapping-report.json (253/253 semantic records w/ stage, bom_id, landmarks, display_name)
+  3. inventory.json (Inventory.csv joined to BOM lines, MPN/val+pkg/substitute_confirm, Link stock queue, Other items)
+  4. holds.json (HOLD blocking items, procurement_verify warnings, and Section 1.7 conflicts)
+  5. assembly-stages.json & assembly-steps.json (10 PDF stages w/ Stage 02/04 passive split, Stage 01/03/10 checklists, dynamic camera presets)
+  6. pads.json (per-part footprint pads, soldering order, pitch, thermal pad flag, alignment)
 """
 
+import csv
 import json
 import math
 import os
@@ -18,18 +19,24 @@ import re
 import struct
 import zipfile
 import xml.etree.ElementTree as ET
-from collections import Counter
+from collections import Counter, defaultdict
 import numpy as np
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, '..'))
+
+BOM_CSV_PATH = os.path.join(PROJECT_DIR, 'files', 'DAQ_board_BOM.csv')
+INV_CSV_PATH = os.path.join(PROJECT_DIR, 'files', 'Inventory.csv')
+PROC_CSV_PATH = os.path.join(PROJECT_DIR, 'files', 'Procurement_DAQ_board.csv')
 
 BOM_CANDIDATES = [
     r'D:\Reude Tech\Atomberg - TBD-20KG-R1.xlsx',
     r'C:\Users\Hp\.gemini\antigravity\brain\e4193d5d-3c25-490a-a38c-5252d38343d9\.user_uploaded\media_1796222118758_6919e7c4.xlsx',
 ]
 
-STEP_PATH = os.path.join(PROJECT_DIR, '20Kg_DAQ_V1 1.STEP')
+STEP_PATH = os.path.join(PROJECT_DIR, '20Kg_DAQ_V1 (1).STEP')
+if not os.path.exists(STEP_PATH):
+    STEP_PATH = os.path.join(PROJECT_DIR, '20Kg_DAQ_V1 1.STEP')
 GLB_PATH = os.path.join(PROJECT_DIR, 'public', 'DAQ_board.glb')
 COMPS_PATH = os.path.join(PROJECT_DIR, 'public', 'models', 'components.json')
 NETLIST_PATH = os.path.join(PROJECT_DIR, 'public', 'data', 'netlist.json')
@@ -94,7 +101,37 @@ def read_xlsx_sheets(xlsx_path):
         return sheet_names, sheets
 
 
-def parse_bom_and_procurement(bom_path):
+def parse_bom_and_procurement(bom_path=None):
+    """Parse DAQ_board_BOM.csv (preferred) without touching cost, PO, payment, or reimbursement fields."""
+    if os.path.exists(BOM_CSV_PATH):
+        bom_by_id = {}
+        with open(BOM_CSV_PATH, encoding='utf-8-sig', errors='replace') as f:
+            for r in csv.DictReader(f):
+                item_id = (r.get('Item ID') or '').strip()
+                if not item_id.startswith('PCB-'):
+                    continue
+                qty_raw = (r.get('QTY') or '').strip()
+                try:
+                    qty = int(float(qty_raw)) if qty_raw else None
+                except ValueError:
+                    qty = None
+                bom_by_id[item_id] = {
+                    'item_id': item_id,
+                    'pcb_designation': (r.get('PCB designation') or '').strip(),
+                    'component': (r.get('Component') or '').strip(),
+                    'value': (r.get('Value') or '').strip(),
+                    'package_name': (r.get('Package Name') or '').strip(),
+                    'manufacturer': (r.get('Manufacturer') or '').strip(),
+                    'mpn': (r.get('Manufacturer Part #') or '').strip(),
+                    'supplier': (r.get('Supplier') or '').strip(),
+                    'supplier_part_num': (r.get('Supplier Part #') or '').strip(),
+                    'substitution': (r.get('Substitution Part') or '').strip(),
+                    'local_supplier': (r.get('Local supplier') or '').strip(),
+                    'notes': (r.get('Notes') or '').strip(),
+                    'qty': qty,
+                }
+        return ['DAQ_board_BOM.csv'], bom_by_id
+
     sheet_names, sheets = read_xlsx_sheets(bom_path)
     bom_rows = sheets.get('DAQ board BOM', [])
     bom_by_id = {}
@@ -131,7 +168,7 @@ WORKBOOK_MPN_BY_PCB_ID = {
     'PCB-002': ('TCC0402X7R472K500AT', 'CCTC'),
     'PCB-003': ('0603X106M160NT', 'FH'),
     'PCB-004': ('GRM188R71H104KA93D', 'Murata Electronics'),
-    'PCB-005': ('0603X475K160NT', 'FH'),
+    'PCB-005': ('', ''),
     'PCB-006': ('GRM188C71E225KE11D', 'Murata Electronics'),
     'PCB-007': ('GRM1885C1H180GA01D', 'Murata Electronics'),
     'PCB-008': ('GRM188R72A103KA01D', 'Murata Electronics'),
@@ -150,7 +187,7 @@ WORKBOOK_MPN_BY_PCB_ID = {
     'PCB-021': ('BAT54S-7-F', 'Diodes Incorporated'),
     'PCB-022': ('BZT52C15', 'Slkor'),
     'PCB-023': ('1N4148WT', 'SEMTECH'),
-    'PCB-024': ('0805-GREEN-LED', 'Atomberg BOM'),
+    'PCB-024': ('', ''),
     'PCB-025': ('PESD3V3S1UL,315', 'NEXPERIA'),
     'PCB-026': ('17-21/BHC-AP1Q2/3T', 'EVERLIGHT'),
     'PCB-027': ('17-215SURC/S530-A2/TR8', 'EVERLIGHT'),
@@ -316,25 +353,25 @@ FIXED_COMPONENTS = {
     'C011': ('J6',  'PCB-036', 'Sheet 3: Ethernet & CAN',  '', 'RJ45 MagJack TH', 'RJ45 MagJack 12-pin TH'),
     'C190': ('J7',  'PCB-037', 'Sheet 4: Buck Converter',  '', 'DC Barrel Jack TH', 'DC Barrel Jack 3-pin TH'),
     'C009': ('J8',  'PCB-038', 'Sheet 4: Buck Converter',  'XT60 DC input power connector', 'XT60PW Right-Angle TH', 'XT60 2-pin TH'),
-    'C001': ('J9',  'PCB-039', 'Sheet 1: MCU & IO',        '', 'JST PH 4-Pin SMD', 'JST PH 4-pin SMD'),
-    'C002': ('J10', 'PCB-040', 'Sheet 1: MCU & IO',        '', 'JST PH 4-Pin SMD', 'JST PH 4-pin SMD'),
-    'C247': ('J11', 'PCB-041', 'Sheet 1: MCU & IO',        '', 'JST PH 3-Pin SMD', 'JST PH 3-pin SMD'),
-    'C250': ('J12', 'PCB-042', 'Sheet 1: MCU & IO',        '', 'JST PH 3-Pin SMD', 'JST PH 3-pin SMD'),
-    'C249': ('J13', 'PCB-043', 'Sheet 1: MCU & IO',        '', 'JST PH 3-Pin SMD', 'JST PH 3-pin SMD'),
+    'C001': ('J9',  'PCB-039', 'Sheet 1: MCU & IO',        '', 'JST PH 4-Pin SMD', 'JST S4B-PH-SM4-TB 4-pin'),
+    'C002': ('J10', 'PCB-040', 'Sheet 1: MCU & IO',        '', 'JST PH 4-Pin SMD', 'JST S4B-PH-SM4-TB 4-pin'),
+    'C247': ('J11', 'PCB-041', 'Sheet 1: MCU & IO',        '', 'JST PH 3-Pin SMD', 'JST S3B-PH-SM4-TB 3-pin'),
+    'C250': ('J12', 'PCB-042', 'Sheet 1: MCU & IO',        '', 'JST PH 3-Pin SMD', 'JST S3B-PH-SM4-TB 3-pin'),
+    'C249': ('J13', 'PCB-043', 'Sheet 1: MCU & IO',        '', 'JST PH 3-Pin SMD', 'JST S3B-PH-SM4-TB 3-pin'),
     # Swapped C005/C010 aligned directly above U4 (HX711-1) & U6 (HX711-2)!
-    'C005': ('J14', 'PCB-044', 'Sheet 1: MCU & IO',        '', 'JST PH 4-Pin SMD', 'JST PH 4-pin SMD'),
-    'C010': ('J15', 'PCB-045', 'Sheet 1: MCU & IO',        '', 'JST PH 4-Pin SMD', 'JST PH 4-pin SMD'),
-    'C008': ('J16', 'PCB-046', 'Sheet 1: MCU & IO',        '', 'JST PH 4-Pin SMD', 'JST PH 4-pin SMD'),
+    'C005': ('J14', 'PCB-044', 'Sheet 1: MCU & IO',        '', 'JST PH 4-Pin SMD', 'JST S4B-PH-SM4-TB 4-pin'),
+    'C010': ('J15', 'PCB-045', 'Sheet 1: MCU & IO',        '', 'JST PH 4-Pin SMD', 'JST S4B-PH-SM4-TB 4-pin'),
+    'C008': ('J16', 'PCB-046', 'Sheet 1: MCU & IO',        '', 'JST PH 4-Pin SMD', 'JST S4B-PH-SM4-TB 4-pin'),
     'C133': ('J17', 'PCB-047', 'Sheet 1: MCU & IO',        '', 'Pin Socket 1x03 2.54mm', 'Pin Socket 3-pin TH'),
-    'C070': ('J18', 'PCB-048', 'Sheet 1: MCU & IO',        '', 'JST PH 2-Pin SMD', 'JST PH 2-pin SMD'),
-    'C004': ('J19', 'PCB-049', 'Sheet 1: MCU & IO',        '', 'JST PH 5-Pin SMD', 'JST PH 5-pin SMD'),
+    'C070': ('J18', 'PCB-048', 'Sheet 1: MCU & IO',        '', 'JST PH 2-Pin SMD', 'JST S2B-PH-SM4-TB 2-pin'),
+    'C004': ('J19', 'PCB-049', 'Sheet 1: MCU & IO',        '', 'JST PH 5-Pin SMD', 'JST S5B-PH-SM4-TB 5-pin'),
     'C137': ('J21', 'PCB-050', 'Sheet 1: MCU & IO',        '', 'Pin Header 1x04 2.54mm', 'Pin Header 4-pin TH'),
-    'C093': ('J23', 'PCB-051', 'Sheet 1: MCU & IO',        '', 'JST PH 3-Pin SMD', 'JST PH 3-pin SMD'),
-    'C244': ('J24', 'PCB-052', 'Sheet 1: MCU & IO',        '', 'JST PH 3-Pin SMD', 'JST PH 3-pin SMD'),
-    'C003': ('J25', 'PCB-053', 'Sheet 1: MCU & IO',        '', 'JST PH 4-Pin SMD', 'JST PH 4-pin SMD'),
-    'C015': ('J26', 'PCB-054', 'Sheet 1: MCU & IO',        '', 'JST PH 4-Pin SMD', 'JST PH 4-pin SMD'),
-    'C013': ('J27', 'PCB-055', 'Sheet 1: MCU & IO',        '', 'JST PH 4-Pin SMD', 'JST PH 4-pin SMD'),
-    'C014': ('J28', 'PCB-056', 'Sheet 1: MCU & IO',        '', 'JST PH 6-Pin SMD', 'JST PH 6-pin SMD'),
+    'C093': ('J23', 'PCB-051', 'Sheet 1: MCU & IO',        '', 'JST PH 3-Pin SMD', 'JST S3B-PH-SM4-TB 3-pin'),
+    'C244': ('J24', 'PCB-052', 'Sheet 1: MCU & IO',        '', 'JST PH 3-Pin SMD', 'JST S3B-PH-SM4-TB 3-pin'),
+    'C003': ('J25', 'PCB-053', 'Sheet 1: MCU & IO',        '', 'JST PH 4-Pin SMD', 'JST S4B-PH-SM4-TB 4-pin'),
+    'C015': ('J26', 'PCB-054', 'Sheet 1: MCU & IO',        '', 'JST PH 4-Pin SMD', 'JST S4B-PH-SM4-TB 4-pin'),
+    'C013': ('J27', 'PCB-055', 'Sheet 1: MCU & IO',        '', 'JST PH 4-Pin SMD', 'JST S4B-PH-SM4-TB 4-pin'),
+    'C014': ('J28', 'PCB-056', 'Sheet 1: MCU & IO',        '', 'JST PH 6-Pin SMD', 'JST S6B-PH-SM4-TB 6-pin'),
 
     # Non-0603 fixed capacitors & 0402/1206 passives
     'C149': ('C1',  'PCB-002', 'Sheet 1: MCU & IO',        'USB shield-to-GND decoupling capacitor', '0402 SMD', ''),
@@ -885,7 +922,7 @@ def calibrate_step_to_glb(step_path, comp_geom):
         nrefs = [int(x) for x in re.findall(r'#(\d+)', nauos[nid])]
         par = get_prod_name(nrefs[0])
         chi = get_prod_name(nrefs[1])
-        if '20Kg_DAQ_V1 (1)^' not in par or 'PCB' in chi:
+        if ('20Kg_DAQ_V1 (1)' != par and '20Kg_DAQ_V1 (1)^' not in par) or 'PCB' in chi:
             continue
         M = np.eye(4)
         rel_body = raw_ents.get(rep_rel, '')
@@ -1379,8 +1416,7 @@ def generate_pads_for_part(part, geom, pcb_mn, pcb_mx):
 
 
 def main():
-    bom_path = find_bom_path()
-    sheet_names, bom_by_id = parse_bom_and_procurement(bom_path)
+    sheet_names, bom_by_id = parse_bom_and_procurement(BOM_CANDIDATES[0] if not os.path.exists(BOM_CSV_PATH) else None)
     pcb_mn, pcb_mx, comp_geom = read_glb_geometry(GLB_PATH, COMPS_PATH)
     step_cal = calibrate_step_to_glb(STEP_PATH, comp_geom)
     netlist = json.load(open(NETLIST_PATH, encoding='utf-8'))
@@ -1463,11 +1499,9 @@ def main():
         if cid in FIXED_COMPONENTS:
             ref, bom_id, sheet, desc_ovr, fp_ovr, conn_family = FIXED_COMPONENTS[cid]
             bom = bom_by_id.get(bom_id, {})
-            mpn, mfr = WORKBOOK_MPN_BY_PCB_ID.get(bom_id, ('', ''))
-            if not mpn:
-                mpn = bom.get('mpn', '')
-            if not mfr:
-                mfr = bom.get('manufacturer', '')
+            wb_mpn, wb_mfr = WORKBOOK_MPN_BY_PCB_ID.get(bom_id, ('', ''))
+            mpn = bom.get('mpn', '') or wb_mpn
+            mfr = bom.get('manufacturer', '') or wb_mfr
             if fp_ovr:
                 fp_disp = fp_ovr
 
@@ -1485,31 +1519,35 @@ def main():
                     func = raw_val
             nets = sorted(set(nets_by_ref.get(ref, [])))
             display_name = build_display_name(ref, val, mpn, desc, fp_disp, ptype, conn_family, func)
-            source_note = 'Atomberg BOM + Schematic + GLB/STEP'
+            source_note = 'DAQ BOM CSV + Schematic + GLB/STEP'
 
         elif cid in r_assigned:
             ref, bom_id, sheet, _tx, _ty, _ts, func = r_assigned[cid]
             bom = bom_by_id.get(bom_id, {})
-            mpn, mfr = WORKBOOK_MPN_BY_PCB_ID.get(bom_id, ('', ''))
+            wb_mpn, wb_mfr = WORKBOOK_MPN_BY_PCB_ID.get(bom_id, ('', ''))
+            mpn = bom.get('mpn', '') or wb_mpn
+            mfr = bom.get('manufacturer', '') or wb_mfr
             ptype = readable_type_name(ref, raw_fp, bom.get('component', ''))
             val = format_bom_value(bom.get('value', ''), 'R')
             desc = func or bom.get('component', '') or val
             pin_names = []
             nets = sorted(set(nets_by_ref.get(ref, [])))
             display_name = build_display_name(ref, val, mpn, desc, fp_disp, ptype, '', func)
-            source_note = 'Atomberg BOM + Schematic block Hungarian assignment'
+            source_note = 'DAQ BOM CSV + Schematic block Hungarian assignment'
 
         elif cid in c_assigned:
             ref, bom_id, sheet, _tx, _ty, _ts, func = c_assigned[cid]
             bom = bom_by_id.get(bom_id, {})
-            mpn, mfr = WORKBOOK_MPN_BY_PCB_ID.get(bom_id, ('', ''))
+            wb_mpn, wb_mfr = WORKBOOK_MPN_BY_PCB_ID.get(bom_id, ('', ''))
+            mpn = bom.get('mpn', '') or wb_mpn
+            mfr = bom.get('manufacturer', '') or wb_mfr
             ptype = readable_type_name(ref, raw_fp, bom.get('component', ''))
             val = format_bom_value(bom.get('value', ''), 'C')
             desc = func or bom.get('component', '') or val
             pin_names = []
             nets = sorted(set(nets_by_ref.get(ref, [])))
             display_name = build_display_name(ref, val, mpn, desc, fp_disp, ptype, '', func)
-            source_note = 'Atomberg BOM + Schematic block Hungarian assignment'
+            source_note = 'DAQ BOM CSV + Schematic block Hungarian assignment'
         else:
             raise RuntimeError(f'Unassigned component {cid} ({raw_fp})')
 
@@ -1517,6 +1555,7 @@ def main():
 
         part_rec = {
             'id': cid,
+            'bom_id': bom_id,
             'reference': ref,
             'raw_reference': ref,
             'raw_fp': raw_fp,

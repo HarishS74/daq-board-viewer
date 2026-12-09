@@ -73,23 +73,35 @@
     </div>
   </header>
 
-  <!-- ── TOP-RIGHT MODE SWITCHER (Directly Below REUDE Logo) ────── -->
-  <div class="top-right-mode-wrap" id="topRightModeWrap">
-    <button class="top-right-mode-btn" id="topRightModeBtn" type="button" aria-haspopup="true" aria-expanded="false" title="Switch View &amp; Tool Modes">
-      <span class="mode-btn-icon" id="modeBtnIcon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/>
-        </svg>
-      </span>
-      <div class="mode-btn-text-col">
-        <span class="mode-btn-caption">VIEW MODE</span>
-        <span class="mode-btn-label" id="modeBtnLabel">Assembled View</span>
-      </div>
-      <svg class="mode-btn-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="6 9 12 15 18 9"/>
+  <!-- ── TOP-RIGHT MANUAL & MODE SWITCHER (Directly Below REUDE Logo) ── -->
+  <div class="top-right-controls">
+    <button class="top-right-manual-btn" id="topRightManualBtn" type="button" title="Download Step-by-Step Assembly Manual PDF with board photos &amp; PCB placement maps">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9.5 15.5 12 18l2.5-2.5"/>
       </svg>
+      <div class="mode-btn-text-col">
+        <span class="mode-btn-caption">DOCUMENTATION</span>
+        <span class="mode-btn-label">Assembly Manual PDF</span>
+      </div>
     </button>
-    <div class="top-right-mode-menu" id="topRightModeMenu" role="menu" style="display:none;"></div>
+
+    <div class="top-right-mode-wrap" id="topRightModeWrap">
+      <button class="top-right-mode-btn" id="topRightModeBtn" type="button" aria-haspopup="true" aria-expanded="false" title="Switch View &amp; Tool Modes">
+        <span class="mode-btn-icon" id="modeBtnIcon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/>
+          </svg>
+        </span>
+        <div class="mode-btn-text-col">
+          <span class="mode-btn-caption">VIEW MODE</span>
+          <span class="mode-btn-label" id="modeBtnLabel">Assembled View</span>
+        </div>
+        <svg class="mode-btn-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </button>
+      <div class="top-right-mode-menu" id="topRightModeMenu" role="menu" style="display:none;"></div>
+    </div>
   </div>
 
   <!-- ── PART INSPECTOR DETAIL CARD (Appears on 3D Selection) ── -->
@@ -309,16 +321,11 @@
         <button class="shortcuts-close" id="closeShortcuts" type="button">×</button>
       </div>
       <div class="shortcuts-grid">
-        <div class="sc-row"><kbd>P</kbd><span>Pen Drawing Tool (Trace Mode)</span></div>
-        <div class="sc-row"><kbd>E</kbd><span>Eraser Tool (Trace Mode)</span></div>
-        <div class="sc-row"><kbd>1</kbd><span>Snap to Top Face</span></div>
-        <div class="sc-row"><kbd>2</kbd><span>Snap to Bottom Face</span></div>
-        <div class="sc-row"><kbd>3</kbd><span>Overlay Both Faces</span></div>
-        <div class="sc-row"><kbd>[</kbd> / <kbd>]</kbd><span>Decrease / Increase Stroke Size</span></div>
-        <div class="sc-row"><kbd>Ctrl</kbd>+<kbd>Z</kbd><span>Undo Drawing Stroke</span></div>
-        <div class="sc-row"><kbd>Ctrl</kbd>+<kbd>Y</kbd><span>Redo Drawing Stroke</span></div>
-        <div class="sc-row"><kbd>Space</kbd><span>Toggle Exploded / Assembled View</span></div>
-        <div class="sc-row"><kbd>Esc</kbd><span>Close Open Drawers &amp; Modals</span></div>
+        <div class="sc-row"><kbd>Space</kbd><span>Toggle Exploded / Assembled View (or Next Step in Guide)</span></div>
+        <div class="sc-row"><kbd>←</kbd> / <kbd>→</kbd><span>Previous / Next Step or Part in Assembly Guide</span></div>
+        <div class="sc-row"><kbd>R</kbd><span>Replay Part Solder Demo Animation</span></div>
+        <div class="sc-row"><kbd>↑</kbd> / <kbd>↓</kbd><span>Navigate Items in Inventory Mode</span></div>
+        <div class="sc-row"><kbd>Esc</kbd><span>Close Open Drawers, Cards &amp; Modals</span></div>
       </div>
       <div class="shortcuts-footer">
         <span>Click any component in 3D to inspect its schematic specifications.</span>

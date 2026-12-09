@@ -4,9 +4,10 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { TraceMode } from './trace/TraceMode.js';
 import { AssemblyGuide } from './assembly/AssemblyGuide.js';
 import { AssemblyPanel } from './assembly/AssemblyPanel.js';
+import { InventoryMode } from './inventory/InventoryMode.js';
+import { InventoryPanel } from './inventory/InventoryPanel.js';
 import { dataManager } from './dataManager.js';
 
 // ─── DOM Helpers ─────────────────────────────────────────────────────────────
@@ -25,9 +26,10 @@ function escHtml(str) {
 let mixer = null;
 let stage = null;
 let pcb = null;
-let traceMode = null;
 let assemblyGuide = null;
 let assemblyPanel = null;
+let inventoryMode = null;
+let inventoryPanel = null;
 let state = 'assembled'; // assembled | exploding | exploded | assembling
 let currentT = 0;
 const T_EXPLODE = 2.5;
@@ -311,17 +313,17 @@ const MODE_DEFS = {
     label: 'Assembly Guide',
     icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>'
   },
-  trace: {
-    label: 'Trace Mode',
-    icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 8 12 13 12 17 7 21 7"/><circle cx="3" cy="17" r="1.5" fill="currentColor"/><circle cx="21" cy="7" r="1.5" fill="currentColor"/></svg>'
-  },
   schematic: {
     label: 'Schematic & Directory',
     icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="8" height="8" rx="1.5"/><rect x="14" y="2" width="8" height="8" rx="1.5"/><rect x="2" y="14" width="8" height="8" rx="1.5"/><path d="M14 18h8M18 14v8"/></svg>'
+  },
+  inventory: {
+    label: 'Inventory',
+    icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>'
   }
 };
 
-let currentAppMode = 'assemble'; // assemble | explode | assemblyGuide | trace | schematic
+let currentAppMode = 'assemble'; // assemble | explode | assemblyGuide | schematic | inventory
 let openSchematicDrawer = () => {};
 let closeSchematicDrawer = () => {};
 
@@ -336,8 +338,8 @@ function renderModeDropdownOptions() {
   header.textContent = 'VIEW MODE';
   menu.appendChild(header);
 
-  const allModes = ['assemble', 'explode', 'assemblyGuide', 'trace', 'schematic'];
-  // Show ONLY the other 4 modes!
+  const allModes = ['assemble', 'explode', 'assemblyGuide', 'schematic', 'inventory'];
+  // Show the other 4 modes in open dropdown menu
   const otherModes = allModes.filter((m) => m !== currentAppMode);
 
   otherModes.forEach((mKey) => {
@@ -417,12 +419,13 @@ function setAppMode(targetMode, triggeredByPanelClose = false) {
     assemblyGuide.deactivate();
   }
 
-  if (targetMode !== 'trace' && traceMode?.isActive) {
-    traceMode.disable();
-  }
-
   if (targetMode !== 'schematic') {
     closeSchematicDrawer();
+  }
+
+  if (targetMode !== 'inventory') {
+    inventoryPanel?.hide();
+    inventoryMode?.disable();
   }
 
   if (targetMode === 'assemble') {
@@ -435,14 +438,21 @@ function setAppMode(targetMode, triggeredByPanelClose = false) {
     if (assemblyGuide && !assemblyGuide.isActive) {
       assemblyGuide.activate();
     }
-  } else if (targetMode === 'trace') {
-    assemblyPanel?.hide();
-    if (traceMode && !traceMode.isActive) {
-      traceMode.enable();
-    }
   } else if (targetMode === 'schematic') {
     assemblyPanel?.hide();
     openSchematicDrawer();
+  } else if (targetMode === 'inventory') {
+    assemblyPanel?.hide();
+    hideComponentDetail();
+    clearActiveHighlights();
+    if (mixer && currentT > 0) {
+      mixer.setTime(0);
+      currentT = 0;
+      state = 'assembled';
+    }
+    inventoryMode?.enable();
+    inventoryPanel?.show();
+    setHUD('INVENTORY MODE', 'assembled');
   }
 
   updateModeButtonUI(targetMode);
@@ -458,7 +468,7 @@ function setHUD(text, dotClass) {
 }
 
 function setButtonActive(which) {
-  if (['assemble', 'explode', 'assemblyGuide', 'trace', 'schematic'].includes(which)) {
+  if (['assemble', 'explode', 'assemblyGuide', 'schematic', 'inventory'].includes(which)) {
     updateModeButtonUI(which);
   }
 }
@@ -507,23 +517,7 @@ async function boot() {
   await dataManager.init();
   setBar(25);
 
-  // 2. Initialize Trace Mode orchestrator
-  traceMode = new TraceMode({
-    scene,
-    camera,
-    renderer,
-    controls,
-    pcbNode: null,
-    stage,
-    container: $('app')
-  });
-
-  // Ensure Trace Mode starts completely dormant
-  if (traceMode && traceMode.isActive) {
-    traceMode.disable();
-  }
-
-  // 3. Setup GLTF loader with LoadingManager, Draco, and Meshopt decompression
+  // 2. Setup GLTF loader with LoadingManager, Draco, and Meshopt decompression
   const loadingManager = new THREE.LoadingManager();
 
   loadingManager.onProgress = (url, itemsLoaded, itemsTotal) => {
@@ -737,12 +731,6 @@ function setupModel(gltf) {
   stage.position.sub(center);
   stage.updateMatrixWorld(true);
 
-  // Bind TraceMode directly to PCB node so layer planes follow animation
-  if (pcb && traceMode) {
-    traceMode.setPcbNode(pcb);
-    traceMode.setStage(stage, dataManager);
-  }
-
   // AnimationMixer for Exploded View Cycle
   const clip = gltf.animations?.[0];
   if (clip) {
@@ -772,6 +760,30 @@ function setupModel(gltf) {
     dataManager,
     showToast,
     requestRender
+  });
+
+  inventoryMode = new InventoryMode({
+    scene,
+    camera,
+    controls,
+    compCache: assemblyGuide.compCache,
+    pcb,
+    dataManager,
+    requestRender
+  });
+
+  inventoryPanel = new InventoryPanel({
+    dataManager,
+    inventoryMode,
+    onHighlightBomParts: (bomId, specificRef) => {
+      // Highlights 3D meshes and updates floating icon+text badge WITHOUT moving camera
+      inventoryMode?.setSelectedHighlight(bomId, specificRef || null);
+      requestRender();
+    },
+    onClose: () => {
+      setAppMode(state === 'exploded' ? 'explode' : 'assemble', true);
+    },
+    showToast
   });
 
   // Bind all user interactions
@@ -1547,6 +1559,19 @@ function triggerAssemble() {
 }
 
 function bindControls() {
+  // ─── Top-Right Step-by-Step Assembly Manual PDF Button ───
+  $('topRightManualBtn')?.addEventListener('click', async () => {
+    try {
+      showToast('Generating Step-by-Step Assembly Manual PDF…', 'info');
+      const { exportAssemblyGuidePDF } = await import('./pdf/PdfExportService.js');
+      await exportAssemblyGuidePDF(dataManager, { captureBoardIso: window.captureDAQ3DSnapshot });
+      showToast('Downloaded Step-by-Step Assembly Manual PDF', 'success');
+    } catch (err) {
+      console.error('Manual PDF export error:', err);
+      showToast('Failed to generate Assembly Manual PDF', 'error');
+    }
+  });
+
   // ─── Top-Right Mode Switcher Controls ───
   $('topRightModeBtn')?.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -1565,7 +1590,6 @@ function bindControls() {
   $('bExplode')?.addEventListener('click', () => setAppMode('explode'));
   $('bAssemble')?.addEventListener('click', () => setAppMode('assemble'));
   $('bAssemblyGuide')?.addEventListener('click', () => setAppMode(assemblyGuide?.isActive ? 'assemble' : 'assemblyGuide'));
-  $('bTrace')?.addEventListener('click', () => setAppMode(traceMode?.isActive ? 'assemble' : 'trace'));
 
   window.addEventListener('assembly-guide-activated', () => {
     document.body.classList.add('guide-mode-active');
@@ -1585,36 +1609,6 @@ function bindControls() {
       assemblyPanel?.hide();
     }
     requestRender();
-  });
-
-  window.addEventListener('trace-mode-activated', () => {
-    updateModeButtonUI('trace');
-    requestRender();
-  });
-
-  window.addEventListener('trace-panel-closed', () => {
-    if (currentAppMode === 'trace') {
-      setAppMode(state === 'exploded' ? 'explode' : 'assemble', true);
-    }
-    requestRender();
-  });
-
-  window.addEventListener('trace-mode-deactivated', () => {
-    if (currentAppMode === 'trace') {
-      setAppMode(state === 'exploded' ? 'explode' : 'assemble', true);
-    }
-    requestRender();
-  });
-
-  window.addEventListener('trace-render-needed', () => {
-    requestRender();
-  });
-
-  // Listen for smooth Ortho camera snaps from Trace Mode
-  window.addEventListener('trace-camera-snap', (e) => {
-    if (e.detail && e.detail.lookAt && e.detail.eye) {
-      animateCameraTo(e.detail.lookAt, e.detail.eye);
-    }
   });
 
   // Net Explorer Highlighting
@@ -1706,7 +1700,7 @@ function bindControls() {
         assemblyGuide.stopPartSolderDemo();
         return;
       }
-      if (currentAppMode === 'trace' || currentAppMode === 'assemblyGuide' || currentAppMode === 'schematic') {
+      if (currentAppMode === 'assemblyGuide' || currentAppMode === 'schematic' || currentAppMode === 'inventory') {
         setAppMode(state === 'exploded' ? 'explode' : 'assemble');
       }
     }
@@ -1717,10 +1711,6 @@ function bindControls() {
   const mouse = new THREE.Vector2();
 
   canvas.addEventListener('click', (evt) => {
-    if (traceMode && traceMode.isActive && traceMode.drawingEngine && traceMode.drawingEngine.isDrawing) {
-      return;
-    }
-
     const rect = canvas.getBoundingClientRect();
     mouse.x = ((evt.clientX - rect.left) / rect.width) * 2 - 1;
     mouse.y = -((evt.clientY - rect.top) / rect.height) * 2 + 1;
@@ -1744,6 +1734,19 @@ function bindControls() {
         // In Assembly Guide mode only: start in-place part solder demo without moving camera or shifting board
         if (assemblyGuide && assemblyGuide.isActive) {
           assemblyGuide.startPartSolderDemo(clickedCompId);
+          return;
+        }
+
+        if (inventoryMode && inventoryMode.isActive) {
+          const pMeta = dataManager.getPartByCompId(clickedCompId);
+          if (pMeta?.bom_id) {
+            inventoryMode.setSelectedHighlight(pMeta.bom_id, pMeta.reference);
+            if (inventoryPanel) {
+              inventoryPanel.focusedBomId = pMeta.bom_id;
+              inventoryPanel.expandedBomIds.add(pMeta.bom_id);
+              inventoryPanel.render();
+            }
+          }
           return;
         }
 
@@ -1859,12 +1862,7 @@ function renderFrame() {
     needsNextFrame = true;
   }
 
-  // 6. Active Pointer Drawing in Trace Mode
-  if (traceMode && traceMode.isActive && traceMode.drawingEngine && traceMode.drawingEngine.isDrawing) {
-    needsNextFrame = true;
-  }
-
-  // 7. Update lighting for current camera angle (bottom lights when viewed from underneath)
+  // 6. Update lighting for current camera angle (bottom lights when viewed from underneath)
   updateLightingForCamera(camera.position);
 
   // Render Scene
@@ -1891,7 +1889,7 @@ window.captureDAQ3DSnapshot = function captureDAQ3DSnapshot() {
 window.addEventListener('beforeunload', () => {
   try {
     assemblyGuide?.dispose?.();
-    traceMode?.dispose?.();
+    inventoryMode?.dispose?.();
     scene.traverse((obj) => {
       if (obj.isMesh) {
         obj.geometry?.dispose?.();

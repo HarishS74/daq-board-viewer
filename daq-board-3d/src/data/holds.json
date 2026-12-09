@@ -1,0 +1,171 @@
+{
+  "blocking": [
+    {
+      "bom_id": "PCB-028",
+      "title": "Fuse package unconfirmed",
+      "reason": "Fuse 0467003.NRHF package/footprint requires confirmation before assembly (PDF HOLD).",
+      "stage": 2,
+      "mapped_refs": [
+        "F1"
+      ],
+      "hold_type": "blocking"
+    },
+    {
+      "bom_id": "PCB-057",
+      "title": "Inductor package unconfirmed",
+      "reason": "Inductor SRR1280-100M footprint/package requires confirmation before assembly (PDF HOLD).",
+      "stage": 2,
+      "mapped_refs": [
+        "L1"
+      ],
+      "hold_type": "blocking"
+    },
+    {
+      "bom_id": "PCB-102",
+      "title": "CAN transceiver conflict",
+      "reason": "BOM Value specifies TJA1051T-3 while BOM MPN specifies MCP2562-E/SN; fit neither until reconciled (PDF HOLD).",
+      "stage": 7,
+      "mapped_refs": [
+        "U12"
+      ],
+      "hold_type": "blocking"
+    },
+    {
+      "bom_id": "PCB-105",
+      "title": "CAN transceiver alternate incomplete",
+      "reason": "Alternate TCAN1044VDRQ1 has blank package and blank quantity; fit neither until reconciled (PDF HOLD).",
+      "stage": 7,
+      "mapped_refs": [],
+      "hold_type": "blocking"
+    },
+    {
+      "bom_id": "PCB-059",
+      "title": "MOSFET custom footprint verify",
+      "reason": "Custom IRF4905 footprint (D2PAK candidate): confirm tab/lead mapping and thermal pad before soldering.",
+      "stage": 2,
+      "mapped_refs": [
+        "Q4"
+      ],
+      "hold_type": "blocking"
+    },
+    {
+      "bom_id": "PCB-022",
+      "title": "Zener custom footprint verify",
+      "reason": "Custom BZT52C15_RHG footprint: verify pad polarity/dimensions; absent from current 3D STEP/GLB.",
+      "stage": 8,
+      "mapped_refs": [],
+      "hold_type": "blocking"
+    }
+  ],
+  "procurement_verify": [
+    {
+      "bom_id": "PCB-005",
+      "reason": "Supplier link references TCC0603X7R472K251CT (4.7 nF) instead of BOM Value 4.7 uF 0603; verify reel before fitting.",
+      "stage": 4,
+      "mapped_refs": [
+        "C16",
+        "C52"
+      ],
+      "hold_type": "procurement_verify"
+    },
+    {
+      "bom_id": "PCB-011",
+      "reason": "Supplier description differs from BOM Value (4.7 uF 1206 X5R); verify capacitor dielectric and rating.",
+      "stage": 2,
+      "mapped_refs": [
+        "C72",
+        "C73"
+      ],
+      "hold_type": "procurement_verify"
+    },
+    {
+      "bom_id": "PCB-016",
+      "reason": "Supplier description differs from BOM Value (47 uF 1206); verify capacitance, package, and voltage rating.",
+      "stage": 2,
+      "mapped_refs": [
+        "C78",
+        "C79"
+      ],
+      "hold_type": "procurement_verify"
+    },
+    {
+      "bom_id": "PCB-067",
+      "reason": "Supplier description differs from BOM Value (20 k\u03a9 0402 1%); verify reel resistance before placement.",
+      "stage": 4,
+      "mapped_refs": [
+        "R10",
+        "R16",
+        "R20"
+      ],
+      "hold_type": "procurement_verify"
+    },
+    {
+      "bom_id": "PCB-077",
+      "reason": "Supplier description differs from BOM Value (60.4 \u03a9 0603 1%); verify resistor reel before placement.",
+      "stage": 4,
+      "mapped_refs": [
+        "R58",
+        "R61"
+      ],
+      "hold_type": "procurement_verify"
+    },
+    {
+      "bom_id": "PCB-081",
+      "reason": "Supplier description differs from BOM Value (5.1 k\u03a9 0603); verify resistor reel before placement.",
+      "stage": 2,
+      "mapped_refs": [
+        "R70"
+      ],
+      "hold_type": "procurement_verify"
+    },
+    {
+      "bom_id": "PCB-084",
+      "reason": "Supplier description differs from BOM Value (620 \u03a9 0603 1%); verify resistor reel before placement.",
+      "stage": 2,
+      "mapped_refs": [
+        "R100"
+      ],
+      "hold_type": "procurement_verify"
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "CONFLICT-CONN-SERIES",
+      "topic": "Connector series (JST GH 1.25 mm vs JST PH 2.0 mm)",
+      "details": "DAQ_board_BOM.csv Package Name and DAQ ASSEMBLY GUIDE.pdf state JST GH 1.25 mm, whereas 3D STEP/GLB models (S2B/S3B/S4B/S6B-PH-SM4-TB) and Inventory \"DAQ board Connectors\" stock specify JST PH 2.0 mm.",
+      "affected_bom_ids": [
+        "PCB-039",
+        "PCB-040",
+        "PCB-041",
+        "PCB-042",
+        "PCB-043",
+        "PCB-044",
+        "PCB-045",
+        "PCB-046",
+        "PCB-048",
+        "PCB-049",
+        "PCB-051",
+        "PCB-052",
+        "PCB-053",
+        "PCB-054",
+        "PCB-055",
+        "PCB-056"
+      ]
+    },
+    {
+      "id": "CONFLICT-BOARD-ID",
+      "topic": "Board identity naming across sources",
+      "details": "DAQ ASSEMBLY GUIDE.pdf caption lists RTDX-AIO-V1.0, DAQ_schematic.pdf title block states Rev V1, and STEP/inventory/UI metadata reference 20Kg_DAQ_V1 (Thrust Bed DAQ 20kg).",
+      "affected_bom_ids": []
+    },
+    {
+      "id": "CONFLICT-CAN-IC",
+      "topic": "CAN transceiver identity (PCB-102 vs PCB-105)",
+      "details": "PCB-102 lists Value TJA1051T-3 vs MPN MCP2562-E/SN; PCB-105 lists alternate TCAN1044VDRQ1 with blank package and blank quantity.",
+      "affected_bom_ids": [
+        "PCB-102",
+        "PCB-105"
+      ]
+    }
+  ]
+}
